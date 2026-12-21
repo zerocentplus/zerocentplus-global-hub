@@ -87,14 +87,13 @@
     </div>
   </div>
      <script>
-    const proto = String.fromCharCode(104,116,116,112,115,58,47,47);
-    const d = ".vercel.app/";
-    const list = [
-      { n: "Space Lab", t: "Futuristic space & ZK labs", u: proto + "zerocentplus-horizon" + d },
-      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: proto + "smart-deal-arcade-hub" + d },
-      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: proto + "solana-reclaimer" + d },
-      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: proto + "https://binance.com" }
+       const list = [
+      { n: "Space Lab", t: "Futuristic space & ZK labs", u: "https://vercel.app" },
+      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: "https://vercel.app" },
+      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: "https://vercel.app" },
+      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: "https://binance.com" }
     ];
+
 
     list.forEach(x => {
       document.getElementById("top-nav").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer">${x.n}</a>`;
