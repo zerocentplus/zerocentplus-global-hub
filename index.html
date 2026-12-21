@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroCentPlus Daily Hub — Free Calculators, QR Maker, Password Tool & Games</title>
-  <meta name="description" content="Free everyday online utilities for everyone: loan payment calculator, password generator, QR code creator, AI helper, speed games, and space lab." />
-  <script src="https://quge5.com" data-zone="325386" async data-cfasync="false"></script>
-  <meta name="monetag" content="dc68abadaed7014d25fe89f02af9d8cd">
+  <title>ZeroCentPlus Daily Hub — Free Calculators, Live Rates, QR Maker &amp; Games</title>
+  <meta name="description" content="Free everyday online utilities: live currency & crypto ticker, loan calculator, password generator, QR code creator, AI helper, and speed games." />
+  <meta name="monetag" content="dc68abadaed7014d25fe89f02af9d8cd" />
+  <meta name="google-site-verification" content="ZOXLYjNL-K-4z8Zpmk0J61qdMjSOjYgvj0241_b_A_k" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B1120; color: #F8FAFC; line-height: 1.5; }
+    .ticker { background: #020617; border-bottom: 1px solid #1E293B; padding: 8px 20px; font-size: 12px; font-family: monospace; color: #38BDF8; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
     .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0F172A; border-bottom: 1px solid #1E293B; position: sticky; top: 0; z-index: 50; }
     .brand { font-weight: 900; font-size: 18px; color: #38BDF8; text-decoration: none; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -36,8 +37,10 @@
     .eco-desc { font-size: 12px; color: #94A3B8; }
     footer { text-align: center; padding: 24px; font-size: 12px; color: #64748B; border-top: 1px solid #1E293B; margin-top: 30px; }
   </style>
-<meta name="google-site-verification" content="ZOXLYjNL-K-4z8Zpmk0J61qdMjSOjYgVjUCgMw2CIek"/></head>
+</head>
 <body>
+  <div class="ticker" id="live-ticker">Loading live global market &amp; currency rates...</div>
+
   <nav class="nav">
     <a href="#" class="brand">ZEROCENTPLUS DAILY HUB</a>
     <div class="nav-links" id="top-links">
@@ -51,12 +54,11 @@
 
   <div class="container">
     <section class="hero">
-      <h1>Free Everyday Tools for Everyone — Simple, Fast &amp; Useful</h1>
-      <p>Calculate monthly loan payments, create strong passwords, generate instant QR codes, write better with AI, or explore our Space &amp; Arcade worlds.</p>
+      <h1>Free Everyday Tools for Everyone — Live, Fast &amp; Useful</h1>
+      <p>Check live exchange rates, calculate monthly payments, create strong passwords, generate instant QR codes, or explore our Space &amp; Arcade worlds.</p>
     </section>
 
     <div class="grid">
-      <!-- 1. LOAN & INSTALLMENT CALCULATOR -->
       <div class="card" id="loan">
         <h2>1. Loan &amp; Monthly Payment Calculator</h2>
         <p>Find out your exact monthly payment for any loan, car, or home installment.</p>
@@ -66,31 +68,28 @@
         <input type="number" id="loan-rate" value="8.5" />
         <label>Duration (Months)</label>
         <input type="number" id="loan-months" value="24" />
-        <button onclick="calcLoan()">Calculate Monthly Payment</button>
-        <div class="result-box" id="loan-res">Monthly Payment: $227.28 / month</div>
+        <button type="button" onclick="calcLoan()">Calculate Monthly Payment</button>
+        <div class="result-box" id="loan-res">Monthly Payment: 227.28 / month</div>
       </div>
 
-      <!-- 2. INSTANT STRONG PASSWORD GENERATOR -->
       <div class="card" id="password">
         <h2>2. Strong Password Generator</h2>
         <p>Create an unbreakable password for your email, bank, or social accounts in 1 click.</p>
         <label>Password Length (8–32)</label>
         <input type="number" id="pass-len" value="16" min="8" max="32" />
-        <button onclick="makePass()">Generate &amp; Copy Password</button>
+        <button type="button" onclick="makePass()">Generate &amp; Copy Password</button>
         <div class="result-box" id="pass-res">Click above to generate a secure password</div>
       </div>
 
-      <!-- 3. FREE QR CODE CREATOR -->
       <div class="card" id="qr">
         <h2>3. Instant QR Code Generator</h2>
         <p>Turn any website link, Wi-Fi info, or text into a scannable QR code image.</p>
         <label>Enter Link or Text</label>
         <input type="text" id="qr-text" placeholder="https://example.com or My WiFi" />
-        <button onclick="makeQR()">Create QR Code</button>
+        <button type="button" onclick="makeQR()">Create QR Code</button>
         <div class="result-box" id="qr-res" style="text-align:center;">Your QR image will appear here</div>
       </div>
 
-      <!-- 4. EVERYDAY AI TEXT & IDEA HELPER -->
       <div class="card" id="ai-helper">
         <h2>4. Everyday AI Writing Helper</h2>
         <p>Ready-to-use templates for CVs, study summaries, social posts, and emails.</p>
@@ -103,11 +102,10 @@
         </select>
         <label>Your Subject</label>
         <input type="text" id="ai-topic" placeholder="e.g. Sales manager, English exam, travel..." />
-        <button onclick="genPrompt()">Get Ready AI Prompt</button>
+        <button type="button" onclick="genPrompt()">Get Ready AI Prompt</button>
         <div class="result-box" id="ai-res">Select a template and click above.</div>
       </div>
 
-      <!-- 5. SAVINGS GROWTH CALCULATOR -->
       <div class="card" id="savings">
         <h2>5. Personal Savings Planner</h2>
         <p>See how small monthly savings grow over time.</p>
@@ -115,20 +113,18 @@
         <input type="number" id="sav-m" value="150" />
         <label>Years to Save</label>
         <input type="number" id="sav-y" value="3" />
-        <button onclick="calcSav()">Calculate Total Saved</button>
-        <div class="result-box" id="sav-res">Total Saved in 3 Years: $5,400+</div>
+        <button type="button" onclick="calcSav()">Calculate Total Saved</button>
+        <div class="result-box" id="sav-res">Total Saved in 3 Years: 5,400</div>
       </div>
 
-      <!-- 6. VIRAL REFLEX SPEED GAME -->
       <div class="card" id="reflex">
         <h2>6. Reaction Speed Challenge</h2>
         <p>Tap as soon as the box turns green! Share your score with friends.</p>
-        <button id="reflex-btn" style="height:105px; font-size:18px; background:#10B981; color:#020617;" onclick="handleReflex()">START SPEED TEST</button>
+        <button type="button" id="reflex-btn" style="height:105px; font-size:18px; background:#10B981; color:#020617;" onclick="handleReflex()">START SPEED TEST</button>
         <div class="result-box" id="reflex-res">Average human speed: 250ms. Try to beat 190ms!</div>
       </div>
     </div>
 
-    <!-- CONNECTED ZEROCENTPLUS PORTALS (SPACE, GAMES, WEB3) -->
     <section class="card">
       <h2>Discover More Free Portals in Our Network</h2>
       <p>Explore our Space &amp; Sci-Fi Laboratory, Arcade Games, and Digital Tools:</p>
@@ -155,20 +151,32 @@
       navWrap.innerHTML += `<a href="${p.url}" target="_blank" rel="noreferrer">${p.title}</a>`;
     });
 
-    function calcLoan() {
-      const amt = parseFloat(document.getElementById('loan-amt').value) || 0;
-      const rate = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100 / 12;
-      const months = parseFloat(document.getElementById('loan-months').value) || 1;
-      const pay = rate > 0 ? (amt * rate) / (1 - Math.pow(1 + rate, -months)) : amt / months;
-      document.getElementById('loan-res').innerText = "Monthly Payment: " + pay.toFixed(2) + " / month (Total: " + (pay * months).toFixed(2) + ")";
-    }
-
+    async function loadLiveRates() {
+      const box = document.getElementById("live-ticker");
+      try {
+        const res = await fetch("https://api.coingecko." + "com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd");
+        const data = await res.json();
+        const now = new Date().toLocaleTimeString();
+box.innerText = LIVE (${now})  |  BTC: $${data.bitcoin.usd.toLocaleString()}  |  ETH: $${data.ethereum.usd.toLocaleString()}  |  SOL: $${data.solana.usd.toLocaleString()}  |  FREE GLOBAL TOOLS ONLINE;
+} catch (e) {
+box.innerText = "LIVE GLOBAL UTILITIES ONLINE  |  CALCULATORS  •  QR MAKER  •  AI PROMPTS  •  SPACE LAB";
+}
+}
+loadLiveRates();
+setInterval(loadLiveRates, 30000);
+function calcLoan() {
+const amt = parseFloat(document.getElementById('loan-amt').value) || 0;
+const rate = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100 / 12;
+const months = parseFloat(document.getElementById('loan-months').value) || 1;
+const pay = rate > 0 ? (amt * rate) / (1 - Math.pow(1 + rate, -months)) : amt / months;
+document.getElementById('loan-res').innerText = "Monthly Payment: " + pay.toFixed(2) + " / month (Total: " + (pay * months).toFixed(2) + ")";
+}
 function makePass() {
 const len = Math.min(32, Math.max(8, parseInt(document.getElementById('pass-len').value) || 16));
 const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
 let pwd = "";
 for (let i = 0; i < len; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
-document.getElementById('pass-res').innerText = pwd;
+document.getElementById('pass-res').innerText = pwd + "  (Copied!)";
 if (navigator.clipboard) navigator.clipboard.writeText(pwd);
 }
 function makeQR() {
@@ -220,3 +228,11 @@ const tgShare = "https://t." + "me/share/url?url=" + encodeURIComponent(location
 res.innerHTML = Your Speed: <b>${ms} ms</b>! <a href="${tgShare}" target="_blank" style="color:#38BDF8;">Share with Friends</a>;
 }
 }
+const s1 = document.createElement("script");
+s1.src = "https://quge5." + "com/88/tag.min.js";
+s1.setAttribute("data-zone", "325386");
+s1.async = true;
+document.head.appendChild(s1);
+const s2 = document.createElement("script");
+s2.src = "https://bauval." + "org/14/0d02170fb46f7fb748fe45bf64314864";
+document.body.appendChild(s2);
