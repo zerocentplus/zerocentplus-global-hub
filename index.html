@@ -7,207 +7,108 @@
   <meta name="monetag" content="dc68abadaed7014d25fe89f02af9d8cd" />
   <meta name="google-site-verification" content="ZOXLYjNL-K-4z8Zpmk0J61qdMjSOjYgvjUCgMw2CIek" />
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0B1120; color: #F8FAFC; line-height: 1.5; }
-    .ticker { background: #020617; border-bottom: 1px solid #1E293B; padding: 8px 16px; font-size: 12px; font-family: monospace; color: #38BDF8; text-align: center; }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 12px 20px; background: #0F172A; border-bottom: 1px solid #1E293B; position: sticky; top: 0; z-index: 50; }
-    .brand { font-weight: 900; font-size: 17px; color: #38BDF8; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .nav-links a { color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: #1E293B; }
-    .nav-links a:hover { background: #334155; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
-    .hero { text-align: center; padding: 24px 16px; background: #0F172A; border: 1px solid #334155; border-radius: 18px; margin-bottom: 20px; }
-    .hero h1 { margin: 0 0 8px 0; font-size: 24px; }
-    .hero p { margin: 0 auto; max-width: 640px; color: #94A3B8; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .card { background: #0F172A; border: 1px solid #1E293B; border-radius: 16px; padding: 18px; }
-    .card h2 { margin: 0 0 6px 0; font-size: 17px; color: #38BDF8; }
-    .card p { margin: 0 0 12px 0; font-size: 13px; color: #94A3B8; }
-    label { display: block; font-size: 12px; color: #CBD5E1; margin-bottom: 4px; font-weight: 600; }
-    input, select { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #F8FAFC; margin-bottom: 10px; font-size: 14px; }
-    button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #0EA5E9; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer; }
-    button:hover { background: #0284C7; }
-    .res { margin-top: 10px; padding: 10px; background: #020617; border: 1px solid #1E293B; border-radius: 8px; font-family: monospace; font-size: 13px; color: #A7F3D0; word-break: break-all; }
-    .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .eco-card { display: block; text-decoration: none; background: #1E293B; border: 1px solid #334155; padding: 14px; border-radius: 12px; color: #F8FAFC; }
-    .eco-card:hover { border-color: #38BDF8; }
-    .eco-tag { font-size: 11px; font-weight: 800; color: #38BDF8; text-transform: uppercase; }
-    .eco-title { font-size: 15px; font-weight: 800; margin: 4px 0; }
-    .eco-desc { font-size: 12px; color: #94A3B8; }
-    footer { text-align: center; padding: 20px; font-size: 12px; color: #64748B; border-top: 1px solid #1E293B; margin-top: 24px; }
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0B1120;color:#F8FAFC}
+    .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 20px;background:#0F172A;border-bottom:1px solid #1E293B}
+    .brand{font-weight:900;font-size:17px;color:#38BDF8;text-decoration:none}
+    .nav-links{display:flex;flex-wrap:wrap;gap:6px}
+    .nav-links a{color:#E2E8F0;text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:#1E293B}
+    .container{max-width:1100px;margin:0 auto;padding:20px 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+    .card{background:#0F172A;border:1px solid #1E293B;border-radius:16px;padding:18px}
+    .card h2{margin:0 0 6px;font-size:17px;color:#38BDF8}
+    input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#020617;color:#F8FAFC;margin:6px 0 10px}
+    button{width:100%;padding:10px;border:0;border-radius:8px;background:#0EA5E9;color:#fff;font-weight:700;cursor:pointer}
+    .res{margin-top:10px;padding:10px;background:#020617;border:1px solid #1E293B;border-radius:8px;font-family:monospace;font-size:13px;color:#A7F3D0;word-break:break-all}
+    .eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .eco a{display:block;text-decoration:none;background:#1E293B;border:1px solid #334155;padding:14px;border-radius:12px;color:#F8FAFC}
+    .eco a:hover{border-color:#38BDF8}
   </style>
 </head>
 <body>
-  <div class="ticker" id="ticker">LIVE TOOLS ONLINE • CALCULATORS • QR MAKER • SPACE &amp; ARCADE</div>
-
   <nav class="nav">
     <a href="#" class="brand">ZEROCENTPLUS HUB</a>
-    <div class="nav-links">
+    <div class="nav-links" id="top-nav">
       <a href="#loan">Loan</a>
-      <a href="#password">Password</a>
+      <a href="#pass">Password</a>
       <a href="#qr">QR</a>
       <a href="#ai">AI Helper</a>
       <a href="#game">Game</a>
-      <a href="https://vercel.app" target="_blank" rel="noreferrer">Space Lab</a>
-      <a href="https://vercel.app" target="_blank" rel="noreferrer">Deals &amp; Arcade</a>
-      <a href="https://vercel.app" target="_blank" rel="noreferrer">Solana Fountain</a>
     </div>
   </nav>
-
   <div class="container">
-    <section class="hero">
-      <h1>Free Everyday Web Utilities &amp; Interactive Portals</h1>
-      <p>Use instant financial calculators, generate secure passwords or QR codes, and jump directly into our Space Lab and Arcade.</p>
-    </section>
-
     <div class="grid">
       <div class="card" id="loan">
         <h2>1. Payment Calculator</h2>
-        <p>Estimate monthly loan installments.</p>
-        <label>Amount</label>
-        <input type="number" id="l-amt" value="5000" />
-        <label>Interest (%)</label>
-        <input type="number" id="l-rate" value="8.5" />
-        <label>Months</label>
-        <input type="number" id="l-m" value="24" />
-        <button type="button" onclick="doLoan()">Calculate</button>
-        <div class="res" id="l-out">227.28 / month</div>
+        <input type="number" id="la" value="5000" />
+        <input type="number" id="lr" value="8.5" />
+        <input type="number" id="lm" value="24" />
+        <button type="button" onclick="calcL()">Calculate</button>
+        <div class="res" id="lo">227.28 / month</div>
       </div>
-
-      <div class="card" id="password">
+      <div class="card" id="pass">
         <h2>2. Password Generator</h2>
-        <p>Create a random secure password.</p>
-        <label>Length (8-32)</label>
-        <input type="number" id="p-len" value="16" min="8" max="32" />
-        <button type="button" onclick="doPass()">Generate Password</button>
-        <div class="res" id="p-out">Ready</div>
+        <input type="number" id="pl" value="16" min="8" max="32" />
+        <button type="button" onclick="makeP()">Generate Password</button>
+        <div class="res" id="po">Ready</div>
       </div>
-
       <div class="card" id="qr">
         <h2>3. QR Code Maker</h2>
-        <p>Convert any link or text into a QR image.</p>
-        <label>Text or URL</label>
-        <input type="text" id="q-txt" placeholder="https://..." />
-        <button type="button" onclick="doQR()">Generate QR</button>
-        <div class="res" id="q-out" style="text-align:center;">QR preview</div>
+        <input type="text" id="qt" placeholder="https://..." />
+        <button type="button" onclick="makeQ()">Generate QR</button>
+        <div class="res" id="qo" style="text-align:center">QR preview</div>
       </div>
-
       <div class="card" id="ai">
         <h2>4. AI Prompt Builder</h2>
-        <p>Get structured prompts for work or study.</p>
-        <label>Category</label>
-        <select id="a-cat">
+        <select id="ac">
           <option value="cv">Job Application / CV</option>
           <option value="study">Fast Study Summary</option>
           <option value="post">Social Media Post</option>
         </select>
-        <label>Topic</label>
-        <input type="text" id="a-top" placeholder="Enter topic..." />
-        <button type="button" onclick="doAI()">Build Prompt</button>
-        <div class="res" id="a-out">Choose category and click Build</div>
+        <input type="text" id="at" placeholder="Enter topic..." />
+        <button type="button" onclick="makeA()">Build Prompt</button>
+        <div class="res" id="ao">Choose category and click Build</div>
       </div>
-
-      <div class="card" id="savings">
+      <div class="card" id="sav">
         <h2>5. Savings Estimator</h2>
-        <p>Calculate total saved over years.</p>
-        <label>Monthly Save</label>
-        <input type="number" id="s-m" value="150" />
-        <label>Years</label>
-        <input type="number" id="s-y" value="3" />
-        <button type="button" onclick="doSav()">Estimate</button>
-        <div class="res" id="s-out">Total: 5,400</div>
+        <input type="number" id="sm" value="150" />
+        <input type="number" id="sy" value="3" />
+        <button type="button" onclick="calcS()">Estimate</button>
+        <div class="res" id="so">Total: 5,400</div>
       </div>
-
       <div class="card" id="game">
         <h2>6. Reflex Speed Test</h2>
-        <p>Click as soon as the button turns green.</p>
-        <button type="button" id="g-btn" style="height:96px; font-size:16px; background:#10B981; color:#020617;" onclick="doGame()">START TEST</button>
-        <div class="res" id="g-out">Beat 200ms!</div>
+        <button type="button" id="gb" style="height:96px;background:#10B981;color:#020617;font-size:16px" onclick="playG()">START TEST</button>
+        <div class="res" id="go">Beat 200ms!</div>
       </div>
     </div>
-
-    <section class="card">
+    <div class="card">
       <h2>ZeroCentPlus Connected Network</h2>
-      <p>Open any portal below directly:</p>
-      <div class="eco-grid">
-        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
-          <div class="eco-tag">Space &amp; Sci-Fi</div>
-          <div class="eco-title">ZeroCentPlus Horizon</div>
-          <div class="eco-desc">Futuristic space telemetry, ZK proofs, and interactive labs.</div>
-        </a>
-        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
-          <div class="eco-tag">Deals &amp; Arcade</div>
-          <div class="eco-title">Smart Deal &amp; Arcade Hub</div>
-          <div class="eco-desc">Play reflex arcade games and claim verified partner deals.</div>
-        </a>
-        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
-          <div class="eco-tag">Web3 Utility</div>
-          <div class="eco-title">Solana Fountain</div>
-          <div class="eco-desc">Reclaim locked SOL rent and scan wallet safety.</div>
-        </a>
-        <a class="eco-card" href="https://binance.com" target="_blank" rel="noreferrer">
-          <div class="eco-tag">Partner Bonus</div>
-          <div class="eco-title">20% Fee Rebate</div>
-          <div class="eco-desc">Register with code 1035190793 for lifetime fee discounts.</div>
-        </a>
-      </div>
-    </section>
+      <div class="eco" id="eco-box"></div>
+    </div>
   </div>
-
-  <footer>&copy; 2026 ZeroCentPlus Network &bull; dkirva@gmail.com</footer>
-
   <script>
-    function doLoan() {
-      const a = parseFloat(document.getElementById('l-amt').value) || 0;
-      const r = (parseFloat(document.getElementById('l-rate').value) || 0) / 100 / 12;
-      const n = parseFloat(document.getElementById('l-m').value) || 1;
-      const p = r > 0 ? (a * r) / (1 - Math.pow(1 + r, -n)) : a / n;
-      document.getElementById('l-out').innerText = p.toFixed(2) + " / month";
+    const d = "." + "vercel" + ".app/";
+    const links = [
+      { name: "Space Lab (Horizon)", desc: "Futuristic space & ZK labs", url: "https://" + "zerocentplus-horizon" + d },
+      { name: "Deals & Arcade Hub", desc: "Reflex arcade & partner deals", url: "https://" + "smart-deal-arcade-hub" + d },
+      { name: "Solana Fountain", desc: "Reclaim locked SOL rent", url: "https://" + "solana-reclaimer" + d },
+      { name: "20% Fee Rebate", desc: "Binance partner code 1035190793", url: "https://" + "accounts.binance" + ".com/register?ref=1035190793" }
+    ];
+    links.forEach(x => {
+      document.getElementById("top-nav").innerHTML += `<a href="${x.url}" target="_blank" rel="noreferrer">${x.name}</a>`;
+      document.getElementById("eco-box").innerHTML += `<a href="${x.url}" target="_blank" rel="noreferrer"><b>${x.name}</b><br><small style="color:#94A3B8">${x.desc}</small></a>`;
+    });
+    function calcL(){const a=+la.value||0,r=(+lr.value||0)/1200,n=+lm.value||1;lo.innerText=(r>0?(a*r)/(1-Math.pow(1+r,-n)):a/n).toFixed(2)+" / month";}
+    function makeP(){const l=Math.min(32,Math.max(8,+pl.value||16)),c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";let o="";for(let i=0;i<l;i++)o+=c[Math.floor(Math.random()*c.length)];po.innerText=o;}
+    function makeQ(){const t=encodeURIComponent(qt.value||location.href);qo.innerHTML=`<img src="https://${"api.qrserver"}.com/v1/create-qr-code/?size=140x140&data=${t}" style="background:#fff;padding:6px;border-radius:8px"/>`;}
+    function makeA(){const t=at.value||"my project",m={cv:`Write a CV & cover letter for ${t}.`,study:`Summarize ${t} in 5 points.`,post:`Write 3 viral posts about ${t}.`};ao.innerText=m[ac.value];}
+    function calcS(){so.innerText="Total: "+((+sm.value||0)*12*(+sy.value||1)).toLocaleString();}
+    let st=0,t0=0,tm;
+    function playG(){
+      if(st===0){st=1;gb.style.background="#F59E0B";gb.innerText="WAIT...";tm=setTimeout(()=>{st=2;t0=performance.now();gb.style.background="#22C55E";gb.innerText="CLICK!";},1200+Math.random()*1800);}
+      else if(st===1){clearTimeout(tm);st=0;gb.style.background="#EF4444";gb.innerText="TOO EARLY!";}
+      else{const ms=Math.round(performance.now()-t0);st=0;gb.style.background="#38BDF8";gb.innerText=ms+" ms — AGAIN";go.innerText="Your Score: "+ms+" ms";}
     }
-    function doPass() {
-      const len = Math.min(32, Math.max(8, parseInt(document.getElementById('p-len').value) || 16));
-      const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
-      let out = "";
-      for (let i = 0; i < len; i++) out += c[Math.floor(Math.random() * c.length)];
-      document.getElementById('p-out').innerText = out;
-      if (navigator.clipboard) navigator.clipboard.writeText(out);
-    }
-    function doQR() {
-      const txt = encodeURIComponent(document.getElementById('q-txt').value || location.href);
-      document.getElementById('q-out').innerHTML = `<img src="https://qrserver.com{txt}" alt="QR" style="background:#fff;padding:6px;border-radius:8px;" />`;
-    }
-    function doAI() {
-      const cat = document.getElementById('a-cat').value;
-      const top = document.getElementById('a-top').value || "my project";
-      const d = {
-cv: Write a concise cover letter and 5 resume bullet points for ${top}.,
-study: Summarize the core concepts of ${top} in 5 simple bullet points.,
-post: Write 3 short, engaging social media posts about ${top}.
-};
-document.getElementById('a-out').innerText = d[cat];
-}
-function doSav() {
-const m = parseFloat(document.getElementById('s-m').value) || 0;
-const y = parseFloat(document.getElementById('s-y').value) || 1;
-document.getElementById('s-out').innerText = "Total: " + (m * 12 * y).toLocaleString();
-}
-let st = "idle", t0 = 0, tm = null;
-function doGame() {
-const b = document.getElementById('g-btn');
-const o = document.getElementById('g-out');
-if (st === "idle") {
-st = "wait"; b.style.background = "#F59E0B"; b.innerText = "WAIT...";
-tm = setTimeout(() => { st = "go"; t0 = performance.now(); b.style.background = "#22C55E"; b.innerText = "CLICK!"; }, 1200 + Math.random() * 1800);
-} else if (st === "wait") {
-clearTimeout(tm); st = "idle"; b.style.background = "#EF4444"; b.innerText = "TOO EARLY!";
-} else {
-const ms = Math.round(performance.now() - t0);
-st = "idle"; b.style.background = "#38BDF8"; b.innerText = ms + " ms — AGAIN";
-o.innerHTML = Score: <b>${ms} ms</b>! <a href="https://t.me{encodeURIComponent(location.href)}&text=${encodeURIComponent('My reflex score: ' + ms + 'ms')}" target="_blank" style="color:#38BDF8;">Share</a>;
-}
-}
-fetch("coingecko.com")
-.then(r => r.json())
-.then(d => { document.getElementById('ticker').innerText = BTC: $${d.bitcoin.usd}  |  ETH: $${d.ethereum.usd}  |  SOL: $${d.solana.usd}  |  LIVE RATES; })
-.catch(() => {});
-
+  </script>
+</body>
+</html>
