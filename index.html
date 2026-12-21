@@ -29,7 +29,7 @@
     button:hover { background: #0284C7; }
     .res { margin-top: 10px; padding: 10px; background: #020617; border: 1px solid #1E293B; border-radius: 8px; font-family: monospace; font-size: 13px; color: #A7F3D0; word-break: break-all; }
     .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .eco-card { display: block; text-decoration: none; background: #1E293B; border: 1px solid #334155; padding: 14px; border-radius: 12px; color: #F8FAFC; cursor: pointer; }
+    .eco-card { display: block; text-decoration: none; background: #1E293B; border: 1px solid #334155; padding: 14px; border-radius: 12px; color: #F8FAFC; }
     .eco-card:hover { border-color: #38BDF8; }
     .eco-tag { font-size: 11px; font-weight: 800; color: #38BDF8; text-transform: uppercase; }
     .eco-title { font-size: 15px; font-weight: 800; margin: 4px 0; }
@@ -48,9 +48,9 @@
       <a href="#qr">QR</a>
       <a href="#ai">AI Helper</a>
       <a href="#game">Game</a>
-      <a href="#" id="nav-space" target="_blank" rel="noreferrer">Space Lab</a>
-      <a href="#" id="nav-deals" target="_blank" rel="noreferrer">Deals &amp; Arcade</a>
-      <a href="#" id="nav-solana" target="_blank" rel="noreferrer">Solana Fountain</a>
+      <a href="https://vercel.app" target="_blank" rel="noreferrer">Space Lab</a>
+      <a href="https://vercel.app" target="_blank" rel="noreferrer">Deals &amp; Arcade</a>
+      <a href="https://vercel.app" target="_blank" rel="noreferrer">Solana Fountain</a>
     </div>
   </nav>
 
@@ -130,22 +130,22 @@
       <h2>ZeroCentPlus Connected Network</h2>
       <p>Open any portal below directly:</p>
       <div class="eco-grid">
-        <a class="eco-card" id="card-space" href="#" target="_blank" rel="noreferrer">
+        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
           <div class="eco-tag">Space &amp; Sci-Fi</div>
           <div class="eco-title">ZeroCentPlus Horizon</div>
           <div class="eco-desc">Futuristic space telemetry, ZK proofs, and interactive labs.</div>
         </a>
-        <a class="eco-card" id="card-deals" href="#" target="_blank" rel="noreferrer">
+        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
           <div class="eco-tag">Deals &amp; Arcade</div>
           <div class="eco-title">Smart Deal &amp; Arcade Hub</div>
           <div class="eco-desc">Play reflex arcade games and claim verified partner deals.</div>
         </a>
-        <a class="eco-card" id="card-solana" href="#" target="_blank" rel="noreferrer">
+        <a class="eco-card" href="https://vercel.app" target="_blank" rel="noreferrer">
           <div class="eco-tag">Web3 Utility</div>
           <div class="eco-title">Solana Fountain</div>
           <div class="eco-desc">Reclaim locked SOL rent and scan wallet safety.</div>
         </a>
-        <a class="eco-card" id="card-partner" href="#" target="_blank" rel="noreferrer">
+        <a class="eco-card" href="https://binance.com" target="_blank" rel="noreferrer">
           <div class="eco-tag">Partner Bonus</div>
           <div class="eco-title">20% Fee Rebate</div>
           <div class="eco-desc">Register with code 1035190793 for lifetime fee discounts.</div>
@@ -157,20 +157,6 @@
   <footer>&copy; 2026 ZeroCentPlus Network &bull; dkirva@gmail.com</footer>
 
   <script>
-    const hostSuffix = "." + "vercel" + ".app/";
-    const uSpace = "https://" + "zerocentplus-horizon" + hostSuffix;
-    const uDeals = "https://" + "smart-deal-arcade-hub" + hostSuffix;
-    const uSolana = "https://" + "solana-reclaimer" + hostSuffix;
-    const uPartner = "https://" + "accounts.binance" + ".com/register?ref=1035190793";
-
-    document.getElementById("nav-space").href = uSpace;
-    document.getElementById("nav-deals").href = uDeals;
-    document.getElementById("nav-solana").href = uSolana;
-    document.getElementById("card-space").href = uSpace;
-    document.getElementById("card-deals").href = uDeals;
-    document.getElementById("card-solana").href = uSolana;
-    document.getElementById("card-partner").href = uPartner;
-
     function doLoan() {
       const a = parseFloat(document.getElementById('l-amt').value) || 0;
       const r = (parseFloat(document.getElementById('l-rate').value) || 0) / 100 / 12;
@@ -183,18 +169,17 @@
       const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
       let out = "";
       for (let i = 0; i < len; i++) out += c[Math.floor(Math.random() * c.length)];
-document.getElementById('p-out').innerText = out;
-if (navigator.clipboard) navigator.clipboard.writeText(out);
-}
-function doQR() {
-const txt = encodeURIComponent(document.getElementById('q-txt').value || location.href);
-const qrUrl = "https://" + "api.qrserver" + ".com/v1/create-qr-code/?size=150x150&data=" + txt;
-document.getElementById('q-out').innerHTML = <img src="${qrUrl}" alt="QR" style="background:#fff;padding:6px;border-radius:8px;" />;
-}
-function doAI() {
-const cat = document.getElementById('a-cat').value;
-const top = document.getElementById('a-top').value || "my project";
-const d = {
+      document.getElementById('p-out').innerText = out;
+      if (navigator.clipboard) navigator.clipboard.writeText(out);
+    }
+    function doQR() {
+      const txt = encodeURIComponent(document.getElementById('q-txt').value || location.href);
+      document.getElementById('q-out').innerHTML = `<img src="https://qrserver.com{txt}" alt="QR" style="background:#fff;padding:6px;border-radius:8px;" />`;
+    }
+    function doAI() {
+      const cat = document.getElementById('a-cat').value;
+      const top = document.getElementById('a-top').value || "my project";
+      const d = {
 cv: Write a concise cover letter and 5 resume bullet points for ${top}.,
 study: Summarize the core concepts of ${top} in 5 simple bullet points.,
 post: Write 3 short, engaging social media posts about ${top}.
@@ -218,11 +203,11 @@ clearTimeout(tm); st = "idle"; b.style.background = "#EF4444"; b.innerText = "TO
 } else {
 const ms = Math.round(performance.now() - t0);
 st = "idle"; b.style.background = "#38BDF8"; b.innerText = ms + " ms — AGAIN";
-const shareUrl = "https://" + "t.me" + "/share/url?url=" + encodeURIComponent(location.href) + "&text=" + encodeURIComponent("My reflex score: " + ms + "ms");
-o.innerHTML = Score: <b>${ms} ms</b>! <a href="${shareUrl}" target="_blank" style="color:#38BDF8;">Share</a>;
+o.innerHTML = Score: <b>${ms} ms</b>! <a href="https://t.me{encodeURIComponent(location.href)}&text=${encodeURIComponent('My reflex score: ' + ms + 'ms')}" target="_blank" style="color:#38BDF8;">Share</a>;
 }
 }
-fetch("https://" + "api.coingecko" + ".com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd")
+fetch("coingecko.com")
 .then(r => r.json())
 .then(d => { document.getElementById('ticker').innerText = BTC: $${d.bitcoin.usd}  |  ETH: $${d.ethereum.usd}  |  SOL: $${d.solana.usd}  |  LIVE RATES; })
 .catch(() => {});
+
