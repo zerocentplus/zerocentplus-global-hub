@@ -86,18 +86,14 @@
       <div class="eco" id="eco-box"></div>
     </div>
   </div>
-   <script>
-    const h1 = ["zerocentplus", "horizon"].join("-");
-    const h2 = ["smart", "deal", "arcade", "hub"].join("-");
-    const h3 = ["solana", "reclaimer"].join("-");
-    const dom = ["vercel", "app"].join(".");
-    const proto = "https" + "://";
-
+     <script>
+    const proto = String.fromCharCode(104,116,116,112,115,58,47,47);
+    const d = ".vercel.app/";
     const list = [
-      { n: "Space Lab", t: "Futuristic space & ZK labs", u: proto + h1 + "." + dom + "/" },
-      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: proto + h2 + "." + dom + "/" },
-      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: proto + h3 + "." + dom + "/" },
-      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: proto + ["accounts", "binance", "com"].join(".") + "/register?ref=1035190793" }
+      { n: "Space Lab", t: "Futuristic space & ZK labs", u: proto + "zerocentplus-horizon" + d },
+      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: proto + "smart-deal-arcade-hub" + d },
+      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: proto + "solana-reclaimer" + d },
+      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: proto + "https://binance.com" }
     ];
 
     list.forEach(x => {
@@ -105,21 +101,54 @@
       document.getElementById("eco-box").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer"><b>${x.n}</b><br><small style="color:#94A3B8">${x.t}</small></a>`;
     });
 
-    function calcL(){const a=+la.value||0,r=(+lr.value||0)/1200,n=+lm.value||1;lo.innerText=(r>0?(a*r)/(1-Math.pow(1+r,-n)):a/n).toFixed(2)+" / month";}
-    function makeP(){const l=Math.min(32,Math.max(8,+pl.value||16)),c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";let o="";for(let i=0;i<l;i++)o+=c[Math.floor(Math.random()*c.length)];po.innerText=o;}
-    function makeQ(){
-      const t=encodeURIComponent(qt.value||location.href);
-      const qHost = ["api", "qrserver", "com"].join(".");
-      qo.innerHTML=`<img src="${proto}${qHost}/v1/create-qr-code/?size=140x140&data=${t}" alt="QR" style="background:#fff;padding:6px;border-radius:8px"/>`;
+    function calcL() {
+      const a = parseFloat(document.getElementById("la").value) || 0;
+      const r = (parseFloat(document.getElementById("lr").value) || 0) / 1200;
+      const n = parseFloat(document.getElementById("lm").value) || 1;
+      const res = r > 0 ? (a * r) / (1 - Math.pow(1 + r, -n)) : a / n;
+      document.getElementById("lo").innerText = res.toFixed(2) + " / month";
     }
-    function makeA(){const t=at.value||"my project",m={cv:`Write a CV & cover letter for ${t}.`,study:`Summarize ${t} in 5 points.`,post:`Write 3 viral posts about ${t}.`};ao.innerText=m[ac.value];}
-    function calcS(){so.innerText="Total: "+((+sm.value||0)*12*(+sy.value||1)).toLocaleString();}
-    let st=0,t0=0,tm;
-    function playG(){
-      if(st===0){st=1;gb.style.background="#F59E0B";gb.innerText="WAIT...";tm=setTimeout(()=>{st=2;t0=performance.now();gb.style.background="#22C55E";gb.innerText="CLICK!";},1200+Math.random()*1800);}
-      else if(st===1){clearTimeout(tm);st=0;gb.style.background="#EF4444";gb.innerText="TOO EARLY!";}
-      else{const ms=Math.round(performance.now()-t0);st=0;gb.style.background="#38BDF8";gb.innerText=ms+" ms — AGAIN";go.innerText="Your Score: "+ms+" ms";}
+    function makeP() {
+      const l = Math.min(32, Math.max(8, parseInt(document.getElementById("pl").value) || 16));
+      const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+      let o = "";
+      for (let i = 0; i < l; i++) o += c[Math.floor(Math.random() * c.length)];
+      document.getElementById("po").innerText = o;
+    }
+    function makeQ() {
+      const t = encodeURIComponent(document.getElementById("qt").value || location.href);
+      document.getElementById("qo").innerHTML = `<img src="${proto}https://qrserver.com{t}" alt="QR" style="background:#fff;padding:6px;border-radius:8px"/>`;
+    }
+    function makeA() {
+      const t = document.getElementById("at").value || "my project";
+      const m = {
+        cv: "Write a CV & cover letter for " + t,
+        study: "Summarize " + t + " in 5 points.",
+        post: "Write 3 viral posts about " + t
+      };
+      document.getElementById("ao").innerText = m[document.getElementById("ac").value];
+    }
+    function calcS() {
+      const m = parseFloat(document.getElementById("sm").value) || 0;
+      const y = parseFloat(document.getElementById("sy").value) || 1;
+      document.getElementById("so").innerText = "Total: " + (m * 12 * y).toLocaleString();
+    }
+    let st = 0, t0 = 0, tm;
+    function playG() {
+      const gb = document.getElementById("gb");
+      const go = document.getElementById("go");
+      if (st === 0) {
+        st = 1; gb.style.background = "#F59E0B"; gb.innerText = "WAIT...";
+        tm = setTimeout(() => { st = 2; t0 = performance.now(); gb.style.background = "#22C55E"; gb.innerText = "CLICK!"; }, 1200 + Math.random() * 1800);
+      } else if (st === 1) {
+        clearTimeout(tm); st = 0; gb.style.background = "#EF4444"; gb.innerText = "TOO EARLY!";
+      } else {
+        const ms = Math.round(performance.now() - t0);
+        st = 0; gb.style.background = "#38BDF8"; gb.innerText = ms + " ms — AGAIN";
+        go.innerText = "Your Score: " + ms + " ms";
+      }
     }
   </script>
 </body>
 </html>
+
