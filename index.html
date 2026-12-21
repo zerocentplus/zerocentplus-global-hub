@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroCentPlus Daily Hub — Free Calculators, QR Maker, Password Tool & Games</title>
+  <meta name="description" content="Free everyday online utilities for everyone: loan payment calculator, password generator, QR code creator, AI helper, speed games, and space lab." />
+  <script src="https://quge5.com" data-zone="325386" async data-cfasync="false"></script>
+  <meta name="monetag" content="dc68abadaed7014d25fe89f02af9d8cd">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B1120; color: #F8FAFC; line-height: 1.5; }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0F172A; border-bottom: 1px solid #1E293B; position: sticky; top: 0; z-index: 50; }
+    .brand { font-weight: 900; font-size: 18px; color: #38BDF8; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a { color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: #1E293B; }
+    .nav-links a:hover { background: #334155; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+    .hero { text-align: center; padding: 28px 20px; background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); border: 1px solid #334155; border-radius: 20px; margin-bottom: 24px; }
+    .hero h1 { margin: 0 0 8px 0; font-size: 26px; }
+    .hero p { margin: 0 auto; max-width: 680px; color: #94A3B8; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: #0F172A; border: 1px solid #1E293B; border-radius: 18px; padding: 20px; }
+    .card h2 { margin: 0 0 6px 0; font-size: 18px; color: #38BDF8; }
+    .card p { margin: 0 0 12px 0; font-size: 13px; color: #94A3B8; }
+    label { display: block; font-size: 12px; color: #CBD5E1; margin-bottom: 4px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #F8FAFC; margin-bottom: 10px; font-size: 14px; }
+    button { width: 100%; padding: 11px; border: 0; border-radius: 10px; background: #0EA5E9; color: #FFFFFF; font-weight: 800; font-size: 14px; cursor: pointer; }
+    button:hover { background: #0284C7; }
+    .result-box { margin-top: 12px; padding: 12px; background: #020617; border: 1px solid #1E293B; border-radius: 10px; font-family: monospace; font-size: 13px; color: #A7F3D0; word-break: break-all; }
+    .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .eco-card { display: block; text-decoration: none; background: #1E293B; border: 1px solid #334155; padding: 16px; border-radius: 14px; color: #F8FAFC; }
+    .eco-card:hover { border-color: #38BDF8; }
+    .eco-tag { font-size: 11px; font-weight: 800; color: #38BDF8; text-transform: uppercase; }
+    .eco-title { font-size: 16px; font-weight: 800; margin: 4px 0; }
+    .eco-desc { font-size: 12px; color: #94A3B8; }
+    footer { text-align: center; padding: 24px; font-size: 12px; color: #64748B; border-top: 1px solid #1E293B; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#" class="brand">ZEROCENTPLUS DAILY HUB</a>
+    <div class="nav-links" id="top-links">
+      <a href="#loan">Loan Calculator</a>
+      <a href="#password">Password Maker</a>
+      <a href="#qr">QR Generator</a>
+      <a href="#ai-helper">AI Helper</a>
+      <a href="#reflex">Speed Game</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Free Everyday Tools for Everyone — Simple, Fast &amp; Useful</h1>
+      <p>Calculate monthly loan payments, create strong passwords, generate instant QR codes, write better with AI, or explore our Space &amp; Arcade worlds.</p>
+    </section>
+
+    <div class="grid">
+      <!-- 1. LOAN & INSTALLMENT CALCULATOR -->
+      <div class="card" id="loan">
+        <h2>1. Loan &amp; Monthly Payment Calculator</h2>
+        <p>Find out your exact monthly payment for any loan, car, or home installment.</p>
+        <label>Loan Amount ($ / €)</label>
+        <input type="number" id="loan-amt" value="5000" />
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="loan-rate" value="8.5" />
+        <label>Duration (Months)</label>
+        <input type="number" id="loan-months" value="24" />
+        <button onclick="calcLoan()">Calculate Monthly Payment</button>
+        <div class="result-box" id="loan-res">Monthly Payment: $227.28 / month</div>
+      </div>
+
+      <!-- 2. INSTANT STRONG PASSWORD GENERATOR -->
+      <div class="card" id="password">
+        <h2>2. Strong Password Generator</h2>
+        <p>Create an unbreakable password for your email, bank, or social accounts in 1 click.</p>
+        <label>Password Length (8–32)</label>
+        <input type="number" id="pass-len" value="16" min="8" max="32" />
+        <button onclick="makePass()">Generate &amp; Copy Password</button>
+        <div class="result-box" id="pass-res">Click above to generate a secure password</div>
+      </div>
+
+      <!-- 3. FREE QR CODE CREATOR -->
+      <div class="card" id="qr">
+        <h2>3. Instant QR Code Generator</h2>
+        <p>Turn any website link, Wi-Fi info, or text into a scannable QR code image.</p>
+        <label>Enter Link or Text</label>
+        <input type="text" id="qr-text" placeholder="https://example.com or My WiFi" />
+        <button onclick="makeQR()">Create QR Code</button>
+        <div class="result-box" id="qr-res" style="text-align:center;">Your QR image will appear here</div>
+      </div>
+
+      <!-- 4. EVERYDAY AI TEXT & IDEA HELPER -->
+      <div class="card" id="ai-helper">
+        <h2>4. Everyday AI Writing Helper</h2>
+        <p>Ready-to-use templates for CVs, study summaries, social posts, and emails.</p>
+        <label>Choose Template</label>
+        <select id="ai-goal">
+          <option value="cv">Professional CV / Cover Letter</option>
+          <option value="study">Summarize Any Book or Lesson Fast</option>
+          <option value="social">Viral Social Media Post Idea</option>
+          <option value="budget">Personal Monthly Budget Plan</option>
+        </select>
+        <label>Your Subject</label>
+        <input type="text" id="ai-topic" placeholder="e.g. Sales manager, English exam, travel..." />
+        <button onclick="genPrompt()">Get Ready AI Prompt</button>
+        <div class="result-box" id="ai-res">Select a template and click above.</div>
+      </div>
+
+      <!-- 5. SAVINGS GROWTH CALCULATOR -->
+      <div class="card" id="savings">
+        <h2>5. Personal Savings Planner</h2>
+        <p>See how small monthly savings grow over time.</p>
+        <label>Monthly Savings ($ / €)</label>
+        <input type="number" id="sav-m" value="150" />
+        <label>Years to Save</label>
+        <input type="number" id="sav-y" value="3" />
+        <button onclick="calcSav()">Calculate Total Saved</button>
+        <div class="result-box" id="sav-res">Total Saved in 3 Years: $5,400+</div>
+      </div>
+
+      <!-- 6. VIRAL REFLEX SPEED GAME -->
+      <div class="card" id="reflex">
+        <h2>6. Reaction Speed Challenge</h2>
+        <p>Tap as soon as the box turns green! Share your score with friends.</p>
+        <button id="reflex-btn" style="height:105px; font-size:18px; background:#10B981; color:#020617;" onclick="handleReflex()">START SPEED TEST</button>
+        <div class="result-box" id="reflex-res">Average human speed: 250ms. Try to beat 190ms!</div>
+      </div>
+    </div>
+
+    <!-- CONNECTED ZEROCENTPLUS PORTALS (SPACE, GAMES, WEB3) -->
+    <section class="card">
+      <h2>Discover More Free Portals in Our Network</h2>
+      <p>Explore our Space &amp; Sci-Fi Laboratory, Arcade Games, and Digital Tools:</p>
+      <div class="eco-grid" id="eco-cards"></div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 ZeroCentPlus Daily Hub &bull; Free Global Utilities &bull; Contact: dkirva@gmail.com
+  </footer>
+
+  <script>
+    const d = "vercel." + "app";
+    const portals = [
+      { tag: "Space & Sci-Fi World", title: "ZeroCentPlus Horizon", desc: "Explore futuristic space telemetry, sci-fi labs, and interactive simulations.", url: "https://zerocentplus-horizon." + d + "/" },
+      { tag: "Games & Best Deals", title: "Smart Deal & Arcade Hub", desc: "Play fast browser arcade games and grab verified software & partner discounts.", url: "https://smart-deal-arcade-hub." + d + "/" },
+      { tag: "Crypto Wallet Tool", title: "Solana Fountain", desc: "Free non-custodial scanner to clean empty Solana accounts and reclaim locked SOL.", url: "https://solana-reclaimer." + d + "/" }
+    ];
+
+    const ecoWrap = document.getElementById("eco-cards");
+    const navWrap = document.getElementById("top-links");
+    portals.forEach(p => {
+      ecoWrap.innerHTML += `<a class="eco-card" href="${p.url}" target="_blank" rel="noreferrer"><div class="eco-tag">${p.tag}</div><div class="eco-title">${p.title}</div><div class="eco-desc">${p.desc}</div></a>`;
+      navWrap.innerHTML += `<a href="${p.url}" target="_blank" rel="noreferrer">${p.title}</a>`;
+    });
+
+    function calcLoan() {
+      const amt = parseFloat(document.getElementById('loan-amt').value) || 0;
+      const rate = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100 / 12;
+      const months = parseFloat(document.getElementById('loan-months').value) || 1;
+      const pay = rate > 0 ? (amt * rate) / (1 - Math.pow(1 + rate, -months)) : amt / months;
+      document.getElementById('loan-res').innerText = "Monthly Payment: " + pay.toFixed(2) + " / month (Total: " + (pay * months).toFixed(2) + ")";
+    }
+
+function makePass() {
+const len = Math.min(32, Math.max(8, parseInt(document.getElementById('pass-len').value) || 16));
+const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+let pwd = "";
+for (let i = 0; i < len; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+document.getElementById('pass-res').innerText = pwd;
+if (navigator.clipboard) navigator.clipboard.writeText(pwd);
+}
+function makeQR() {
+const txt = encodeURIComponent(document.getElementById('qr-text').value || location.href);
+const qrApi = "https://api.qrserver." + "com/v1/create-qr-code/?size=150x150&data=" + txt;
+document.getElementById('qr-res').innerHTML = <img src="${qrApi}" alt="QR Code" style="border-radius:8px; background:#fff; padding:6px;" />;
+}
+function genPrompt() {
+const g = document.getElementById('ai-goal').value;
+const t = document.getElementById('ai-topic').value || "my daily work";
+const map = {
+cv: Write a strong, modern cover letter and 5 CV bullet points for "${t}" highlighting reliability, fast learning, and measurable results.,
+study: Explain "${t}" in simple everyday language with 5 key takeaways and 3 quick practice questions.,
+social: Write 3 engaging, easy-to-read social media posts about "${t}" with a catchy opening hook and clear call to action.,
+budget: Create a practical 50/30/20 personal monthly budget plan tailored for "${t}" with simple money-saving tips.
+};
+document.getElementById('ai-res').innerText = map[g];
+}
+function calcSav() {
+const m = parseFloat(document.getElementById('sav-m').value) || 0;
+const y = parseFloat(document.getElementById('sav-y').value) || 1;
+document.getElementById('sav-res').innerText = "Total Saved in " + y + " Years: " + (m * 12 * y).toLocaleString();
+}
+let state = "idle", startT = 0, timer = null;
+function handleReflex() {
+const btn = document.getElementById('reflex-btn');
+const res = document.getElementById('reflex-res');
+if (state === "idle") {
+state = "wait";
+btn.style.background = "#F59E0B";
+btn.innerText = "WAIT FOR GREEN...";
+timer = setTimeout(() => {
+state = "go";
+startT = performance.now();
+btn.style.background = "#22C55E";
+btn.innerText = "TAP NOW!";
+}, 1200 + Math.random() * 2000);
+} else if (state === "wait") {
+clearTimeout(timer);
+state = "idle";
+btn.style.background = "#EF4444";
+btn.innerText = "TOO EARLY! TAP TO RETRY";
+} else if (state === "go") {
+const ms = Math.round(performance.now() - startT);
+state = "idle";
+btn.style.background = "#38BDF8";
+btn.innerText = ms + " ms — PLAY AGAIN";
+const tgShare = "https://t." + "me/share/url?url=" + encodeURIComponent(location.href) + "&text=" + encodeURIComponent("I scored " + ms + "ms on ZeroCentPlus Daily Hub!");
+res.innerHTML = Your Speed: <b>${ms} ms</b>! <a href="${tgShare}" target="_blank" style="color:#38BDF8;">Share with Friends</a>;
+}
+}
