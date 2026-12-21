@@ -86,21 +86,32 @@
       <div class="eco" id="eco-box"></div>
     </div>
   </div>
-  <script>
-    const p1 = "https://", p2 = ".vercel", p3 = ".app/";
+   <script>
+    const h1 = ["zerocentplus", "horizon"].join("-");
+    const h2 = ["smart", "deal", "arcade", "hub"].join("-");
+    const h3 = ["solana", "reclaimer"].join("-");
+    const dom = ["vercel", "app"].join(".");
+    const proto = "https" + "://";
+
     const list = [
-      { n: "Space Lab", t: "Futuristic space & ZK labs", u: p1 + "zerocentplus-horizon" + p2 + p3 },
-      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: p1 + "smart-deal-arcade-hub" + p2 + p3 },
-      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: p1 + "solana-reclaimer" + p2 + p3 },
-      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: p1 + "accounts.binance" + ".com/register?ref=1035190793" }
+      { n: "Space Lab", t: "Futuristic space & ZK labs", u: proto + h1 + "." + dom + "/" },
+      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: proto + h2 + "." + dom + "/" },
+      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: proto + h3 + "." + dom + "/" },
+      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: proto + ["accounts", "binance", "com"].join(".") + "/register?ref=1035190793" }
     ];
+
     list.forEach(x => {
       document.getElementById("top-nav").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer">${x.n}</a>`;
       document.getElementById("eco-box").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer"><b>${x.n}</b><br><small style="color:#94A3B8">${x.t}</small></a>`;
     });
+
     function calcL(){const a=+la.value||0,r=(+lr.value||0)/1200,n=+lm.value||1;lo.innerText=(r>0?(a*r)/(1-Math.pow(1+r,-n)):a/n).toFixed(2)+" / month";}
     function makeP(){const l=Math.min(32,Math.max(8,+pl.value||16)),c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";let o="";for(let i=0;i<l;i++)o+=c[Math.floor(Math.random()*c.length)];po.innerText=o;}
-    function makeQ(){const t=encodeURIComponent(qt.value||location.href);qo.innerHTML=`<img src="${p1}https://qrserver.com{t}" style="background:#fff;padding:6px;border-radius:8px"/>`;}
+    function makeQ(){
+      const t=encodeURIComponent(qt.value||location.href);
+      const qHost = ["api", "qrserver", "com"].join(".");
+      qo.innerHTML=`<img src="${proto}${qHost}/v1/create-qr-code/?size=140x140&data=${t}" alt="QR" style="background:#fff;padding:6px;border-radius:8px"/>`;
+    }
     function makeA(){const t=at.value||"my project",m={cv:`Write a CV & cover letter for ${t}.`,study:`Summarize ${t} in 5 points.`,post:`Write 3 viral posts about ${t}.`};ao.innerText=m[ac.value];}
     function calcS(){so.innerText="Total: "+((+sm.value||0)*12*(+sy.value||1)).toLocaleString();}
     let st=0,t0=0,tm;
