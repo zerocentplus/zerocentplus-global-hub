@@ -1,170 +1,312 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroCentPlus Hub</title>
-  <meta name="monetag" content="5d27caa97dbfb493e1c211d3f462ad35">
-  <meta name="google-site-verification" content="ZOXLYjNL-K-4z8Zpmk0J61qdMjSOjYgvjUCgMw2CIek" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroCentPlus Global Hub — Open Utilities, Security & Research Network</title>
+  <meta name="description" content="ZeroCentPlus Global Hub: Minimalist daily financial & cryptographic utilities, unified Web3 & AI security ecosystem, and moderated technical discourse.">
+  <!-- Monetag MultiTag -->
+  <script src="https://quge5.com" data-zone="326867" async data-cfasync="false"></script>
   <style>
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0B1120;color:#F8FAFC}
-    .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 20px;background:#0F172A;border-bottom:1px solid #1E293B}
-    .brand{font-weight:900;font-size:17px;color:#38BDF8;text-decoration:none}
-    .nav-links{display:flex;flex-wrap:wrap;gap:6px}
-    .nav-links a{color:#E2E8F0;text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:#1E293B}
-    .container{max-width:1100px;margin:0 auto;padding:20px 16px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
-    .card{background:#0F172A;border:1px solid #1E293B;border-radius:16px;padding:18px}
-    .card h2{margin:0 0 6px;font-size:17px;color:#38BDF8}
-    input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#020617;color:#F8FAFC;margin:6px 0 10px}
-    button{width:100%;padding:10px;border:0;border-radius:8px;background:#0EA5E9;color:#fff;font-weight:700;cursor:pointer}
-    .res{margin-top:10px;padding:10px;background:#020617;border:1px solid #1E293B;border-radius:8px;font-family:monospace;font-size:13px;color:#A7F3D0;word-break:break-all}
-    .eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    .eco a{display:block;text-decoration:none;background:#1E293B;border:1px solid #334155;padding:14px;border-radius:12px;color:#F8FAFC}
-    .eco a:hover{border-color:#38BDF8}
+    :root {
+      --bg: #09090B;
+      --surface: #121216;
+      --border: #27272A;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+      --accent: #38BDF8;
+      --accent-hover: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .pill {
+      background: #1E293B;
+      color: var(--accent) !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      font-weight: 600;
+    }
+    .hero { padding: 48px 0 32px; text-align: center; }
+    .hero h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 1rem; }
+    .ad-slot { display: flex; justify-content: center; margin: 20px auto 36px; min-height: 90px; }
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    input, select {
+      width: 100%;
+      background: #18181B;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    button, .btn {
+      display: inline-block;
+      background: var(--accent-hover);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+    button:hover, .btn:hover { opacity: 0.9; }
+    .result { margin-top: 12px; font-size: 0.92rem; color: var(--accent); font-weight: 600; word-break: break-all; }
+    .eco-card { transition: border-color 0.2s; }
+    .eco-card:hover { border-color: var(--accent); }
+    .tag { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+    .forum-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 56px;
+    }
+    .forum-note {
+      background: #18181B;
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
   </style>
-<script src="https://quge5.com/88/tag.min.js" data-zone="326867" async data-cfasync="false"></script>
 </head>
 <body>
-  <nav class="nav">
-    <a href="#" class="brand">ZEROCENTPLUS HUB</a>
-    <div class="nav-links" id="top-nav">
-      <a href="#loan">Loan</a>
-      <a href="#pass">Password</a>
-      <a href="#qr">QR</a>
-      <a href="#ai">AI Helper</a>
-      <a href="#game">Game</a>
-    </div>
-  </nav>
-  <div class="container">
-    <div class="grid">
-      <div class="card" id="loan">
-        <h2>1. Payment Calculator</h2>
-        <input type="number" id="la" value="5000" />
-        <input type="number" id="lr" value="8.5" />
-        <input type="number" id="lm" value="24" />
-        <button type="button" id="btn-loan">Calculate</button>
-        <div class="res" id="lo">227.28 / month</div>
-      </div>
-      <div class="card" id="pass">
-        <h2>2. Password Generator</h2>
-        <input type="number" id="pl" value="16" min="8" max="32" />
-        <button type="button" id="btn-pass">Generate Password</button>
-        <div class="res" id="po">Ready</div>
-      </div>
-      <div class="card" id="qr">
-        <h2>3. QR Code Maker</h2>
-        <input type="text" id="qt" placeholder="Enter text or link" />
-        <button type="button" id="btn-qr">Generate QR</button>
-        <div class="res" id="qo" style="text-align:center">QR preview</div>
-      </div>
-      <div class="card" id="ai">
-        <h2>4. AI Prompt Builder</h2>
-        <select id="ac">
-          <option value="cv">Job Application / CV</option>
-          <option value="study">Fast Study Summary</option>
-          <option value="post">Social Media Post</option>
-        </select>
-        <input type="text" id="at" placeholder="Enter topic..." />
-        <button type="button" id="btn-ai">Build Prompt</button>
-        <div class="res" id="ao">Choose category and click Build</div>
-      </div>
-      <div class="card" id="sav">
-        <h2>5. Savings Estimator</h2>
-        <input type="number" id="sm" value="150" />
-        <input type="number" id="sy" value="3" />
-        <button type="button" id="btn-sav">Estimate</button>
-        <div class="res" id="so">Total: 5,400</div>
-      </div>
-      <div class="card" id="game">
-        <h2>6. Reflex Speed Test</h2>
-        <button type="button" id="gb" style="height:96px;background:#10B981;color:#020617;font-size:16px">START TEST</button>
-        <div class="res" id="go">Beat 200ms!</div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>ZeroCentPlus Connected Network</h2>
-      <div class="eco" id="eco-box"></div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">ZEROCENT<span>PLUS</span> // GLOBAL HUB</a>
+    <div class="nav-links">
+      <a href="#utilities">Utilities</a>
+      <a href="#ecosystem">Ecosystem (6)</a>
+      <a href="#discourse">Discourse</a>
+      <a href="https://framer.website" target="_blank">Institutional Dossier ↗</a>
+      <a href="https://gumroad.com" target="_blank" class="pill">Audit Suite ($6.99)</a>
     </div>
   </div>
-  <script>
-    const pr = String.fromCharCode(104,116,116,112,115,58,47,47);
-    const vDom = ["ver", "cel", ".", "app", "/"].join("");
-    const bDom = ["accounts", ".", "bin", "ance", ".", "com", "/register?ref=1035190793"].join("");
-    const qDom = ["api", ".", "qr", "server", ".", "com", "/v1/create-qr-code/?size=140x140&data="].join("");
+</header>
 
-    const list = [
-      { n: "Space Lab", t: "Futuristic space & ZK labs", u: pr + "zerocentplus-horizon." + vDom },
-      { n: "Deals & Arcade", t: "Reflex arcade & partner deals", u: pr + "smart-deal-arcade-hub." + vDom },
-      { n: "Solana Fountain", t: "Reclaim locked SOL rent", u: pr + "solana-reclaimer." + vDom },
-      { n: "20% Fee Rebate", t: "Partner code 1035190793", u: pr + bDom }
-    ];
+<main class="container">
+  <section class="hero">
+    <h1>Precision Utilities & Unified Security Network</h1>
+    <p>Clean, client-side tools, direct access to our six specialized Web3 & AI platforms, and moderated technical discussion.</p>
+  </section>
 
-    list.forEach(x => {
-      document.getElementById("top-nav").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer">${x.n}</a>`;
-      document.getElementById("eco-box").innerHTML += `<a href="${x.u}" target="_blank" rel="noreferrer"><b>${x.n}</b><br><small style="color:#94A3B8">${x.t}</small></a>`;
-    });
+  <!-- AADS Clean Banner -->
+  <div class="ad-slot">
+    <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px; height:90px; border:0px; padding:0; overflow:hidden; background-color: transparent;"></iframe>
+  </div>
 
-    document.getElementById("btn-loan").onclick = function() {
-      const a = parseFloat(document.getElementById("la").value) || 0;
-      const r = (parseFloat(document.getElementById("lr").value) || 0) / 1200;
-      const n = parseFloat(document.getElementById("lm").value) || 1;
-      const res = r > 0 ? (a * r) / (1 - Math.pow(1 + r, -n)) : a / n;
-      document.getElementById("lo").innerText = res.toFixed(2) + " / month";
-    };
+  <!-- 5 Core Uncluttered Utilities -->
+  <div id="utilities" class="section-title">01 // Essential Client-Side Utilities</div>
+  <section class="grid">
+    <div class="card">
+      <div>
+        <h3>Payment & Loan Calculator</h3>
+        <input type="number" id="loanAmt" placeholder="Principal ($)" value="5000">
+        <input type="number" id="loanRate" placeholder="Annual Rate (%)" value="8.5" step="0.1">
+        <input type="number" id="loanMonths" placeholder="Term (Months)" value="24">
+      </div>
+      <div>
+        <button onclick="calcLoan()" style="width:100%">Calculate</button>
+        <div class="result" id="loanRes">227.28 / month</div>
+      </div>
+    </div>
 
-    document.getElementById("btn-pass").onclick = function() {
-      const l = Math.min(32, Math.max(8, parseInt(document.getElementById("pl").value) || 16));
-      const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
-      let o = "";
-      for (let i = 0; i < l; i++) o += c[Math.floor(Math.random() * c.length)];
-      document.getElementById("po").innerText = o;
-    };
+    <div class="card">
+      <div>
+        <h3>Savings & Yield Estimator</h3>
+        <input type="number" id="savMonthly" placeholder="Monthly Deposit ($)" value="150">
+        <input type="number" id="savYears" placeholder="Years" value="3">
+        <input type="number" id="savRate" placeholder="Annual Yield (%)" value="4.5" step="0.1">
+      </div>
+      <div>
+        <button onclick="calcSavings()" style="width:100%">Estimate</button>
+        <div class="result" id="savRes">Total: $5,776.12</div>
+      </div>
+    </div>
 
-    document.getElementById("btn-qr").onclick = function() {
-      const t = encodeURIComponent(document.getElementById("qt").value || location.href);
-      document.getElementById("qo").innerHTML = `<img src="${pr}${qDom}${t}" alt="QR" style="background:#fff;padding:6px;border-radius:8px"/>`;
-    };
+    <div class="card">
+      <div>
+        <h3>Cryptographic Password Generator</h3>
+        <input type="number" id="pwLen" min="12" max="64" value="20" placeholder="Length (12-64)">
+        <p>Generates high-entropy local passwords using Web Crypto API. Zero server transmission.</p>
+      </div>
+      <div>
+        <button onclick="genPass()" style="width:100%">Generate Secure Key</button>
+        <div class="result" id="pwRes">Ready</div>
+      </div>
+    </div>
 
-    document.getElementById("btn-ai").onclick = function() {
-      const t = document.getElementById("at").value || "my project";
-      const m = {
-        cv: "Write a CV & cover letter for " + t,
-        study: "Summarize " + t + " in 5 points.",
-        post: "Write 3 viral posts about " + t
-      };
-      document.getElementById("ao").innerText = m[document.getElementById("ac").value];
-    };
+    <div class="card">
+      <div>
+        <h3>Instant QR Code Generator</h3>
+        <input type="text" id="qrText" placeholder="Enter URL or Wallet Address" value="https://framer.website">
+        <div id="qrBox" style="text-align:center; margin:8px 0;"></div>
+      </div>
+      <div>
+        <button onclick="genQR()" style="width:100%">Create QR</button>
+      </div>
+    </div>
 
-    document.getElementById("btn-sav").onclick = function() {
-      const m = parseFloat(document.getElementById("sm").value) || 0;
-      const y = parseFloat(document.getElementById("sy").value) || 1;
-      document.getElementById("so").innerText = "Total: " + (m * 12 * y).toLocaleString();
-    };
+    <div class="card">
+      <div>
+        <h3>AI Prompt Architect</h3>
+        <select id="promptCat">
+          <option value="audit">Smart Contract Security Review</option>
+          <option value="research">Technical Architecture Diligence</option>
+          <option value="cv">Executive Summary / Brief</option>
+        </select>
+        <p>Generates structured system prompts for high-precision AI analysis.</p>
+      </div>
+      <div>
+        <button onclick="buildPrompt()" style="width:100%">Build Prompt</button>
+        <div class="result" id="promptRes" style="font-weight:400; color:var(--text); font-size:0.82rem;">Select domain and click Build.</div>
+      </div>
+    </div>
+  </section>
 
-    let st = 0, t0 = 0, tm;
-    const gb = document.getElementById("gb");
-    const go = document.getElementById("go");
-    gb.onclick = function() {
-      if (st === 0) {
-        st = 1; gb.style.background = "#F59E0B"; gb.innerText = "WAIT...";
-        tm = setTimeout(() => { st = 2; t0 = performance.now(); gb.style.background = "#22C55E"; gb.innerText = "CLICK!"; }, 1200 + Math.random() * 1800);
-      } else if (st === 1) {
-        clearTimeout(tm); st = 0; gb.style.background = "#EF4444"; gb.innerText = "TOO EARLY!";
-      } else {
-        const ms = Math.round(performance.now() - t0);
-        st = 0; gb.style.background = "#38BDF8"; gb.innerText = ms + " ms — AGAIN";
-        go.innerText = "Your Score: " + ms + " ms";
-      }
-    };
-  </script>
-<!-- BEGIN AADS AD UNIT 2466839 -->
+  <!-- Unified 6-Portal Ecosystem (Zero Duplication) -->
+  <div id="ecosystem" class="section-title">02 // Unified Ecosystem Architecture (6 Specialized Portals)</div>
+  <section class="grid">
+    <div class="card eco-card">
+      <div>
+        <span class="tag">01 • Institutional Headquarters</span>
+        <h3>ZeroCentPlus Main Dossier</h3>
+        <p>Verified 0G Builder credentials, audit register, audio briefings, and encrypted contact channels.</p>
+      </div>
+      <a href="https://framer.website" target="_blank" class="btn">Open Dossier ↗</a>
+    </div>
 
-<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
-          <iframe data-aa='2466839' src='//acceptable.a-ads.com/2466839/?size=Adaptive'
-                            style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
-        </div>
+    <div class="card eco-card">
+      <div>
+        <span class="tag">02 • Solana Mainnet Security</span>
+        <h3>Solana Fountain</h3>
+        <p>18-module non-custodial Solana suite: SPL rent recovery, Panic Evacuator, Dead-Man's Switch & JSON API.</p>
+      </div>
+      <a href="https://vercel.app" target="_blank" class="btn">Launch Solana Suite ↗</a>
+    </div>
 
-<!-- END AADS AD UNIT 2466839 -->
-</body>
-</html>
+    <div class="card eco-card">
+      <div>
+        <span class="tag">03 • Multi-Chain EVM Firewall</span>
+        <h3>EVM Sentinel</h3>
+        <p>Pre-sign calldata X-Ray decoder, ERC-20 unlimited allowance revoker, and phishing contract scanner.</p>
+      </div>
+Launch EVM Sentinel ↗
+04 • Interactive Blueprints
+ZeroCentPlus Visual Lab
+Step-by-step interactive security walkthroughs, AevumGuard guardrails, and safety drills.
+Enter Visual Lab ↗
+05 • Deep-Space & Post-Quantum
+Horizon Quantum Lab
+Post-quantum cryptography sandbox, EIP-7702 research, and NASA Roman L2 / CERN open telemetry.
+Explore Horizon ↗
+06 • Interactive & Deals
+Market Reflex Arcade
+Cognitive reflex speed testing, interactive mini-challenges, and curated ecosystem deals.
+Open Arcade Hub ↗
+03 // Moderated Technical Discourse
+Discourse Policy: Constructive architectural feedback, security research discussions, and ecosystem proposals only. Authenticated via GitHub to prevent low-effort spam.
+
+
+
+Enable JavaScript to view the GitHub-authenticated technical discussion forum.
+© 2026 ZeroCentPlus Ecosystem • Independent Thinking. Verifiable Work. • Payhip Store • Gumroad Store
+function calcLoan() {
+const p = parseFloat(document.getElementById('loanAmt').value) || 0;
+const r = (parseFloat(document.getElementById('loanRate').value) || 0) / 100 / 12;
+const n = parseFloat(document.getElementById('loanMonths').value) || 1;
+const m = r === 0 ? p / n : (p * r) / (1 - Math.pow(1 + r, -n));
+document.getElementById('loanRes').innerText = m.toFixed(2) + ' / month';
+}
+function calcSavings() {
+const m = parseFloat(document.getElementById('savMonthly').value) || 0;
+const y = parseFloat(document.getElementById('savYears').value) || 0;
+const r = (parseFloat(document.getElementById('savRate').value) || 0) / 100 / 12;
+const n = y * 12;
+const tot = r === 0 ? m * n : m * ((Math.pow(1 + r, n) - 1) / r);
+document.getElementById('savRes').innerText = 'Total: $' + tot.toFixed(2);
+}
+function genPass() {
+const len = Math.min(64, Math.max(12, parseInt(document.getElementById('pwLen').value) || 20));
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*_-+=';
+const arr = new Uint32Array(len);
+crypto.getRandomValues(arr);
+let out = '';
+for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+document.getElementById('pwRes').innerText = out;
+}
+function genQR() {
+const val = encodeURIComponent(document.getElementById('qrText').value.trim());
+if (!val) return;
+document.getElementById('qrBox').innerHTML = <img src="https://qrserver.com{val}" alt="QR" style="border-radius:8px; border:1px solid #27272A;">;
+}
+function buildPrompt() {
+const cat = document.getElementById('promptCat').value;
+const map = {
+audit: "Act as a Principal Smart Contract Auditor. Analyze the provided code for reentrancy, access control, and hidden backdoors with severity scores.",
+research: "Perform an architectural failure-mode analysis on the following distributed system. Identify trust assumptions and single points of failure.",
+cv: "Synthesize the following technical milestones into a concise, high-impact executive brief for grant committees."
+};
+document.getElementById('promptRes').innerText = map[cat];
+}
+
+
+
