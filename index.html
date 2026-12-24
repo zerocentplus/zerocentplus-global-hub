@@ -3,197 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZeroCentPlus Global Hub — Open Utilities, Security & Research Network</title>
-  <meta name="description" content="ZeroCentPlus Global Hub: Minimalist daily financial & cryptographic utilities, unified Web3 & AI security ecosystem, and moderated technical discourse.">
-  <link rel="stylesheet" href="style.css"></head>
+  <title>ZeroCentPlus Global Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-
 <header>
   <div class="container nav">
-    <a href="#" class="brand">ZEROCENT<span>PLUS</span> // GLOBAL HUB</a>
+    <a href="#" class="brand">ZEROCENT<span>PLUS</span> // HUB</a>
     <div class="nav-links">
-      <a href="#utilities">Utilities</a>
-      <a href="#ecosystem">Ecosystem (6)</a>
+      <a href="#tools">Tools</a>
+      <a href="#network">Network (6)</a>
       <a href="#discourse">Discourse</a>
-      <a href="https://framer.website" target="_blank">Institutional Dossier ↗</a>
+      <a href="https://framer.website" target="_blank">Main Dossier ↗</a>
       <a href="https://gumroad.com" target="_blank" class="pill">Audit Suite ($6.99)</a>
     </div>
   </div>
 </header>
-
 <main class="container">
-  <section class="hero">
-    <h1>Precision Utilities & Unified Security Network</h1>
-    <p>Clean, client-side tools, direct access to our six specialized Web3 & AI platforms, and moderated technical discussion.</p>
+  <section class="hero" style="padding:28px 0 16px">
+    <h1>Precision Utilities & Security Network</h1>
+    <p>Client-side tools, six specialized portals, and moderated technical discourse.</p>
   </section>
-
-  <!-- AADS Clean Banner -->
-  <div class="ad-slot">
-    <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px; height:90px; border:0px; padding:0; overflow:hidden; background-color: transparent;"></iframe>
+  <div class="ad-slot" style="margin:12px auto 24px">
+    <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px;height:90px;border:0;overflow:hidden;background:transparent"></iframe>
   </div>
-
-  <!-- 5 Core Uncluttered Utilities -->
-  <div id="utilities" class="section-title">01 // Essential Client-Side Utilities</div>
-  <section class="grid">
-    <div class="card">
-      <div>
-        <h3>Payment & Loan Calculator</h3>
-        <input type="number" id="loanAmt" placeholder="Principal ($)" value="5000">
-        <input type="number" id="loanRate" placeholder="Annual Rate (%)" value="8.5" step="0.1">
-        <input type="number" id="loanMonths" placeholder="Term (Months)" value="24">
-      </div>
-      <div>
-        <button onclick="calcLoan()" style="width:100%">Calculate</button>
-        <div class="result" id="loanRes">227.28 / month</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <h3>Savings & Yield Estimator</h3>
-        <input type="number" id="savMonthly" placeholder="Monthly Deposit ($)" value="150">
-        <input type="number" id="savYears" placeholder="Years" value="3">
-        <input type="number" id="savRate" placeholder="Annual Yield (%)" value="4.5" step="0.1">
-      </div>
-      <div>
-        <button onclick="calcSavings()" style="width:100%">Estimate</button>
-        <div class="result" id="savRes">Total: $5,776.12</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <h3>Cryptographic Password Generator</h3>
-        <input type="number" id="pwLen" min="12" max="64" value="20" placeholder="Length (12-64)">
-        <p>Generates high-entropy local passwords using Web Crypto API. Zero server transmission.</p>
-      </div>
-      <div>
-        <button onclick="genPass()" style="width:100%">Generate Secure Key</button>
-        <div class="result" id="pwRes">Ready</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <h3>Instant QR Code Generator</h3>
-        <input type="text" id="qrText" placeholder="Enter URL or Wallet Address" value="https://framer.website">
-        <div id="qrBox" style="text-align:center; margin:8px 0;"></div>
-      </div>
-      <div>
-        <button onclick="genQR()" style="width:100%">Create QR</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <h3>AI Prompt Architect</h3>
-        <select id="promptCat">
-          <option value="audit">Smart Contract Security Review</option>
-          <option value="research">Technical Architecture Diligence</option>
-          <option value="cv">Executive Summary / Brief</option>
-        </select>
-        <p>Generates structured system prompts for high-precision AI analysis.</p>
-      </div>
-      <div>
-        <button onclick="buildPrompt()" style="width:100%">Build Prompt</button>
-        <div class="result" id="promptRes" style="font-weight:400; color:var(--text); font-size:0.82rem;">Select domain and click Build.</div>
-      </div>
-    </div>
+  <div id="tools" class="section-title">01 // Core Utilities</div>
+  <section class="grid" style="margin-bottom:28px">
+    <div class="card"><h3>Loan Payment</h3><p>Calculate monthly installments locally.</p><a href="https://framer.website" target="_blank" class="btn">Open Calculator</a></div>
+    <div class="card"><h3>Key Generator</h3><p>High-entropy cryptographic keys in browser.</p><a href="https://vercel.app" target="_blank" class="btn">Security Suite</a></div>
+    <div class="card"><h3>Audit Prompts</h3><p>Solidity & Solana pre-audit prompt pack.</p><a href="https://payhip.com" target="_blank" class="btn">Get Pack ($6.99)</a></div>
   </section>
-
-  <!-- Unified 6-Portal Ecosystem (Zero Duplication) -->
-  <div id="ecosystem" class="section-title">02 // Unified Ecosystem Architecture (6 Specialized Portals)</div>
-  <section class="grid">
-    <div class="card eco-card">
-      <div>
-        <span class="tag">01 • Institutional Headquarters</span>
-        <h3>ZeroCentPlus Main Dossier</h3>
-        <p>Verified 0G Builder credentials, audit register, audio briefings, and encrypted contact channels.</p>
-      </div>
-      <a href="https://framer.website" target="_blank" class="btn">Open Dossier ↗</a>
-    </div>
-
-    <div class="card eco-card">
-      <div>
-        <span class="tag">02 • Solana Mainnet Security</span>
-        <h3>Solana Fountain</h3>
-        <p>18-module non-custodial Solana suite: SPL rent recovery, Panic Evacuator, Dead-Man's Switch & JSON API.</p>
-      </div>
-      <a href="https://vercel.app" target="_blank" class="btn">Launch Solana Suite ↗</a>
-    </div>
-
-    <div class="card eco-card">
-      <div>
-        <span class="tag">03 • Multi-Chain EVM Firewall</span>
-        <h3>EVM Sentinel</h3>
-        <p>Pre-sign calldata X-Ray decoder, ERC-20 unlimited allowance revoker, and phishing contract scanner.</p>
-      </div>
-Launch EVM Sentinel ↗
-04 • Interactive Blueprints
-ZeroCentPlus Visual Lab
-Step-by-step interactive security walkthroughs, AevumGuard guardrails, and safety drills.
-Enter Visual Lab ↗
-05 • Deep-Space & Post-Quantum
-Horizon Quantum Lab
-Post-quantum cryptography sandbox, EIP-7702 research, and NASA Roman L2 / CERN open telemetry.
-Explore Horizon ↗
-06 • Interactive & Deals
-Market Reflex Arcade
-Cognitive reflex speed testing, interactive mini-challenges, and curated ecosystem deals.
-Open Arcade Hub ↗
-03 // Moderated Technical Discourse
-Discourse Policy: Constructive architectural feedback, security research discussions, and ecosystem proposals only. Authenticated via GitHub to prevent low-effort spam.
-
-
-
-Enable JavaScript to view the GitHub-authenticated technical discussion forum.
-© 2026 ZeroCentPlus Ecosystem • Independent Thinking. Verifiable Work. • Payhip Store • Gumroad Store
-function calcLoan() {
-const p = parseFloat(document.getElementById('loanAmt').value) || 0;
-const r = (parseFloat(document.getElementById('loanRate').value) || 0) / 100 / 12;
-const n = parseFloat(document.getElementById('loanMonths').value) || 1;
-const m = r === 0 ? p / n : (p * r) / (1 - Math.pow(1 + r, -n));
-document.getElementById('loanRes').innerText = m.toFixed(2) + ' / month';
-}
-function calcSavings() {
-const m = parseFloat(document.getElementById('savMonthly').value) || 0;
-const y = parseFloat(document.getElementById('savYears').value) || 0;
-const r = (parseFloat(document.getElementById('savRate').value) || 0) / 100 / 12;
-const n = y * 12;
-const tot = r === 0 ? m * n : m * ((Math.pow(1 + r, n) - 1) / r);
-document.getElementById('savRes').innerText = 'Total: $' + tot.toFixed(2);
-}
-function genPass() {
-const len = Math.min(64, Math.max(12, parseInt(document.getElementById('pwLen').value) || 20));
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*_-+=';
-const arr = new Uint32Array(len);
-crypto.getRandomValues(arr);
-let out = '';
-for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
-document.getElementById('pwRes').innerText = out;
-}
-function genQR() {
-const val = encodeURIComponent(document.getElementById('qrText').value.trim());
-if (!val) return;
-document.getElementById('qrBox').innerHTML = <img src="https://qrserver.com{val}" alt="QR" style="border-radius:8px; border:1px solid #27272A;">;
-}
-function buildPrompt() {
-const cat = document.getElementById('promptCat').value;
-const map = {
-audit: "Act as a Principal Smart Contract Auditor. Analyze the provided code for reentrancy, access control, and hidden backdoors with severity scores.",
-research: "Perform an architectural failure-mode analysis on the following distributed system. Identify trust assumptions and single points of failure.",
-cv: "Synthesize the following technical milestones into a concise, high-impact executive brief for grant committees."
-};
-document.getElementById('promptRes').innerText = map[cat];
-}
-
-
-
-
-
-
-
-
-
-
-
+  <div id="network" class="section-title">02 // Unified Ecosystem (6 Portals)</div>
+  <section class="grid" style="margin-bottom:28px">
+    <div class="card"><span class="tag">01 • HQ</span><h3>Main Dossier</h3><p>0G credentials, audit register & contact.</p><a href="https://framer.website" target="_blank" class="btn">Open ↗</a></div>
+    <div class="card"><span class="tag">02 • Solana</span><h3>Solana Fountain</h3><p>Rent recovery & wallet rescue suite.</p><a href="https://vercel.app" target="_blank" class="btn">Launch ↗</a></div>
+    <div class="card"><span class="tag">03 • EVM</span><h3>EVM Sentinel</h3><p>Calldata X-Ray & allowance firewall.</p><a href="https://vercel.app" target="_blank" class="btn">Launch ↗</a></div>
+    <div class="card"><span class="tag">04 • Lab</span><h3>Visual Lab</h3><p>Interactive security walkthroughs.</p><a href="https://vercel.app" target="_blank" class="btn">Enter ↗</a></div>
+    <div class="card"><span class="tag">05 • Horizon</span><h3>Horizon Lab</h3><p>Post-quantum & deep-space research.</p><a href="https://vercel.app" target="_blank" class="btn">Explore ↗</a></div>
+    <div class="card"><span class="tag">06 • Arcade</span><h3>Reflex Arcade</h3><p>Reflex speed tests & ecosystem deals.</p><a href="https://vercel.app" target="_blank" class="btn">Play ↗</a></div>
+  </section>
+  <div id="discourse" class="section-title">03 // Moderated Technical Discourse</div>
+  <section class="forum-box" style="padding:20px;margin-bottom:32px">
+    <div class="forum-note">Constructive architectural feedback and technical discussions via authenticated GitHub Discussions.</div>
+    <a href="https://github.com" target="_blank" class="btn">Join Technical Discourse ↗</a>
+  </section>
+</main>
+<footer style="padding:18px 0"><div class="container">© 2026 ZeroCentPlus Ecosystem • <a href="https://payhip.com" target="_blank" style="color:var(--accent)">Payhip</a> • <a href="https://gumroad.com" target="_blank" style="color:var(--accent)">Gumroad</a></div></footer>
+</body>
+</html>
