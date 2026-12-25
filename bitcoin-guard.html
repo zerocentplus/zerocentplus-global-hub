@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroCentPlus Bitcoin Security Suite // Address Poisoning, UTXO, PSBT & OP_RETURN</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://quge5.com/88/tag.min.js" data-zone="326867" async data-cfasync="false"></script>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand">ZEROCENT<span>PLUS</span> // BITCOIN SUITE</a>
+    <div class="nav-links">
+      <a href="index.html">← Global Hub</a>
+      <a href="https://zerocentplus.gumroad.com/l/lqiqrs" target="_blank" class="pill">Audit Suite ($6.99)</a>
+    </div>
+  </div>
+</header>
+<main class="container" style="padding-top:24px">
+  <section class="hero" style="padding:12px 0 18px">
+    <h1>Bitcoin Client-Side Security Suite (4 Tools)</h1>
+    <p>Zero-server Bitcoin protection: detect look-alike address poisoning, audit UTXO dust, inspect raw tx hex, and generate SHA-256 OP_RETURN proofs.</p>
+  </section>
+  <div class="ad-slot" style="margin:10px auto 22px">
+    <iframe data-aa="2466839" src="//ad.a-ads.com/2466839?size=728x90" style="width:728px;height:90px;border:0;overflow:hidden;background:transparent"></iframe>
+  </div>
+  <section class="grid">
+    <div class="card">
+      <span class="tag">TOOL 01 • ANTI-SPOOFING</span>
+      <h3>BTC Address Poisoning Detector</h3>
+      <input type="text" id="btcA1" placeholder="Trusted Destination BTC Address">
+      <input type="text" id="btcA2" placeholder="Pasted / Clipboard BTC Address">
+      <button onclick="checkPoison()" style="width:100%">Verify 100% Character Match</button>
+      <div class="result" id="resPoison">Paste both addresses before sending BTC.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag">TOOL 02 • FEE & DUST GUARD</span>
+      <h3>UTXO Consolidation & Dust Estimator</h3>
+      <input type="number" id="utxoCnt" value="12" placeholder="Number of UTXO Inputs">
+      <input type="number" id="satVb" value="15" placeholder="Network Fee Rate (sat/vB)">
+      <button onclick="calcUtxo()" style="width:100%">Calculate vBytes & Fee</button>
+      <div class="result" id="resUtxo">Ready to estimate SegWit vBytes.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag">TOOL 03 • PRE-SIGN INSPECTION</span>
+      <h3>Raw Tx / PSBT Hex X-Ray</h3>
+      <input type="text" id="rawHex" placeholder="Paste Raw Bitcoin Tx Hex or PSBT Base64">
+      <button onclick="decodeBtcHex()" style="width:100%">Inspect Payload Structure</button>
+      <div class="result" id="resHex">100% local offline decoding.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag">TOOL 04 • BLOCKCHAIN NOTARY</span>
+      <h3>OP_RETURN SHA-256 Proof Hasher</h3>
+      <input type="text" id="opText" placeholder="Enter Document Title, Code Hash or IP ID">
+      <button onclick="hashOpReturn()" style="width:100%">Generate SHA-256 Digest</button>
+      <div class="result" id="resOp" style="font-size:0.78rem;word-break:break-all">Generates 32-byte digest for Bitcoin OP_RETURN.</div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© 2026 ZeroCentPlus Bitcoin Security Suite • <a href="https://payhip.com/b/NAHFD" target="_blank" style="color:var(--accent)">Payhip Store</a> • <a href="index.html" style="color:var(--accent)">Global Hub</a></div></footer>
+<script src="btc-tools.js"></script>
+</body>
+</html>
