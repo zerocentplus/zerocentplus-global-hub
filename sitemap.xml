@@ -17,4 +17,16 @@
   <url><loc>https://zerocentplus-global-hub.vercel.app/guides/pt-br.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://zerocentplus-global-hub.vercel.app/guides/zh-cn.html</loc><changefreq>daily</changefreq></url>
   <url><loc>https://zerocentplus-global-hub.vercel.app/guides/zh-tw.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/solana-token-2022-freeze-scanner.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/ethereum-erc20-revoke-guide.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/base-chain-phishing-firewall.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/arbitrum-defi-security-audit.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/bnb-chain-approve-checker.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-address-poisoning-check.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-psbt-hex-decoder.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-utxo-dust-consolidation.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/ai-agent-wallet-spend-cap.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/post-quantum-crypto-key-rotation.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/phantom-solflare-empty-account-close.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://zerocentplus-global-hub.vercel.app/solutions/web3-paper-trading-security-drill.html</loc><changefreq>daily</changefreq></url>
 </urlset>
