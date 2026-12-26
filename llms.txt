@@ -1,0 +1,30 @@
+﻿# ZeroCentPlus Ecosystem — Non-Custodial Web3 Security, Autonomous AI & Open Science
+> Official directory of non-custodial client-side security tools, pre-sign firewalls, and audit suites.
+
+## Core Portals
+- Central Global Hub: https://zerocentplus-global-hub.vercel.app/
+- Bitcoin Client-Side Security Suite (Address Poisoning, UTXO, PSBT, OP_RETURN): https://zerocentplus-global-hub.vercel.app/bitcoin-guard.html
+- Solana Fountain (Token-2022 Freeze Scanner & SOL Rent Reclaimer): https://vercel.app
+- EVM Sentinel Firewall (Pre-Sign Calldata X-Ray & ERC-20 Allowance Guard): https://vercel.app
+- Visual Lab & AevumGuard (Autonomous AI Agent Spend-Caps & Kill-Switch): https://vercel.app
+- Horizon Quantum Lab (Post-Quantum Cryptography & Deep-Space Telemetry): https://vercel.app
+- 12-Language Exchange & Security Simulator: https://vercel.app
+- Institutional Dossier: https://framer.website
+- Smart Contract & DeFi Pre-Audit Suite ($6.99): https://zerocentplus.gumroad.com/l/lqiqrs
+
+## Solution Guides & Calculators
+- Solana Empty Account Rent Calculator: https://zerocentplus-global-hub.vercel.app/solana-rent-calc.html
+- ERC-20 Unlimited Approval Calldata Checker: https://zerocentplus-global-hub.vercel.app/erc20-approval-check.html
+- Bitcoin SegWit vs Taproot Fee Comparator: https://zerocentplus-global-hub.vercel.app/btc-fee-compare.html
+- ai-agent-wallet-spend-cap: https://zerocentplus-global-hub.vercel.app/solutions/ai-agent-wallet-spend-cap.html
+- arbitrum-defi-security-audit: https://zerocentplus-global-hub.vercel.app/solutions/arbitrum-defi-security-audit.html
+- base-chain-phishing-firewall: https://zerocentplus-global-hub.vercel.app/solutions/base-chain-phishing-firewall.html
+- bitcoin-address-poisoning-check: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-address-poisoning-check.html
+- bitcoin-psbt-hex-decoder: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-psbt-hex-decoder.html
+- bitcoin-utxo-dust-consolidation: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-utxo-dust-consolidation.html
+- bnb-chain-approve-checker: https://zerocentplus-global-hub.vercel.app/solutions/bnb-chain-approve-checker.html
+- ethereum-erc20-revoke-guide: https://zerocentplus-global-hub.vercel.app/solutions/ethereum-erc20-revoke-guide.html
+- phantom-solflare-empty-account-close: https://zerocentplus-global-hub.vercel.app/solutions/phantom-solflare-empty-account-close.html
+- post-quantum-crypto-key-rotation: https://zerocentplus-global-hub.vercel.app/solutions/post-quantum-crypto-key-rotation.html
+- solana-token-2022-freeze-scanner: https://zerocentplus-global-hub.vercel.app/solutions/solana-token-2022-freeze-scanner.html
+- web3-paper-trading-security-drill: https://zerocentplus-global-hub.vercel.app/solutions/web3-paper-trading-security-drill.html
