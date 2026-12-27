@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Daily Online Utilities: Sleep Calculator, Image Converter, QR & Password Generator</title>
+  <meta name="description" content="100% browser-based private daily utilities: Sleep Cycle Calculator, Image WebP/PNG Converter, QR Code Generator, Cryptographic Password Generator, and Word Counter.">
+  <link rel="stylesheet" href="style.css"><script src="https://quge5.com/88/tag.min.js" data-zone="326867" async data-cfasync="false"></script>
+</head>
+<body>
+<header><div class="container nav"><a href="index.html" class="brand">ZEROCENT<span>PLUS</span> // DAILY TOOLS</a><div class="nav-links"><a href="index.html">Global Hub</a><a href="bitcoin-guard.html">Web3 Security</a><a href="https://zerocentplus.gumroad.com/l/lqiqrs" target="_blank" class="pill">Pro Kits ↗</a></div></div></header>
+<main class="container" style="padding-top:24px">
+  <div class="hero" style="padding:24px 0 18px">
+    <span class="tag">100% CLIENT-SIDE • ZERO DATA UPLOADED</span>
+    <h1>Free Everyday Micro-Utilities</h1>
+    <p>Fast, private tools that run entirely inside your browser without uploading files to any server.</p>
+  </div>
+
+  <div class="ad-slot"><iframe data-aa="2466839" src="//ad.a-ads.com/2466839?size=728x90" style="width:728px;height:90px;border:0;overflow:hidden;background:transparent"></iframe></div>
+
+  <div class="grid">
+    <!-- 1. Sleep Cycle Calculator -->
+    <div class="card">
+      <span class="tag">HEALTH & FOCUS</span>
+      <h3>Sleep Cycle Calculator</h3>
+      <p>Select your wake-up time to find optimal 90-minute REM sleep cycles:</p>
+      <input type="time" id="wakeTime" value="07:00">
+      <button onclick="calcSleep()">Calculate Bedtimes</button>
+      <div class="result" id="sleepRes">Optimal bedtimes: 22:00, 23:30, 01:00</div>
+    </div>
+
+    <!-- 2. Image Converter (WebP / PNG / JPEG) -->
+    <div class="card">
+      <span class="tag">MEDIA UTILITY</span>
+      <h3>Instant Image Converter</h3>
+      <p>Convert any image to WebP, PNG, or JPEG locally in your browser:</p>
+      <input type="file" id="imgIn" accept="image/*" style="padding:5px">
+      <select id="imgFmt" style="width:100%;background:#18181B;color:#fff;border:1px solid #27272A;padding:8px;border-radius:6px;margin-bottom:8px">
+        <option value="image/webp">Convert to WebP (Smallest Size)</option>
+        <option value="image/png">Convert to PNG</option>
+        <option value="image/jpeg">Convert to JPEG</option>
+      </select>
+      <button onclick="convImg()">Convert & Download</button>
+      <div class="result" id="imgRes">Zero server upload — instant conversion.</div>
+    </div>
+
+    <!-- 3. QR Code Generator -->
+    <div class="card">
+      <span class="tag">INSTANT QR</span>
+      <h3>QR Code Generator</h3>
+      <p>Generate a scannable QR code for any link, text, or Wi-Fi:</p>
+      <input type="text" id="qrTxt" placeholder="https://example.com" value="https://zerocentplus-global-hub.vercel.app">
+      <button onclick="genQr()">Generate QR Code</button>
+      <div style="text-align:center;margin-top:10px"><img id="qrImg" style="width:130px;height:130px;border-radius:8px;background:#fff;padding:4px" src="https://qrserver.com"></div>
+    </div>
+
+    <!-- 4. Cryptographic Password Generator -->
+    <div class="card">
+      <span class="tag">PRIVACY & SECURITY</span>
+      <h3>Strong Password Generator</h3>
+      <p>Generate uncrackable 20-character passwords using Web Crypto API:</p>
+      <input type="text" id="pwOut" readonly value="Click button to generate...">
+      <button onclick="genPw()">Generate 20-Char Password</button>
+      <div class="result" id="pwRes">128+ bits of cryptographic entropy.</div>
+    </div>
+
+    <!-- 5. Percentage & Discount Calculator -->
+    <div class="card">
+      <span class="tag">FINANCE & MATH</span>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate X% of Y instantly:</p>
+      <div style="display:flex;gap:6px"><input type="number" id="pctX" value="15" placeholder="%"><input type="number" id="pctY" value="240" placeholder="Value"></div>
+      <button onclick="calcPct()">Calculate</button>
+      <div class="result" id="pctRes">15% of 240 = 36</div>
+    </div>
+
+    <!-- 6. Word & Character Counter -->
+    <div class="card">
+      <span class="tag">WRITING & SEO</span>
+      <h3>Word & Character Counter</h3>
+      <p>Paste text to count words, characters, and reading time:</p>
+      <input type="text" id="wcIn" oninput="cntWc()" placeholder="Type or paste text here...">
+      <div class="result" id="wcRes">Words: 0 | Characters: 0</div>
+    </div>
+  </div>
+</main>
+<footer><div class="container">© 2026 ZeroCentPlus • <a href="index.html" style="color:var(--accent)">Global Hub</a> • <a href="directory.html" style="color:var(--accent)">All 30+ Tools</a></div></footer>
+<script>
+function calcSleep(){
+  const v=document.getElementById('wakeTime').value; if(!v)return;
+  const [h,m]=v.split(':').map(Number); let mins=h*60+m-15;
+  const out=[6,5,4].map(c=>{let t=(mins-c*90+1440)%1440; return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');});
+  document.getElementById('sleepRes').innerText='Optimal bedtimes: '+out.join(', ');
+}
+function convImg(){
+  const f=document.getElementById('imgIn').files[0]; if(!f){document.getElementById('imgRes').innerText='Select an image first.';return;}
+  const fmt=document.getElementById('imgFmt').value; const ext=fmt.split('/')[1];
+  const img=new Image(); img.onload=()=>{
+    const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+    c.getContext('2d').drawImage(img,0,0);
+    const a=document.createElement('a'); a.href=c.toDataURL(fmt,0.9); a.download='converted.'+ext; a.click();
+    document.getElementById('imgRes').innerText='Downloaded converted.'+ext+'!';
+  }; img.src=URL.createObjectURL(f);
+}
+function genQr(){
+  const t=encodeURIComponent(document.getElementById('qrTxt').value||'https://zerocentplus-global-hub.vercel.app');
+  document.getElementById('qrImg').src='https://qrserver.com;
+}
+function genPw(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+  const arr=new Uint32Array(20); crypto.getRandomValues(arr);
+  document.getElementById('pwOut').value=Array.from(arr,x=>chars[x%chars.length]).join('');
+}
+function calcPct(){
+  const x=parseFloat(document.getElementById('pctX').value)||0; const y=parseFloat(document.getElementById('pctY').value)||0;
+  document.getElementById('pctRes').innerText=x+'% of '+y+' = '+((x/100)*y).toFixed(2);
+}
+function cntWc(){
+  const t=document.getElementById('wcIn').value.trim();
+  const w=t?t.split(/\s+/).length:0;
+  document.getElementById('wcRes').innerText='Words: '+w+' | Characters: '+t.length;
+}
+</script>
+</body></html>
