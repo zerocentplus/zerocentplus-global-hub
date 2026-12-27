@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="shared-arcade.js"></script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cyber Core Shooter — Earn Coins Per Keystroke</title>
+  <title>Cyber Core Shooter â€” Earn Coins Per Keystroke</title>
   <script src="https://quge5.com" data-zone="326867" async data-cfasync="false"></script>
   <style>
     body{margin:0;background:#05050A;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -49,7 +50,7 @@ let sx=370,bul=[],trg=[],keys={},stars=[];
 for(let i=0;i<50;i++)stars.push({x:Math.random()*740,y:Math.random()*350,s:0.5+Math.random()*1.5});
 for(let i=0;i<6;i++)trg.push({x:80+i*105,y:85,vx:2*(i%2?1:-1),ang:0});
 
-function fire(){bul.push({x:sx,y:290});addBal(1);}
+let lastShot=0;function fire(){const now=Date.now();if(now-lastShot<250)return;lastShot=now;bul.push({x:sx,y:290});addBal(1);}
 window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fire();}});
 window.addEventListener('keyup',e=>keys[e.code]=false);
 c.addEventListener('click',fire);
@@ -63,7 +64,7 @@ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();sx=Math.max
   if(keys['ArrowRight']||keys['KeyD'])sx=Math.min(710,sx+6);
 
   x.strokeStyle='rgba(56,189,248,.5)';x.strokeRect(220,12,300,26);
-  x.fillStyle='#38BDF8';x.font='bold 11px sans-serif';x.fillText('SPONSOR ARENA • +1 COIN PER KEY SHOT',242,29);
+  x.fillStyle='#38BDF8';x.font='bold 11px sans-serif';x.fillText('SPONSOR ARENA â€¢ +1 COIN PER KEY SHOT',242,29);
 
   // Player Spaceship
   x.fillStyle='#10B981';x.beginPath();x.moveTo(sx,290);x.lineTo(sx-24,335);x.lineTo(sx,325);x.lineTo(sx+24,335);x.closePath();x.fill();
