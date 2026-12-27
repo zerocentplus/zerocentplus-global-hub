@@ -2,19 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Atlantis Adventure: Lost Relic Explorer — ZeroCentPlus Arcade</title>
+  <title>Antarctic Adventure: Polar Dash — ZeroCentPlus Arcade</title>
   <script src="shared-arcade.js"></script>
   <script src="https://quge5.com" data-zone="326867" async data-cfasync="false"></script>
   <style>
     body{margin:0;background:#06121E;color:#fff;font-family:system-ui,sans-serif;text-align:center}
     .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#09090B;border-bottom:1px solid #27272A}
     .bar a{text-decoration:none;font-size:.85rem;font-weight:700;margin-left:12px}
-    .map{max-width:740px;margin:14px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;background:radial-gradient(circle,#0F2942,#071320);border:2px solid #38BDF8;border-radius:16px}
-    .tile{height:105px;border-radius:12px;background:#13314D;border:1px solid #38BDF8;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;transition:.2s;font-weight:700}
-    .tile:hover{transform:scale(1.04);background:#1A4369}
-    .tile.done{background:#064E3B;border-color:#10B981}
-    .bb{margin:14px auto;max-width:740px;background:#111216;border:2px solid #38BDF8;border-radius:12px;padding:8px}
-    .wl{max-width:740px;margin:12px auto;background:#111216;border:1px solid #27272A;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    canvas{background:#38BDF8;border:2px solid #38BDF8;border-radius:16px;margin-top:10px;max-width:96%;box-shadow:0 15px 40px rgba(0,0,0,.6)}
+    .bb{margin:12px auto;max-width:740px;background:#111216;border:2px solid #38BDF8;border-radius:12px;padding:8px}
+    .wl{max-width:740px;margin:10px auto;background:#111216;border:1px solid #27272A;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
   </style>
 </head>
 <body>
@@ -22,44 +19,153 @@
   <a href="index.html" style="color:#fff;margin:0">ZEROCENT<span style="color:#38BDF8">PLUS</span> // ARCADE</a>
   <div>
     <a href="animals-coins.html" style="color:#FBBF24">Island Bridge</a>
-    <a href="atlantis.html" style="color:#38BDF8">Atlantis</a>
+    <a href="atlantis.html" style="color:#38BDF8">Antarctic Run</a>
     <a href="cyber-shooter.html" style="color:#10B981">Cyber Shooter</a>
     <a href="index.html" style="color:#A1A1AA">Hub</a>
   </div>
 </div>
-<div style="margin-top:12px;font-weight:700">Energy: <b id="en" style="color:#38BDF8">100</b>/100 &nbsp;|&nbsp; Relics Found: <b id="rel" style="color:#FBBF24">0</b>/8 &nbsp;|&nbsp; <button onclick="refill()" style="background:#38BDF8;color:#052E16;border:none;padding:5px 12px;border-radius:6px;font-weight:800;cursor:pointer">+25 Free Energy</button></div>
-<div class="map" id="grid"></div>
+<div style="margin-top:10px;font-weight:700;font-size:.9rem">
+  STAGE: <b id="stg" style="color:#38BDF8">01</b> &nbsp;|&nbsp;
+  DIST: <b id="dst" style="color:#FBBF24">800 km</b> &nbsp;|&nbsp;
+  TIME: <b id="tm" style="color:#10B981">65</b>s &nbsp;|&nbsp;
+  Controls: <b>← / →</b> Steer &nbsp;|&nbsp; <b>SPACE</b> Jump
+</div>
+<canvas id="acv" width="740" height="360"></canvas>
 <div class="bb">
   <div style="font-size:.68rem;letter-spacing:1.5px;color:#38BDF8;margin-bottom:4px;font-weight:700">IN-GAME SPONSOR BILLBOARD - IMPRESSIONS FUND PLAYER REWARDS</div>
   <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px;height:90px;border:0;max-width:100%"></iframe>
 </div>
 <div class="wl"></div>
+
 <script>
-let en=100,rel=0;
-const items=[
-  {n:'Coral Reef',c:10,r:15,t:'[REEF]'},{n:'Sunken Amphora',c:15,r:25,t:'[RELIC]'},
-  {n:'Crystal Pillar',c:20,r:35,t:'[GEM]'},{n:'Sponsor Obelisk',c:10,r:30,t:'[SPONSOR FLAG]'},
-  {n:'Poseidon Gate',c:25,r:45,t:'[GATE]'},{n:'Golden Chest',c:30,r:60,t:'[CHEST]'},
-  {n:'Oracle Shrine',c:15,r:25,t:'[SHRINE]'},{n:'Atlantis Crown',c:35,r:100,t:'[CROWN]'}
-];
-function render(){
-  const g=document.getElementById('grid');g.innerHTML='';
-  items.forEach(it=>{
-    const d=document.createElement('div');d.className='tile'+(it.done?' done':'');
-    d.innerHTML='<div style="color:#38BDF8;font-size:.8rem">'+it.t+'</div><div style="font-size:.88rem;margin-top:4px">'+it.n+'</div><div style="font-size:.75rem;color:#FBBF24;margin-top:4px">'+(it.done?'CLEARED +'+it.r+' Coins':'Energy: '+it.c)+'</div>';
-    d.onclick=()=>{
-      if(it.done)return;
-      if(en<it.c){alert('Not enough energy! Click +25 Free Energy above.');return;}
-      en-=it.c;it.done=true;rel++;if(typeof addBal==='function')addBal(it.r);
-      document.getElementById('en').innerText=en;document.getElementById('rel').innerText=rel;
-      if(rel===8){setTimeout(()=>{alert('Atlantis Sector Cleared! New map unlocked!');items.forEach(x=>x.done=false);rel=0;render();},300);}
-      render();
-    };
-    g.appendChild(d);
-  });
+const cv=document.getElementById('acv'),cx=cv.getContext('2d');
+let px=0,jumpY=0,jumpV=0,speed=5,dist=800,timeLeft=65,stage=1,keys={},step=0,stun=0;
+let objs=[],banners=[];
+
+for(let i=0;i<7;i++){
+  objs.push({z:150+i*140,x:(Math.random()-0.5)*1.5,type:i%3===0?'flag':(i%2===0?'hole':'rock')});
 }
-function refill(){en=Math.min(100,en+25);document.getElementById('en').innerText=en;}
-render();
+for(let i=0;i<4;i++){
+  banners.push({z:200+i*250,side:i%2===0?-1.25:1.25});
+}
+
+window.addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if(e.code==='Space'&&jumpY===0&&stun===0){e.preventDefault();jumpV=11;}
+});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+
+setInterval(()=>{
+  if(timeLeft>0){timeLeft--;document.getElementById('tm').innerText=timeLeft;}
+  else{timeLeft=65;dist=800;}
+},1000);
+
+function proj(x,z){
+  const horizon=135;
+  const scale=180/(z+60);
+  const sx=370 + x*260*scale;
+  const sy=horizon + 225*scale;
+  return {sx,sy,scale};
+}
+
+function loop(){
+  requestAnimationFrame(loop);
+  cx.clearRect(0,0,740,360);
+
+  // Sky & Distant Ice Mountains
+  cx.fillStyle='#7DD3FC';cx.fillRect(0,0,740,135);
+  cx.fillStyle='#FFFFFF';
+  cx.beginPath();cx.moveTo(0,135);cx.lineTo(140,95);cx.lineTo(280,135);cx.lineTo(460,90);cx.lineTo(630,135);cx.lineTo(740,110);cx.lineTo(740,135);cx.fill();
+
+  // Left Ocean & Perspective Snow Track
+  cx.fillStyle='#1D4ED8';cx.fillRect(0,135,740,225);
+  cx.fillStyle='#F8FAFC';
+  cx.beginPath();cx.moveTo(310,135);cx.lineTo(430,135);cx.lineTo(710,360);cx.lineTo(30,360);cx.closePath();cx.fill();
+
+  // Moving Snow Speed Lines
+  step+=stun>0?1:speed;
+  cx.strokeStyle='#CBD5E1';cx.lineWidth=2;
+  for(let z=20;z<600;z+=60){
+    const zz=((z - (step%60))+600)%600 + 10;
+    const p1=proj(-0.95,zz),p2=proj(0.95,zz);
+    cx.beginPath();cx.moveTo(p1.sx,p1.sy);cx.lineTo(p2.sx,p2.sy);cx.stroke();
+  }
+
+  // Player Movement & Jump
+  if(stun>0){stun--;}
+  else{
+    if(keys['ArrowLeft']||keys['KeyA'])px=Math.max(-0.82,px-0.028);
+    if(keys['ArrowRight']||keys['KeyD'])px=Math.min(0.82,px+0.028);
+    dist-=0.25;
+    if(dist<=0){
+      stage++;dist=800;timeLeft=65;
+      if(typeof addBal==='function')addBal(25);
+      document.getElementById('stg').innerText=String(stage).padStart(2,'0');
+    }
+    document.getElementById('dst').innerText=Math.ceil(dist)+' km';
+  }
+  if(jumpY>0||jumpV!==0){jumpY+=jumpV;jumpV-=0.65;if(jumpY<=0){jumpY=0;jumpV=0;}}
+
+  // Roadside Sponsor Advertising Flags
+  banners.sort((a,b)=>b.z-a.z).forEach(b=>{
+    b.z -= (stun>0?1:speed);
+    if(b.z<5)b.z=950;
+    const p=proj(b.side,b.z);
+    const w=62*p.scale,h=34*p.scale;
+    cx.fillStyle='#334155';cx.fillRect(p.sx-2*p.scale,p.sy-h-14*p.scale,4*p.scale,h+14*p.scale);
+    cx.fillStyle='#0F172A';cx.fillRect(p.sx-w/2,p.sy-h-14*p.scale,w,h);
+    cx.strokeStyle='#FBBF24';cx.lineWidth=1.5;cx.strokeRect(p.sx-w/2,p.sy-h-14*p.scale,w,h);
+    if(p.scale>0.35){
+      cx.fillStyle='#FBBF24';cx.font='bold '+Math.max(7,Math.floor(10*p.scale))+'px sans-serif';
+      cx.fillText('ZCP AD',p.sx-w/3,p.sy-h/2-10*p.scale);
+    }
+  });
+
+  // Track Obstacles & Bonus Flags
+  objs.sort((a,b)=>b.z-a.z).forEach(o=>{
+    o.z -= (stun>0?1:speed);
+    if(o.z<5){o.z=900;o.x=(Math.random()-0.5)*1.5;}
+    const p=proj(o.x,o.z);
+    if(o.type==='hole'){
+      cx.fillStyle='#1E40AF';cx.beginPath();cx.ellipse(p.sx,p.sy,28*p.scale,10*p.scale,0,0,6.28);cx.fill();
+    }else if(o.type==='rock'){
+      cx.fillStyle='#92400E';cx.beginPath();cx.arc(p.sx,p.sy-10*p.scale,16*p.scale,Math.PI,6.28);cx.fill();
+    }else{
+      // Collectible Bonus Flag
+      cx.fillStyle='#EF4444';cx.fillRect(p.sx,p.sy-32*p.scale,3*p.scale,32*p.scale);
+      cx.fillStyle='#FDE047';cx.fillRect(p.sx+3*p.scale,p.sy-32*p.scale,18*p.scale,12*p.scale);
+    }
+
+    // Collision Check near player (z ~ 35)
+    if(o.z>20 && o.z<48 && Math.abs(o.x-px)<0.22){
+      if(o.type==='flag'){
+        o.z=920;o.x=(Math.random()-0.5)*1.5;
+        if(typeof addBal==='function')addBal(5);
+      }else if(jumpY<18 && stun===0){
+        stun=35;
+      }
+    }
+  });
+
+  // Draw Penguin Explorer (Back View, waddling)
+  const pl=proj(px,35);
+  const py=pl.sy - jumpY;
+  const waddle=Math.sin(step*0.18)*4;
+  cx.save();cx.translate(pl.sx,py);cx.rotate(stun>0?Math.sin(stun)*0.4:waddle*0.03);
+  // Shadow
+  cx.fillStyle='rgba(0,0,0,0.25)';cx.beginPath();cx.ellipse(0,jumpY,18,6,0,0,6.28);cx.fill();
+  // Feet
+  cx.fillStyle='#F97316';cx.fillRect(-12,-4+waddle*0.5,9,5);cx.fillRect(3,-4-waddle*0.5,9,5);
+  // Body & Flippers
+  cx.fillStyle='#0F172A';cx.beginPath();cx.ellipse(0,-22,15,20,0,0,6.28);cx.fill();
+  cx.beginPath();cx.ellipse(-16,-22,5,11,-0.3,0,6.28);cx.fill();
+  cx.beginPath();cx.ellipse(16,-22,5,11,0.3,0,6.28);cx.fill();
+  // Head & Scarf
+  cx.beginPath();cx.arc(0,-44,11,0,6.28);cx.fill();
+  cx.fillStyle='#EF4444';cx.fillRect(-10,-35,20,5);
+  cx.restore();
+}
+loop();
 </script>
 </body>
 </html>
