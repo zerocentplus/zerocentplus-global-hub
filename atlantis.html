@@ -1,4 +1,39 @@
-const cv=document.getElementById('acv'),cx=cv.getContext('2d');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Antarctic Run: Polar Dash — ZeroCentPlus Arcade</title>
+  <script src="shared-arcade.js"></script>
+  <script src="https://quge5.com" data-zone="326867" async data-cfasync="false"></script>
+  <style>
+    body{margin:0;background:#090D16;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+    canvas{background:linear-gradient(#0EA5E9,#0369A1 65%,#0C4A6E);border-radius:16px;border:2px solid #FBBF24;max-width:96%;margin-top:10px;cursor:pointer}
+    .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#09090B;border-bottom:1px solid #27272A}
+    .bar a{text-decoration:none;font-size:.85rem;font-weight:700;margin-left:12px}
+    .bb{margin:14px auto;max-width:740px;background:#111216;border:2px solid #38BDF8;border-radius:12px;padding:8px}
+    .wl{max-width:740px;margin:12px auto;background:#111216;border:1px solid #27272A;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .btn{background:#10B981;color:#052E16;border:none;padding:9px 16px;border-radius:8px;font-weight:800;cursor:pointer}
+  </style>
+</head>
+<body>
+<div class="bar">
+  <a href="index.html" style="color:#fff;margin:0">ZEROCENT<span style="color:#38BDF8">PLUS</span> // ARCADE</a>
+  <div>
+    <a href="animals-coins.html" style="color:#FBBF24">Island Bridge</a>
+    <a href="atlantis.html" style="color:#38BDF8">Atlantis</a>
+    <a href="cyber-shooter.html" style="color:#10B981">Cyber Shooter</a>
+    <a href="index.html" style="color:#A1A1AA">Hub</a>
+  </div>
+</div>
+<div style="margin-top:10px;font-weight:700">STAGE: <b id="stg" style="color:#38BDF8">01</b> &nbsp;|&nbsp; DIST: <b id="dst" style="color:#FBBF24">800 km</b> &nbsp;|&nbsp; SPEED: <b id="spdLbl" style="color:#10B981">NORMAL</b> &nbsp;|&nbsp; <b>←/→</b> Dodge &nbsp;|&nbsp; <b>↑</b> Lean Fast &nbsp;|&nbsp; <b>↓</b> Lean Slow &nbsp;|&nbsp; <b>SPACE</b> Jump</div>
+<canvas id="cv" width="740" height="360"></canvas>
+<div class="bb">
+  <div style="font-size:.68rem;letter-spacing:1.5px;color:#38BDF8;margin-bottom:4px;font-weight:700">IN-GAME SPONSOR BILLBOARD - IMPRESSIONS FUND PLAYER REWARDS</div>
+  <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px;height:90px;border:0;max-width:100%"></iframe>
+</div>
+<div class="wl"></div>
+<script>
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 let px=0,jumpY=0,jumpV=0,dist=800,stage=1,keys={},step=0,stun=0,lean=0,objs=[];
 for(let i=0;i<8;i++){objs.push({z:140+i*125,x:(Math.random()-0.5)*1.55,type:i%4===0?'coinFlag':(i%2===0?'iceBlock':'hole'),hasAdFlag:(i%2===0)});}
 window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'&&jumpY===0&&stun===0){e.preventDefault();jumpV=11.5;}});
@@ -49,4 +84,7 @@ function loop(){
   cx.fillStyle='#0284C7';cx.beginPath();cx.arc(0,-64+leanOffset*0.6,10.5,Math.PI,6.28);cx.fill();
   cx.restore();
 }
-loop();</script></body></html>
+loop();
+</script>
+</body>
+</html>
