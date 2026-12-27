@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="shared-arcade.js"></script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cyber Core Shooter â€” Earn Coins Per Keystroke</title>
+  <title>Cyber Core Shooter — Earn Coins Per Keystroke</title>
+  <script src="shared-arcade.js"></script>
   <script src="https://quge5.com" data-zone="326867" async data-cfasync="false"></script>
   <style>
     body{margin:0;background:#05050A;color:#fff;font-family:system-ui,sans-serif;text-align:center}
@@ -12,7 +12,6 @@
     .bar a{text-decoration:none;font-size:.85rem;font-weight:700;margin-left:12px}
     .bb{margin:14px auto;max-width:740px;background:#111216;border:2px solid #38BDF8;border-radius:12px;padding:8px}
     .wl{max-width:740px;margin:12px auto;background:#111216;border:1px solid #27272A;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-    .btn{background:#10B981;color:#052E16;border:none;padding:9px 16px;border-radius:8px;font-weight:800;cursor:pointer}
   </style>
 </head>
 <body>
@@ -31,26 +30,20 @@
   <div style="font-size:.68rem;letter-spacing:1.5px;color:#38BDF8;margin-bottom:4px;font-weight:700">IN-GAME SPONSOR BILLBOARD - IMPRESSIONS FUND PLAYER REWARDS</div>
   <iframe data-aa="2466839" src="https://a-ads.com" style="width:728px;height:90px;border:0;max-width:100%"></iframe>
 </div>
-<div class="wl">
-  <div style="text-align:left">
-    <div style="font-size:.9rem;font-weight:700;color:#10B981">Shared Arcade Wallet: $<span id="walVal">0.000</span> (<span id="coinVal">0</span> Coins)</div>
-    <div style="font-size:.75rem;color:#A1A1AA">Pure Sci-Fi Cyber Cores & Hologram Drones - zero animals, 100% keyboard skill.</div>
-  </div>
-  <button class="btn" onclick="claimPayout()">Request Cashout</button>
-</div>
+<div class="wl"></div>
 <script>
-function getBal(){return parseInt(localStorage.getItem('zcp_arcade_coins')||'0',10);}
-function addBal(c){localStorage.setItem('zcp_arcade_coins',getBal()+c);updBal();}
-function updBal(){const c=getBal();document.getElementById('coinVal').innerText=c;document.getElementById('walVal').innerText=(c*0.001).toFixed(3);}
-function claimPayout(){const c=getBal();if(c<500){alert('Minimum cashout is 500 Coins ($0.50). Keep firing with SPACE/ENTER!');return;}const a=prompt('Enter USDT or PayPal address for $'+(c*0.001).toFixed(3)+':');if(a)alert('Payout request logged for '+a);}
-updBal();
-
 const c=document.getElementById('scv'),x=c.getContext('2d');
-let sx=370,bul=[],trg=[],keys={},stars=[];
+let sx=370,bul=[],trg=[],keys={},stars=[],lastShot=0;
 for(let i=0;i<50;i++)stars.push({x:Math.random()*740,y:Math.random()*350,s:0.5+Math.random()*1.5});
 for(let i=0;i<6;i++)trg.push({x:80+i*105,y:85,vx:2*(i%2?1:-1),ang:0});
 
-let lastShot=0;function fire(){const now=Date.now();if(now-lastShot<250)return;lastShot=now;bul.push({x:sx,y:290});addBal(1);}
+function fire(){
+  const now=Date.now();
+  if(now-lastShot<220)return;
+  lastShot=now;
+  bul.push({x:sx,y:290});
+  if(typeof addBal==='function')addBal(1);
+}
 window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fire();}});
 window.addEventListener('keyup',e=>keys[e.code]=false);
 c.addEventListener('click',fire);
@@ -64,9 +57,8 @@ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();sx=Math.max
   if(keys['ArrowRight']||keys['KeyD'])sx=Math.min(710,sx+6);
 
   x.strokeStyle='rgba(56,189,248,.5)';x.strokeRect(220,12,300,26);
-  x.fillStyle='#38BDF8';x.font='bold 11px sans-serif';x.fillText('SPONSOR ARENA â€¢ +1 COIN PER KEY SHOT',242,29);
+  x.fillStyle='#38BDF8';x.font='bold 11px sans-serif';x.fillText('SPONSOR ARENA • +1 COIN PER KEY SHOT',242,29);
 
-  // Player Spaceship
   x.fillStyle='#10B981';x.beginPath();x.moveTo(sx,290);x.lineTo(sx-24,335);x.lineTo(sx,325);x.lineTo(sx+24,335);x.closePath();x.fill();
   x.fillStyle='#38BDF8';x.beginPath();x.arc(sx,312,5,0,6.28);x.fill();
 
@@ -74,7 +66,8 @@ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();sx=Math.max
     b.y-=9;x.fillStyle='#FDE047';x.fillRect(b.x-2,b.y,4,16);
     trg.forEach(t=>{
       if(Math.abs(b.x-t.x)<22&&Math.abs(b.y-t.y)<22){
-        bul.splice(bi,1);addBal(15);
+        bul.splice(bi,1);
+        if(typeof addBal==='function')addBal(15);
         t.x=60+Math.random()*620;t.y=60+Math.random()*65;
       }
     });
