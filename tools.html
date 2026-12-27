@@ -50,7 +50,7 @@
       <p>Generate a scannable QR code for any link, text, or Wi-Fi:</p>
       <input type="text" id="qrTxt" placeholder="https://example.com" value="https://zerocentplus-global-hub.vercel.app">
       <button onclick="genQr()">Generate QR Code</button>
-      <div style="text-align:center;margin-top:10px"><img id="qrImg" style="width:130px;height:130px;border-radius:8px;background:#fff;padding:4px" src="https://qrserver.com"></div>
+      <div style="text-align:center;margin-top:10px"><img id="qrImg" style="width:130px;height:130px;border-radius:8px;background:#fff;padding:4px" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent($hubUrl)></div>
     </div>
 
     <!-- 4. Cryptographic Password Generator -->
@@ -103,7 +103,7 @@ function convImg(){
 }
 function genQr(){
   const t=encodeURIComponent(document.getElementById('qrTxt').value||'https://zerocentplus-global-hub.vercel.app');
-  document.getElementById('qrImg').src='https://qrserver.com;
+  document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+t;
 }
 function genPw(){
   const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
@@ -121,3 +121,4 @@ function cntWc(){
 }
 </script>
 </body></html>
+
