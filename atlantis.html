@@ -1,0 +1,75 @@
+
+
+
+
+Atlantis Adventure: Lost Relic Explorer — ZeroCentPlus Arcade
+
+
+body{margin:0;background:#06121E;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#09090B;border-bottom:1px solid #27272A}
+.bar a{text-decoration:none;font-size:.85rem;font-weight:700;margin-left:12px}
+.map{max-width:740px;margin:14px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;background:radial-gradient(circle,#0F2942,#071320);border:2px solid #38BDF8;border-radius:16px}
+.tile{height:105px;border-radius:12px;background:#13314D;border:1px solid #38BDF8;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;transition:.2s;font-weight:700}
+.tile:hover{transform:scale(1.04);background:#1A4369}
+.tile.done{background:#064E3B;border-color:#10B981}
+.bb{margin:14px auto;max-width:740px;background:#111216;border:2px solid #38BDF8;border-radius:12px;padding:8px}
+.wl{max-width:740px;margin:12px auto;background:#111216;border:1px solid #27272A;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.btn{background:#10B981;color:#052E16;border:none;padding:9px 16px;border-radius:8px;font-weight:800;cursor:pointer}
+
+
+
+
+ZEROCENTPLUS // ARCADE
+
+Island Bridge
+Atlantis
+Cyber Shooter
+Hub
+
+
+Energy: 100/100  |  Relics Found: 0/8  |  +25 Free Energy
+
+
+IN-GAME SPONSOR BILLBOARD - IMPRESSIONS FUND PLAYER REWARDS
+
+
+
+
+Shared Arcade Wallet: $0.000 (0 Coins)
+Uncover sunken Atlantis relics and grow your shared redeemable balance.
+
+Request Cashout
+
+
+function getBal(){return parseInt(localStorage.getItem('zcp_arcade_coins')||'0',10);}
+function addBal(c){localStorage.setItem('zcp_arcade_coins',getBal()+c);updBal();}
+function updBal(){const c=getBal();document.getElementById('coinVal').innerText=c;document.getElementById('walVal').innerText=(c*0.001).toFixed(3);}
+function claimPayout(){const c=getBal();if(c<500){alert('Minimum cashout is 500 Coins ($0.50).');return;}const a=prompt('Enter USDT or PayPal address:');if(a)alert('Payout request logged for '+a);}
+updBal();
+let en=100,rel=0;
+const items=[
+{n:'Coral Reef',c:10,r:15,t:'[REEF]'},{n:'Sunken Amphora',c:15,r:25,t:'[RELIC]'},
+{n:'Crystal Pillar',c:20,r:35,t:'[GEM]'},{n:'Sponsor Obelisk',c:10,r:30,t:'[SPONSOR]'},
+{n:'Poseidon Gate',c:25,r:45,t:'[GATE]'},{n:'Golden Chest',c:30,r:60,t:'[CHEST]'},
+{n:'Oracle Shrine',c:15,r:25,t:'[SHRINE]'},{n:'Atlantis Crown',c:35,r:100,t:'[CROWN]'}
+];
+function render(){
+const g=document.getElementById('grid');g.innerHTML='';
+items.forEach(it=>{
+const d=document.createElement('div');d.className='tile'+(it.done?' done':'');
+d.innerHTML=''+it.t+''+it.n+''+(it.done?'CLEARED +'+it.r+' Coins':'Energy: '+it.c)+'';
+d.onclick=()=>{
+if(it.done)return;
+if(en<it.c){alert('Not enough energy! Click +25 Free Energy above.');return;}
+en-=it.c;it.done=true;rel++;addBal(it.r);
+document.getElementById('en').innerText=en;document.getElementById('rel').innerText=rel;
+if(rel===8){setTimeout(()=>{alert('Atlantis Sector Cleared! New map unlocked!');items.forEach(x=>x.done=false);rel=0;render();},300);}
+render();
+};
+g.appendChild(d);
+});
+}
+function refill(){en=Math.min(100,en+25);document.getElementById('en').innerText=en;}
+render();
+
+
