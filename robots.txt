@@ -7,6 +7,27 @@ Disallow: /
 User-agent: Mail.RU_Bot
 Disallow: /
 
+User-agent: Rambler
+Disallow: /
+
+User-agent: SputnikBot
+Disallow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: Qwantify
+Allow: /
+
+User-agent: MojeekBot
+Allow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://zerocentplus-global-hub.vercel.app/sitemap.xml
