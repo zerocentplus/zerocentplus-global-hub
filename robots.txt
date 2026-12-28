@@ -1,4 +1,3 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 Sitemap: https://zerocentplus-global-hub.vercel.app/sitemap.xml
-
