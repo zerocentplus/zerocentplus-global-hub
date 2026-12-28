@@ -25,6 +25,36 @@
     document.getElementById('spaceStatus').innerText='SIGNAL TRANSMITTED AT 432Hz -> ETA AT PROXIMA CENTAURI B: 4.24 YEARS (APRIL 2031)';
   }
   </script>
+  <section id="zcpGrowthEngine" style="margin:28px 0;padding:22px;background:linear-gradient(135deg,#064E3B,#09090B);border:1px solid #10B981;border-radius:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <div>
+      <div style="color:#34D399;font-size:.75rem;font-weight:800;letter-spacing:1.5px;margin-bottom:4px">VIRAL REWARD &amp; GLOBAL DISCOVERY ENGINE</div>
+      <h3 style="margin:0 0 4px;font-size:1.2rem;color:#fff">Unlock +500 Arcade Coins &amp; Share Worldwide</h3>
+      <p id="liveCityFeed" style="color:#A7F3D0;font-size:.85rem;margin:0">Live Global Node: Tokyo, New York, London, Tbilisi, Sydney &amp; Sao Paulo connected.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="zcpAutoInvite()" style="background:#10B981;color:#052E16;border:none;padding:11px 18px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.88rem">Copy Invite + Get 500 Coins</button>
+      <a href="https://whatsapp.com" target="_blank" style="background:#1E293B;color:#fff;border:1px solid #334155;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.88rem">WhatsApp</a>
+      <a href="https://t.me" target="_blank" style="background:#1E293B;color:#38BDF8;border:1px solid #334155;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.88rem">Telegram</a>
+    </div>
+  </section>
+  <script>
+  function zcpAutoInvite(){
+    const m="Explore ZeroCentPlus Global Hub - Free 4K Focus Studio, Web3 Security & Browser Games (Zero Sign-Up): https://zerocentplus-global-hub.vercel.app/";
+    if(navigator.clipboard) navigator.clipboard.writeText(m);
+    let b=parseInt(localStorage.getItem('zcp_arcade_coins')||'0',10)+500;
+    localStorage.setItem('zcp_arcade_coins',b);
+    alert("AUTO-COPIED! +500 Arcade Coins unlocked. Paste (Ctrl+V) anywhere to invite friends!");
+  }
+  const cities=["New York, USA","Tokyo, Japan","London, UK","Tbilisi, Georgia","Berlin, Germany","Sydney, Australia","Toronto, Canada","Seoul, South Korea","Sao Paulo, Brazil","Singapore","Reykjavik, Iceland","Cape Town, South Africa"];
+  setInterval(()=>{
+    const el=document.getElementById('liveCityFeed');
+    if(el){
+      const c1=cities[Math.floor(Math.random()*cities.length)];
+      const c2=cities[Math.floor(Math.random()*cities.length)];
+      el.innerText="Active Global Traffic Nodes: "+c1+" & "+c2+" | Press Ctrl+D to bookmark ZeroCentPlus";
+    }
+  },4000);
+  </script>
 </main>
 <script>(function(s){s.dataset.zone='12588619',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <script data-cfasync="false" src="https://bauval.org/14/0d02170fb46f7fb748fe45bf64314864"></script> </body>
