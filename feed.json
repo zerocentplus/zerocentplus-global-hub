@@ -1,0 +1,32 @@
+{
+    "title":  "ZeroCentPlus Global Hub",
+    "home_page_url":  "https://zerocentplus-global-hub.vercel.app/",
+    "items":  [
+                  {
+                      "content_text":  "Real-time ocean waves, fireplace crackle, rain, thunder \u0026 432Hz soundscapes + 25m Focus Buddy timer: https://zerocentplus-global-hub.vercel.app/studio.html",
+                      "title":  "Living 4K Focus Studio",
+                      "url":  "https://zerocentplus-global-hub.vercel.app/studio.html",
+                      "id":  "https://zerocentplus-global-hub.vercel.app/studio.html"
+                  },
+                  {
+                      "content_text":  "Bitcoin Address Poisoning detector, PSBT inspector \u0026 DeFi pre-audit checklists: https://zerocentplus-global-hub.vercel.app/store.html",
+                      "title":  "Client-Side Web3 \u0026 Bitcoin Security Suite",
+                      "url":  "https://zerocentplus-global-hub.vercel.app/store.html",
+                      "id":  "https://zerocentplus-global-hub.vercel.app/store.html"
+                  },
+                  {
+                      "content_text":  "Instant keyboard/mouse laser shooter with shared reward wallet: https://zerocentplus-global-hub.vercel.app/cyber-shooter.html",
+                      "title":  "Cyber Core Shooter HTML5 Arcade",
+                      "url":  "https://zerocentplus-global-hub.vercel.app/cyber-shooter.html",
+                      "id":  "https://zerocentplus-global-hub.vercel.app/cyber-shooter.html"
+                  },
+                  {
+                      "content_text":  "Fast browser utilities with zero registration: https://zerocentplus-global-hub.vercel.app/tools.html",
+                      "title":  "Zero-Login Daily Tools \u0026 QR Generator",
+                      "url":  "https://zerocentplus-global-hub.vercel.app/tools.html",
+                      "id":  "https://zerocentplus-global-hub.vercel.app/tools.html"
+                  }
+              ],
+    "version":  "https://jsonfeed.org",
+    "feed_url":  "https://zerocentplus-global-hub.vercel.app/feed.json"
+}

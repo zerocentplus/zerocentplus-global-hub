@@ -1,16 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
-  <channel>
-    <title>ZeroCentPlus Global Hub</title>
-    <link>https://zerocentplus-global-hub.vercel.app/</link>
-    <description>Zero-login 4K Focus Studio, Web3 Security, Daily Tools and Arcade</description>
-    <language>en-us</language>
-    <item>
-      <title>Inside ZeroCentPlus Global Hub: Zero-Login 4K Focus Studio, Web3 Security and Arcade</title>
-      <link>https://zerocentplus-global-hub.vercel.app/review.html</link>
-      <guid>https://zerocentplus-global-hub.vercel.app/review.html</guid>
-      <pubDate>Mon, 28 Dec 2026 01:05:00 +0400</pubDate>
-      <description>Explore 4 free browser workspaces: 4K Immersion Studio, Web3 Security Suite, Daily Tools, and HTML5 Arcade.</description>
-    </item>
-  </channel>
+<rss version="2.0" xmlns:atom="http://w3.org">
+<channel>
+  <title>ZeroCentPlus Global Hub - Worldwide Tools, 4K Studio &amp; Arcade</title>
+  <link>https://zerocentplus-global-hub.vercel.app/</link>
+  <atom:link href="https://zerocentplus-global-hub.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+  <atom:link href="https://appspot.com" rel="hub" />
+  <description>Zero-login digital ecosystem: Living 4K Web Audio Focus Studio, client-side Web3 security tools, daily calculators, and instant HTML5 arcade games.</description>
+  <language>en-us</language>
+
+  <item>
+    <title>Turn Any Browser Tab Into a Living 4K Focus Studio - Free Ocean, Fire, Rain &amp; 432Hz Soundscapes</title>
+    <link>https://zerocentplus-global-hub.vercel.app/studio.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/studio.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 22:00:00 +0400</pubDate>
+    <description>Synthesize real-time ocean waves, fireplace crackles, rain, thunder, and 432Hz chords alongside a 25-minute Focus Buddy Pomodoro timer. Zero sign-up required: https://zerocentplus-global-hub.vercel.app/studio.html #Productivity #DeepWork #Focus</description>
+  </item>
+
+  <item>
+    <title>Protect Your Crypto Wallet From Address Poisoning &amp; Malicious Signatures (100% Client-Side)</title>
+    <link>https://zerocentplus-global-hub.vercel.app/store.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/store.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 21:00:00 +0400</pubDate>
+    <description>Run local Bitcoin Address Poisoning checks, PSBT transaction inspections, and DeFi pre-audit checklists directly in your browser without touching your keys: https://zerocentplus-global-hub.vercel.app/store.html #Web3 #CryptoSecurity #Bitcoin</description>
+  </item>
+
+  <item>
+    <title>Play Cyber Core Shooter - Free Online Keyboard &amp; Mouse Space Laser HTML5 Game</title>
+    <link>https://zerocentplus-global-hub.vercel.app/cyber-shooter.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/cyber-shooter.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 20:00:00 +0400</pubDate>
+    <description>Pilot a neon laser ship in your browser with zero downloads. Shatter locked ad-cores and earn coins in the shared arcade wallet: https://zerocentplus-global-hub.vercel.app/cyber-shooter.html #HTML5Games #WebGames #IndieGames</description>
+  </item>
+
+  <item>
+    <title>Island Bridge Builder - Free Online Adventure &amp; Coin Collecting Browser Game</title>
+    <link>https://zerocentplus-global-hub.vercel.app/animals-coins.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/animals-coins.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 19:00:00 +0400</pubDate>
+    <description>Build precision bridges across tropical islands with waving sponsor flags and collect golden coins directly in your browser: https://zerocentplus-global-hub.vercel.app/animals-coins.html #BrowserGames #CasualGaming</description>
+  </item>
+
+  <item>
+    <title>Antarctic Run: Polar Dash - Free 3D Perspective Snow Runner Browser Game</title>
+    <link>https://zerocentplus-global-hub.vercel.app/atlantis.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/atlantis.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 18:00:00 +0400</pubDate>
+    <description>Race across a 3D perspective ice track, dodge obstacles, jump crevasses, and lean forward or backward to control your speed: https://zerocentplus-global-hub.vercel.app/atlantis.html #FreeGames #Arcade</description>
+  </item>
+
+  <item>
+    <title>Zero-Login Daily Online Calculators, QR Generator &amp; Fast Workflow Utilities</title>
+    <link>https://zerocentplus-global-hub.vercel.app/tools.html</link>
+    <guid>https://zerocentplus-global-hub.vercel.app/tools.html#2026</guid>
+    <pubDate>Mon, 28 Dec 2026 17:00:00 +0400</pubDate>
+    <description>Instant client-side calculators, unit converters, and QR code generator that load in milliseconds with zero registration: https://zerocentplus-global-hub.vercel.app/tools.html #ProductivityTools #WebTools</description>
+  </item>
+</channel>
 </rss>
