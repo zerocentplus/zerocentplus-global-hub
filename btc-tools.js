@@ -1,4 +1,4 @@
-﻿function checkPoison() {
+function checkPoison() {
   const a = document.getElementById('btcA1').value.trim();
   const b = document.getElementById('btcA2').value.trim();
   const out = document.getElementById('resPoison');

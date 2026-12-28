@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wl.innerHTML = `
       <div style="text-align:left;max-width:520px">
         <div style="font-size:.92rem;font-weight:800;color:#10B981">Shared Arcade Wallet: $<span id="walVal">0.000</span> (<span id="coinVal">0.0</span> Coins) &nbsp;|&nbsp; <span style="color:#38BDF8;font-size:.8rem">Daily Cap: <b id="dailyVal">0.0/150</b></span></div>
-        <div style="font-size:.75rem;color:#A1A1AA;margin-top:3px">1-Click Easy Withdrawal ($3.00 Min) via FaucetPay Instant, Binance Pay ID, or USDT BEP20 — funded by In-Game Sponsor Ads.</div>
+        <div style="font-size:.75rem;color:#A1A1AA;margin-top:3px">1-Click Easy Withdrawal ($3.00 Min) via FaucetPay Instant, Binance Pay ID, or USDT BEP20 â€” funded by In-Game Sponsor Ads.</div>
       </div>
       <button class="btn" onclick="claimPayout()" style="background:#10B981;color:#052E16;border:none;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer">Easy Withdraw ($3.00 Min)</button>
     `;
