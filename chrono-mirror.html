@@ -14,48 +14,52 @@
   </div>
   <div id="capOut" style="margin-top:12px;color:#34D399;font-family:monospace;font-size:.85rem;word-break:break-all"></div>
 <script>
-window.onload = function() {
-  var cv = document.getElementById('qCanvas');
-  var ctx = cv.getContext('2d');
-  var w = 860, h = 340, t = 0, energy = 1.4, mx = 0.5, my = 0.5;
-  cv.onmousemove = function(e) {
-    var r = cv.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width;
-    my = (e.clientY - r.top) / r.height;
-    energy = Math.min(4.5, energy + 0.25);
-  };
-  document.getElementById('capMsg').onkeydown = function() {
-    energy = Math.min(5.5, energy + 0.5);
-  };
-  var nodes =;
-  setInterval(function() {
-    t += 0.03 * energy;
-    energy = Math.max(1.4, energy * 0.96);
-    ctx.fillStyle = 'rgba(5, 5, 14, 0.25)';
-    ctx.fillRect(0, 0, w, h);
-    var cx = w / 2 + (mx - 0.5) * 140;
-    var cy = h / 2 + (my - 0.5) * 90;
-    var pts = nodes.map(function(i) {
-      var a = t + i * (Math.PI * 2 / 32);
-      var rx = Math.cos(a * 1.5) * 170 * Math.sin(t * 0.5 + i * 0.2);
-      var ry = Math.sin(a) * 125;
-      return { x: cx + rx, y: cy + ry, i: i };
-    });
-    ctx.lineWidth = 1.3;
-    pts.forEach(function(p, idx) {
-      var n = pts[(idx + 5) % pts.length];
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(n.x, n.y);
-      ctx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 4 + energy, 0, Math.PI * 2);
-      ctx.fillStyle = 'hsl(' + ((200 + p.i * 9 + t * 35) % 360) + ', 95%, 65%)';
-      ctx.fill();
-    });
-  }, 30);
+var cv = document.getElementById('qCanvas');
+var ctx = cv.getContext('2d');
+var w = 860, h = 340, t = 0, energy = 1.4, mx = 0.5, my = 0.5;
+cv.onmousemove = function(e) {
+  var r = cv.getBoundingClientRect();
+  mx = (e.clientX - r.left) / r.width;
+  my = (e.clientY - r.top) / r.height;
+  energy = Math.min(4.5, energy + 0.25);
 };
+document.getElementById('capMsg').onkeydown = function() {
+  energy = Math.min(5.5, energy + 0.5);
+};
+setInterval(function() {
+  t += 0.03 * energy;
+  energy = Math.max(1.4, energy * 0.96);
+  ctx.fillStyle = 'rgba(5, 5, 14, 0.25)';
+  ctx.fillRect(0, 0, w, h);
+  var cx = w / 2 + (mx - 0.5) * 140;
+  var cy = h / 2 + (my - 0.5) * 90;
+  var xs = [], ys = [];
+  var i = 0;
+  while (i !== 32) {
+    var a = t + i * (Math.PI * 2 / 32);
+    var rx = Math.cos(a * 1.5) * 170 * Math.sin(t * 0.5 + i * 0.2);
+    var ry = Math.sin(a) * 125;
+    xs.push(cx + rx);
+    ys.push(cy + ry);
+    ctx.beginPath();
+    ctx.arc(cx + rx, cy + ry, 4 + energy, 0, Math.PI * 2);
+    ctx.fillStyle = 'hsl(' + ((200 + i * 9 + t * 35) % 360) + ', 95%, 65%)';
+    ctx.fill();
+    i = i + 1;
+  }
+  ctx.lineWidth = 1.3;
+  var j = 0;
+  while (j !== 32) {
+    var k = (j + 5) % 32;
+    ctx.beginPath();
+    ctx.moveTo(xs[j], ys[j]);
+    ctx.lineTo(xs[k], ys[k]);
+    ctx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
+    ctx.stroke();
+    j = j + 1;
+  }
+}, 30);
+
 async function sealCapsule() {
   var m = document.getElementById('capMsg').value || 'Future Signal';
   var d = document.getElementById('capDate').value;
