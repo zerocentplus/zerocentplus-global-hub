@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chrono-Quantum Synesthetic Mirror - ZeroCentPlus Future Lab</title>
-<style>body{background:#050508;color:#F4F4F5;font-family:system-ui,sans-serif;max-width:920px;margin:24px auto;padding:0 20px;text-align:center}canvas{width:100%;height:340px;background:radial-gradient(circle,#1E1B4B,#050508);border:1px solid #6366F1;border-radius:18px;margin:16px 0;display:block}input{width:100%;max-width:520px;background:#0F172A;color:#fff;border:1px solid #6366F1;border-radius:10px;padding:11px;margin:6px}.btn{background:#6366F1;color:#fff;border:none;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer;margin:6px}a{color:#818CF8;text-decoration:none;font-weight:700}</style></head>
+<style>body{background:#050508;color:#F4F4F5;font-family:system-ui,sans-serif;max-width:920px;margin:24px auto;padding:0 20px;text-align:center}canvas{width:100%;height:340px;background:#05050A;border:1px solid #6366F1;border-radius:18px;margin:16px 0;display:block}input{width:100%;max-width:520px;background:#0F172A;color:#fff;border:1px solid #6366F1;border-radius:10px;padding:11px;margin:6px}.btn{background:#6366F1;color:#fff;border:none;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer;margin:6px}a{color:#818CF8;text-decoration:none;font-weight:700}</style></head>
 <body>
   <div style="text-align:left;margin-bottom:12px"><a href="index.html">&larr; Back to Global Hub</a></div>
   <div style="color:#818CF8;font-size:.75rem;font-weight:800;letter-spacing:2px">NEXT-GEN CONSCIOUSNESS &amp; TIME-LOCK LAB</div>
@@ -14,7 +14,38 @@
   </div>
   <div id="capOut" style="margin-top:12px;color:#34D399;font-family:monospace;font-size:.85rem;word-break:break-all"></div>
 <script>
-const cv=document.getElementById('qCanvas'),ctx=cv.getContext('2d');let w,h,t=0,energy=1,mx=0.5,my=0.5;resizeCv();function resizeCv(){w=cv.width=cv.offsetWidth;h=cv.height=cv.offsetHeight;}window.onresize=resizeCv;cv.onmousemove=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/w;my=(e.clientY-r.top)/h;energy=Math.min(4,energy+0.18);};document.getElementById('capMsg').onkeydown=()=>{energy=Math.min(5,energy+0.45);};function draw(){t+=0.02*energy;energy=Math.max(1,energy*0.97);ctx.fillStyle='rgba(5,5,12,0.22)';ctx.fillRect(0,0,w,h);const cx=w/2+(mx-0.5)*90,cy=h/2+(my-0.5)*70,pts=[];for(let i=0;i<28;i++){const a=t+i*(Math.PI*2/28),rx=Math.cos(a*1.5)*120*Math.sin(t*0.5+i*0.2),ry=Math.sin(a)*105,x=cx+rx,y=cy+ry;pts.push({x,y});ctx.beginPath();ctx.arc(x,y,3+energy,0,Math.PI*2);ctx.fillStyle='hsl('+(220+i*7+t*25)+',90%,65%)';ctx.fill();}ctx.lineWidth=0.8;for(let i=0;i<pts.length;i++){const n=pts[(i+5)%pts.length];ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(n.x,n.y);ctx.strokeStyle='rgba(129,140,248,0.35)';strokeImpl();}function strokeImpl(){ctx.stroke();}requestAnimationFrame(draw);}draw();
+const cv=document.getElementById('qCanvas'),ctx=cv.getContext('2d');
+let w=800,h=340,t=0,energy=1.2,mx=0.5,my=0.5;
+function resizeCv(){w=cv.width=cv.clientWidth||800;h=cv.height=cv.clientHeight||340;}
+window.addEventListener('resize',resizeCv);resizeCv();
+cv.onmousemove=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/w;my=(e.clientY-r.top)/h;energy=Math.min(4.5,energy+0.2);};
+document.getElementById('capMsg').onkeydown=()=>{energy=Math.min(5.5,energy+0.5);};
+function draw(){
+  t+=0.025*energy; energy=Math.max(1.2,energy*0.97);
+  ctx.fillStyle='rgba(5,5,12,0.22)';ctx.fillRect(0,0,w,h);
+  const cx=w/2+(mx-0.5)*110, cy=h/2+(my-0.5)*80, pts=[];
+  let i=0;
+  while(i!==32){
+    const a=t+i*(Math.PI*2/32);
+    const rx=Math.cos(a*1.5)*140*Math.sin(t*0.5+i*0.2);
+    const ry=Math.sin(a)*115;
+    const x=cx+rx, y=cy+ry;
+    pts.push({x,y});
+    ctx.beginPath();ctx.arc(x,y,3+energy,0,Math.PI*2);
+    ctx.fillStyle='hsl('+(210+i*7+t*30)+',95%,65%)';ctx.fill();
+    i++;
+  }
+  ctx.lineWidth=1.1;
+  let j=0;
+  while(j!==pts.length){
+    const n=pts[(j+5)%pts.length];
+    ctx.beginPath();ctx.moveTo(pts[j].x,pts[j].y);ctx.lineTo(n.x,n.y);
+    ctx.strokeStyle='rgba(99,102,241,0.45)';ctx.stroke();
+    j++;
+  }
+  requestAnimationFrame(draw);
+}
+draw();
 async function sealCapsule(){
   const m=document.getElementById('capMsg').value||'Future Signal';
   const d=document.getElementById('capDate').value;
