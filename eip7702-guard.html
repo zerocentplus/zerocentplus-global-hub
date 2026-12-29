@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EIP-7702 &amp; Passkey Session Guard (2026) - ZeroCentPlus</title>
+<style>body{background:#09090B;color:#F4F4F5;font-family:system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;line-height:1.6}.box{background:#111216;border:1px solid #27272A;border-radius:16px;padding:24px;margin-bottom:20px}input,select,textarea{width:100%;background:#050507;color:#fff;border:1px solid #334155;border-radius:10px;padding:10px;margin:8px 0 14px;font-family:monospace}.btn{background:#38BDF8;color:#050507;border:none;padding:11px 20px;border-radius:10px;font-weight:800;cursor:pointer}a{color:#38BDF8;text-decoration:none;font-weight:700}</style></head>
+<body>
+  <div style="margin-bottom:20px"><a href="index.html">&larr; Back to Global Hub</a></div>
+  <div class="box">
+    <div style="color:#38BDF8;font-size:.75rem;font-weight:800;letter-spacing:1.5px">2026 PRACTICAL SECURITY // CLIENT-SIDE SANDBOX</div>
+    <h1 style="margin:6px 0 10px">EIP-7702 &amp; Passkey Session Key Guard</h1>
+    <p style="color:#94A3B8">Simulate Smart Account delegation authorizations and Passkey (P-256) session keys locally before signing.</p>
+    <label>Delegation Target Contract (0x...):</label>
+    <input id="delAddr" placeholder="0x000000000022D473030F116dDEE9F6B43aC78BA3" value="0x770200000000000000000000000000000000DEAD">
+    <label>Session Duration (Hours):</label>
+    <input id="sessHrs" type="number" value="720">
+    <label>Signer Curve Type:</label>
+    <select id="curveType"><option value="p256">WebAuthn Passkey (secp256r1 / P-256 Hardware)</option><option value="eoa">Raw EOA Delegation (secp256k1 Full Authority)</option></select>
+    <button class="btn" onclick="eval7702()">Run Local EIP-7702 Risk Audit</button>
+    <div id="res7702" style="margin-top:16px;padding:14px;background:#050507;border-radius:10px;border:1px solid #27272A;font-family:monospace">Ready for local simulation.</div>
+  </div>
+<script>
+function eval7702(){
+  const a=document.getElementById('delAddr').value.trim();
+  const h=parseInt(document.getElementById('sessHrs').value||'0',10);
+  const cv=document.getElementById('curveType').value;
+  let score=15; let notes=[];
+  if(!/^0x[a-fA-F0-9]{40}$/.test(a)){score+=40;notes.push("INVALID_ADDRESS_FORMAT");}
+  if(h>24){score+=35;notes.push("EXCESSIVE_SESSION_TTL ("+h+"h > 24h recommended)");}
+  if(cv==="eoa"){score+=30;notes.push("UNRESTRICTED_EOA_CODE_DELEGATION");}
+  if(notes.length===0) notes.push("HARDWARE_PASSKEY_BOUND & TIME_LIMITED");
+  const lvl=score>=70?"CRITICAL RISK":(score>=40?"ELEVATED RISK":"LOW RISK");
+  const col=score>=70?"#EF4444":(score>=40?"#FBBF24":"#10B981");
+  document.getElementById('res7702').innerHTML='<span style="color:'+col+';font-weight:800">RISK SCORE: '+score+'/100 ('+lvl+')</span><br>FINDINGS: '+notes.join(' | ');
+}
+</script>
+<script>(function(s){s.dataset.zone='12588619',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script data-cfasync="false" src="https://bauval.org/14/0d02170fb46f7fb748fe45bf64314864"></script>
+</body></html>

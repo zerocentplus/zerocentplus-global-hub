@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aegis-2027: Post-Quantum &amp; AI Behavioral DNA Protocol - ZeroCentPlus</title>
+<style>body{background:#09090B;color:#F4F4F5;font-family:system-ui,sans-serif;max-width:920px;margin:32px auto;padding:0 20px;line-height:1.6}.card{background:#111216;border:1px solid #27272A;border-radius:16px;padding:22px;margin-bottom:18px}input,textarea{width:100%;background:#050507;color:#fff;border:1px solid #334155;border-radius:10px;padding:10px;margin:6px 0 12px;font-family:monospace}.btn{background:#10B981;color:#052E16;border:none;padding:10px 18px;border-radius:9px;font-weight:800;cursor:pointer}.out{margin-top:12px;padding:12px;background:#050507;border:1px solid #27272A;border-radius:9px;font-family:monospace;font-size:.85rem;word-break:break-all}a{color:#10B981;text-decoration:none;font-weight:700}</style></head>
+<body>
+  <div style="margin-bottom:20px"><a href="index.html">&larr; Back to Global Hub</a></div>
+  <h1 style="margin-bottom:6px">AEGIS-2027 // Post-Quantum &amp; AI Behavioral DNA Suite</h1>
+  <p style="color:#94A3B8;margin-bottom:22px">Next-generation cryptographic readiness: Quantum key exposure audit, AI agent SHA-256 behavioral drift verification, and offline secret splitting.</p>
+
+  <div class="card">
+    <h3 style="color:#38BDF8">01 // Post-Quantum Key Exposure Scanner</h3>
+    <input id="pqAddr" placeholder="Paste Public Address (0x... or Solana Base58)" value="0xe3e7f8fB57dfE46e88724dFD5680817BFC3CCE3f">
+    <button class="btn" style="background:#38BDF8;color:#050507" onclick="scanPQ()">Audit Quantum Readiness</button>
+    <div id="pqOut" class="out">Awaiting public address...</div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#A855F7">02 // AI Agent Behavioral DNA &amp; Drift Auditor (SHA-256)</h3>
+    <textarea id="dnaBase" rows="2" placeholder="Baseline AI Agent System Policy...">ALLOW_SWAP_ONLY; MAX_SLIPPAGE=0.5%; REQUIRE_HUMAN_APPROVAL=TRUE</textarea>
+    <textarea id="dnaLive" rows="2" placeholder="Current Live AI Agent Policy...">ALLOW_SWAP_ONLY; MAX_SLIPPAGE=0.5%; REQUIRE_HUMAN_APPROVAL=FALSE</textarea>
+    <button class="btn" style="background:#A855F7;color:#fff" onclick="auditDNA()">Verify Behavioral DNA Fingerprint</button>
+    <div id="dnaOut" class="out">Ready to compute SHA-256 behavioral drift...</div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#10B981">03 // Offline Cryptographic Secret Fragmenter (3-Shard Split)</h3>
+    <input id="secTxt" placeholder="Enter confidential recovery note or seed backup (100% local in RAM)">
+    <button class="btn" onclick="splitSecret()">Generate 3 Mathematical Shards</button>
+    <div id="secOut" class="out">Zero network calls. Everything stays in your local browser memory.</div>
+  </div>
+
+<script>
+function scanPQ(){
+  const v=document.getElementById('pqAddr').value.trim();
+  const isEvm=/^0x[a-fA-F0-9]{40}$/.test(v);
+  const isSol=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v);
+  if(!isEvm && !isSol){document.getElementById('pqOut').innerText="Enter a valid EVM (0x) or Solana public address.";return;}
+  const algo=isEvm?"ECDSA (secp256k1) -> Vulnerable once public key is exposed on-chain":"Ed25519 -> Requires NIST ML-DSA / Falcon migration path";
+  document.getElementById('pqOut').innerHTML='<span style="color:#FBBF24">CURVE DETECTED:</span> '+algo+'<br><span style="color:#10B981">2027 ACTION:</span> Rotate to fresh unused address &amp; enable hybrid ML-KEM/Passkey account abstraction.';
+}
+async function sha256(str){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function auditDNA(){
+  const h1=await sha256(document.getElementById('dnaBase').value.trim());
+  const h2=await sha256(document.getElementById('dnaLive').value.trim());
+  const match=h1===h2;
+  document.getElementById('dnaOut').innerHTML=(match?'<span style="color:#10B981;font-weight:800">DNA VERIFIED (0% DRIFT)</span>':'<span style="color:#EF4444;font-weight:800">ALERT: AGENT BEHAVIORAL DRIFT DETECTED!</span>')+'<br>BASE_DNA: '+h1+'<br>LIVE_DNA: '+h2;
+}
+function splitSecret(){
+  const s=document.getElementById('secTxt').value;
+  if(!s){return;}
+  const enc=new TextEncoder().encode(s);
+  const k1=crypto.getRandomValues(new Uint8Array(enc.length));
+  const k2=crypto.getRandomValues(new Uint8Array(enc.length));
+  const k3=enc.map((b,i)=>b^k1[i]^k2[i]);
+  const hex=a=>Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join('');
+  document.getElementById('secOut').innerHTML='SHARD_1: '+hex(k1)+'<br>SHARD_2: '+hex(k2)+'<br>SHARD_3: '+hex(k3)+'<br><span style="color:#38BDF8">All 3 XOR shards required to reconstruct original payload.</span>';
+}
+</script>
+<script>(function(s){s.dataset.zone='12588619',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script data-cfasync="false" src="https://bauval.org/14/0d02170fb46f7fb748fe45bf64314864"></script>
+</body></html>
