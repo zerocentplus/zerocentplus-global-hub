@@ -18,31 +18,27 @@ const cv=document.getElementById('qCanvas'),ctx=cv.getContext('2d');
 let w=800,h=340,t=0,energy=1.2,mx=0.5,my=0.5;
 function resizeCv(){w=cv.width=cv.clientWidth||800;h=cv.height=cv.clientHeight||340;}
 window.addEventListener('resize',resizeCv);resizeCv();
-cv.onmousemove=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/w;my=(e.clientY-r.top)/h;energy=Math.min(4.5,energy+0.2);};
-document.getElementById('capMsg').onkeydown=()=>{energy=Math.min(5.5,energy+0.5);};
+cv.onmousemove=function(e){const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/w;my=(e.clientY-r.top)/h;energy=Math.min(4.5,energy+0.2);};
+document.getElementById('capMsg').onkeydown=function(){energy=Math.min(5.5,energy+0.5);};
+const nodes=Array.from({length:32},function(_,i){return i;});
 function draw(){
   t+=0.025*energy; energy=Math.max(1.2,energy*0.97);
   ctx.fillStyle='rgba(5,5,12,0.22)';ctx.fillRect(0,0,w,h);
-  const cx=w/2+(mx-0.5)*110, cy=h/2+(my-0.5)*80, pts=[];
-  let i=0;
-  while(i!==32){
+  const cx=w/2+(mx-0.5)*110, cy=h/2+(my-0.5)*80;
+  const pts=nodes.map(function(i){
     const a=t+i*(Math.PI*2/32);
     const rx=Math.cos(a*1.5)*140*Math.sin(t*0.5+i*0.2);
     const ry=Math.sin(a)*115;
-    const x=cx+rx, y=cy+ry;
-    pts.push({x,y});
-    ctx.beginPath();ctx.arc(x,y,3+energy,0,Math.PI*2);
-    ctx.fillStyle='hsl('+(210+i*7+t*30)+',95%,65%)';ctx.fill();
-    i++;
-  }
+    return {x:cx+rx,y:cy+ry,i:i};
+  });
   ctx.lineWidth=1.1;
-  let j=0;
-  while(j!==pts.length){
-    const n=pts[(j+5)%pts.length];
-    ctx.beginPath();ctx.moveTo(pts[j].x,pts[j].y);ctx.lineTo(n.x,n.y);
+  pts.forEach(function(p,idx){
+    const n=pts[(idx+5)%pts.length];
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(n.x,n.y);
     ctx.strokeStyle='rgba(99,102,241,0.45)';ctx.stroke();
-    j++;
-  }
+    ctx.beginPath();ctx.arc(p.x,p.y,3+energy,0,Math.PI*2);
+    ctx.fillStyle='hsl('+(210+p.i*7+t*30)+',95%,65%)';ctx.fill();
+  });
   requestAnimationFrame(draw);
 }
 draw();
@@ -50,7 +46,7 @@ async function sealCapsule(){
   const m=document.getElementById('capMsg').value||'Future Signal';
   const d=document.getElementById('capDate').value;
   try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=528;g.gain.setValueAtTime(0.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+1.4);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.5);}catch(e){}
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(d+'::'+m)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(d+'::'+m)))).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
   document.getElementById('capOut').innerText='CAPSULE SEALED UNTIL '+d+' | QUANTUM HASH: '+hash;
 }
 </script>
