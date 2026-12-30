@@ -12,7 +12,7 @@
     topRow.innerHTML = '<span style="color:#F8FAFC;font-size:13px;font-weight:800;letter-spacing:0.8px">' +
       (isHome ? 'FEATURED 30-DAY SPONSORSHIP &amp; PARTNER NETWORK' : 'SPONSORED PLACEMENT // ALL INDUSTRIES WELCOME') +
       '</span>' +
-      '<a href="https://zerocentplus-global-hub.vercel.app/sponsor.html" target="_blank" style="background:#FBBF24;color:#050507;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:900;text-decoration:none;display:inline-block">Sponsor This Page (30 Days) &rarr;</a>';
+      '<a href="https://zerocentplus-global-hub.vercel.app/sponsor.html" target="_blank" style="background:#FBBF24;color:#050507;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:900;text-decoration:none;display:inline-block">Sponsor This Page (30 Days) &rarr;</a> <a href="https://zerocentplus-global-hub.vercel.app/polar-station.html" target="_blank" style="background:#0F2942;color:#38BDF8;border:1px solid #38BDF8;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;margin-left:8px">Polar &amp; Antarctica Offline Suite &rarr;</a>';
 
     const adGrid = document.createElement('div');
     adGrid.style.cssText = 'display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;background:#050507;border-radius:10px;padding:10px;overflow:hidden';
