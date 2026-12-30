@@ -9,8 +9,6 @@ on:
 jobs:
   global_broadcast:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,9 +16,3 @@ jobs:
           python-version: '3.11'
       - name: Broadcast Main Site Worldwide
         run: python auto_syndicate_engine.py
-      - name: Update Global Feed Pulse
-        run: |
-          git config user.name "ZeroCentPlus-Relay"
-          git config user.email "relay@zerocentplus.local"
-          git add feed.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "auto: 2-hour main site global broadcast" && git push)
