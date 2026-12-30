@@ -1,7 +1,7 @@
 name: ZeroCentPlus Main Site 24-7 Global Broadcast
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
   push:
     branches: [ main ]
