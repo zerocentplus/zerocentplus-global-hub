@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cyber Neon Snake - Earn Coins | ZeroCentPlus Arcade</title>
+  <style>)
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#050508;color:#F4F4F5;font-family:system-ui,sans-serif;text-align:center;padding:16px}
+    .top{max-width:640px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    a{color:#38BDF8;text-decoration:none;font-weight:800}
+    .hud{display:flex;justify-content:center;gap:18px;margin:10px 0;font-weight:800;font-size:.95rem}
+    canvas{background:#09090E;border:2px solid #10B981;border-radius:14px;display:block;margin:0 auto;max-width:100%;box-shadow:0 0 25px rgba(16,185,129,0.25)}
+    .btn{background:#10B981;color:#052E16;border:none;padding:10px 20px;border-radius:10px;font-weight:800;cursor:pointer;margin:10px 4px;font-size:.9rem}
+    .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:12px auto}
+    .dpad button{background:#1E293B;color:#fff;border:1px solid #334155;height:48px;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer}
+    .adwrap{margin:16px auto;max-width:728px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="index.html">&larr; Back to Global Hub</a>
+    <div id="zcp-arcade-bar"></div>
+  </div>
+
+  <h1 style="font-size:1.45rem;color:#10B981">CYBER NEON SNAKE</h1>
+  <div class="hud">
+    <span>SCORE: <span id="scVal" style="color:#38BDF8">0</span></span>)
+    <span>BEST: <span id="hiVal" style="color:#FBBF24">0</span></span>)
+    <span>WALLET: <span id="wlVal" style="color:#10B981">0</span>) COINS</span>)
+  </div>
+
+  <canvas id="snkCv" width="400" height="400"></canvas>
+  <div><button class="btn" onclick="resetGame()">Start / Restart Game</button></div>
+
+  <div class="dpad">
+    <div></div>)<button onclick="setDir(0,-1)">&uarr;</button>)<div></div>)
+    <button onclick="setDir(-1,0)">&larr;</button>)<button onclick="setDir(0,1)">&darr;</button>)<button onclick="setDir(1,0)">&rarr;</button>)
+  </div>
+
+  <div class="adwrap">
+    <iframe data-aa="2466839" src="//ad.a-ads.com/2466839?size=728x90" style="width:728px;height:90px;border:0;max-width:100%"></iframe>
+  </div>
+
+  <script src="shared-arcade.js"></script>
+  <script>
+    var cv = document.getElementById('snkCv');
+    var ctx = cv.getContext('2d');
+    var grid = 20, count = 20;
+    var snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    var dx = 1, dy = 0, ndx = 1, ndy = 0;
+    var food = {x:15,y:10};
+    var score = 0, alive = true;
+    var best = parseInt(localStorage.getItem('zcp_snake_best') || '0', 10);
+    document.getElementById('hiVal').innerText = best;
+
+    function syncWallet(add){
+      var w = parseInt(localStorage.getItem('zcp_arcade_coins') || '0', 10) + add;
+      localStorage.setItem('zcp_arcade_coins', w);
+      document.getElementById('wlVal').innerText = w;
+    }
+    syncWallet(0);
+
+    function setDir(nx, ny){
+      if(nx + dx === 0 && ny + dy === 0) return;
+      ndx = nx; ndy = ny;
+    }
+
+    document.addEventListener('keydown', function(e){
+      var k = e.key.toLowerCase();
+      if(k === 'arrowup' || k === 'w'){ e.preventDefault(); setDir(0,-1); }
+      if(k === 'arrowdown' || k === 's'){ e.preventDefault(); setDir(0,1); }
+      if(k === 'arrowleft' || k === 'a'){ e.preventDefault(); setDir(-1,0); }
+      if(k === 'arrowright' || k === 'd'){ e.preventDefault(); setDir(1,0); }
+    });
+
+    function spawnFood(){
+      food = { x: Math.floor(Math.random()*count), y: Math.floor(Math.random()*count) };
+    }
+
+    function resetGame(){
+      snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+      dx = 1; dy = 0; ndx = 1; ndy = 0;
+      score = 0; alive = true;
+      document.getElementById('scVal').innerText = '0';
+      spawnFood();
+    }
+
+    function tick(){
+      ctx.fillStyle = '#09090E';
+      ctx.fillRect(0, 0, 400, 400);
+
+      if(!alive){
+        ctx.fillStyle = '#EF4444';
+        ctx.font = 'bold 26px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('GAME OVER', 200, 185);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '15px system-ui';
+        ctx.fillText('Press Start / Restart to play again', 200, 218);
+        return;
+      }
+
+      dx = ndx; dy = ndy;
+      var nx = (snake[0].x + dx + count) % count;
+      var ny = (snake[0].y + dy + count) % count;
+
+      var hit = snake.some(function(s){ return s.x === nx && s.y === ny; });
+      if(hit){ alive = false; return; }
+
+      snake.unshift({x:nx, y:ny});
+      if(nx === food.x && ny === food.y){
+        score += 10;
+        document.getElementById('scVal').innerText = score;
+        syncWallet(10);
+        if(Math.max(score, best) === score){
+          best = score;
+          localStorage.setItem('zcp_snake_best', best);
+          document.getElementById('hiVal').innerText = best;
+        }
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      ctx.fillStyle = '#FBBF24';
+      ctx.beginPath();
+      ctx.arc(food.x*grid + 10, food.y*grid + 10, 8, 0, Math.PI*2);
+      ctx.fill();
+
+      snake.forEach(function(seg, idx){
+        ctx.fillStyle = idx === 0 ? '#38BDF8' : '#10B981';
+        ctx.fillRect(seg.x*grid + 1, seg.y*grid + 1, grid - 2, grid - 2);
+      });
+    }
+    setInterval(tick, 120);
+  </script>
+  <script>(function(s){s.dataset.zone='12588619',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script data-cfasync="false" src="https://bauval.org/14/0d02170fb46f7fb748fe45bf64314864"></script>
+  <script src="zcp-radar.js"></script>
+</body></html>
