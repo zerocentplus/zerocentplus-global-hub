@@ -1,22 +1,22 @@
 (function(){
   if(location.pathname.endsWith('sponsor.html')) return;
-  window.addEventListener('DOMContentLoaded', function(){
+  function mountBar(){
     if(document.getElementById('zcpUnifiedSponsorBar')) return;
     const isHome = location.pathname === '/' || location.pathname.endsWith('index.html');
     const wrap = document.createElement('div');
     wrap.id = 'zcpUnifiedSponsorBar';
-    wrap.style.cssText = 'max-width:960px;margin:28px auto 18px;padding:16px 20px;background:#111216;border:1px solid ' + (isHome ? '#FBBF24' : '#334155') + ';border-radius:16px;text-align:center;font-family:system-ui,sans-serif';
+    wrap.style.cssText = 'position:relative;z-index:9999;opacity:1 !important;filter:none !important;backdrop-filter:none !important;max-width:960px;margin:32px auto 24px;padding:18px 22px;background:#09090B;border:2px solid #FBBF24;border-radius:16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 12px 35px rgba(0,0,0,0.9)';
 
     const topRow = document.createElement('div');
-    topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #27272A';
-    topRow.innerHTML = '<span style="color:#94A3B8;font-size:12px;font-weight:700;letter-spacing:1px">' +
-      (isHome ? 'PREMIUM 30-DAY SPONSORSHIP &amp; GLOBAL AD NETWORK' : 'SPONSORED PLACEMENT // ALL INDUSTRIES WELCOME') +
+    topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #27272A';
+    topRow.innerHTML = '<span style="color:#F8FAFC;font-size:13px;font-weight:800;letter-spacing:0.8px">' +
+      (isHome ? 'FEATURED 30-DAY SPONSORSHIP &amp; PARTNER NETWORK' : 'SPONSORED PLACEMENT // ALL INDUSTRIES WELCOME') +
       '</span>' +
-      '<a href="sponsor.html" style="background:#FBBF24;color:#050507;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:900;text-decoration:none">Sponsor This Page (30 Days) &rarr;</a>';
+      '<a href="https://zerocentplus-global-hub.vercel.app/sponsor.html" target="_blank" style="background:#FBBF24;color:#050507;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:900;text-decoration:none;display:inline-block">Sponsor This Page (30 Days) &rarr;</a>';
 
     const adFrame = document.createElement('div');
-    adFrame.style.cssText = 'display:flex;justify-content:center;align-items:center;overflow:hidden';
-    adFrame.innerHTML = '<iframe data-aa="2466839" src="//ad.a-ads.com/2466839?size=728x90" style="width:728px;height:90px;border:0;max-width:100%"></iframe>';
+    adFrame.style.cssText = 'display:flex;justify-content:center;align-items:center;background:#050507;border-radius:10px;padding:6px;overflow:hidden';
+    adFrame.innerHTML = '<iframe data-aa="2466839" src="https://ad.a-ads.com/2466839?size=728x90" style="width:728px;height:90px;border:0;max-width:100%;opacity:1 !important"></iframe>';
 
     wrap.appendChild(topRow);
     wrap.appendChild(adFrame);
@@ -27,5 +27,10 @@
     } else {
       document.body.appendChild(wrap);
     }
-  });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', mountBar);
+  } else {
+    mountBar();
+  }
 })();
