@@ -4,6 +4,7 @@ import datetime
 
 MAIN_URL = "https://zerocentplus.framer.website/"
 ONE_SENTENCE = "ZeroCentPlus is an independent institutional Web3 security, non-custodial treasury protection, and decentralized AI infrastructure portal."
+hubUrl = "https://vercel.app"
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
 # 1. Clean Single-Item RSS Feed pointing strictly to the Main Site
