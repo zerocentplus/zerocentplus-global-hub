@@ -1,18 +1,18 @@
-name: ZeroCentPlus 24-7 Global Broadcaster
+name: ZeroCentPlus 24-7 Non-Stop Global Broadcaster
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
   push:
     branches: [ main ]
 
 jobs:
-  broadcast:
+  global_relay:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run Worldwide Search & Directory Broadcast
+      - name: Broadcast 24/7 Pole-to-Pole Signals
         run: python global_broadcaster.py
