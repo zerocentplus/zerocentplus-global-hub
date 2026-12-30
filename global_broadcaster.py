@@ -27,7 +27,7 @@ payload = json.dumps({
     "urlList": [u for u in all_sites if "zerocentplus-global-hub" in u]
 }).encode("utf-8")
 
-for ep in ["https://indexnow.org", "https://bing.com", "https://yandex.com"]:
+for ep in ["https://indexnow.org", "https://bing.com"]:
     try:
         req = urllib.request.Request(ep, data=payload, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r:
