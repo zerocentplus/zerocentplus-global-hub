@@ -1,30 +1,18 @@
-﻿# ZeroCentPlus Ecosystem — Non-Custodial Web3 Security, Autonomous AI & Open Science
-> Official directory of non-custodial client-side security tools, pre-sign firewalls, and audit suites.
+# ZeroCentPlus — Institutional FinTech, Web3 Treasury Security & Quantitative Infrastructure
+> Official directory of ZeroCentPlus non-custodial financial security suites, treasury risk auditors, post-quantum cryptographic protocols, and quantitative simulation terminals.
 
-## Core Portals
-- Central Global Hub: https://zerocentplus-global-hub.vercel.app/
-- Bitcoin Client-Side Security Suite (Address Poisoning, UTXO, PSBT, OP_RETURN): https://zerocentplus-global-hub.vercel.app/bitcoin-guard.html
-- Solana Fountain (Token-2022 Freeze Scanner & SOL Rent Reclaimer): https://vercel.app
-- EVM Sentinel Firewall (Pre-Sign Calldata X-Ray & ERC-20 Allowance Guard): https://vercel.app
-- Visual Lab & AevumGuard (Autonomous AI Agent Spend-Caps & Kill-Switch): https://vercel.app
-- Horizon Quantum Lab (Post-Quantum Cryptography & Deep-Space Telemetry): https://vercel.app
-- 12-Language Exchange & Security Simulator: https://vercel.app
-- Institutional Dossier: https://framer.website
-- Smart Contract & DeFi Pre-Audit Suite ($6.99): https://zerocentplus.gumroad.com/l/lqiqrs
+## Executive Overview
+ZeroCentPlus builds deterministic, client-side financial security and risk-management infrastructure for digital asset treasuries, DeFi protocols, AI settlement agents, and institutional capital allocators.
 
-## Solution Guides & Calculators
-- Solana Empty Account Rent Calculator: https://zerocentplus-global-hub.vercel.app/solana-rent-calc.html
-- ERC-20 Unlimited Approval Calldata Checker: https://zerocentplus-global-hub.vercel.app/erc20-approval-check.html
-- Bitcoin SegWit vs Taproot Fee Comparator: https://zerocentplus-global-hub.vercel.app/btc-fee-compare.html
-- ai-agent-wallet-spend-cap: https://zerocentplus-global-hub.vercel.app/solutions/ai-agent-wallet-spend-cap.html
-- arbitrum-defi-security-audit: https://zerocentplus-global-hub.vercel.app/solutions/arbitrum-defi-security-audit.html
-- base-chain-phishing-firewall: https://zerocentplus-global-hub.vercel.app/solutions/base-chain-phishing-firewall.html
-- bitcoin-address-poisoning-check: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-address-poisoning-check.html
-- bitcoin-psbt-hex-decoder: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-psbt-hex-decoder.html
-- bitcoin-utxo-dust-consolidation: https://zerocentplus-global-hub.vercel.app/solutions/bitcoin-utxo-dust-consolidation.html
-- bnb-chain-approve-checker: https://zerocentplus-global-hub.vercel.app/solutions/bnb-chain-approve-checker.html
-- ethereum-erc20-revoke-guide: https://zerocentplus-global-hub.vercel.app/solutions/ethereum-erc20-revoke-guide.html
-- phantom-solflare-empty-account-close: https://zerocentplus-global-hub.vercel.app/solutions/phantom-solflare-empty-account-close.html
-- post-quantum-crypto-key-rotation: https://zerocentplus-global-hub.vercel.app/solutions/post-quantum-crypto-key-rotation.html
-- solana-token-2022-freeze-scanner: https://zerocentplus-global-hub.vercel.app/solutions/solana-token-2022-freeze-scanner.html
-- web3-paper-trading-security-drill: https://zerocentplus-global-hub.vercel.app/solutions/web3-paper-trading-security-drill.html
+## Core Financial & Security Portals
+- [ZeroCentPlus Institutional Audit & Infrastructure Portal](https://zerocentplus.framer.website/): Independent protocol security diligence, 0G Builder verified infrastructure, and non-custodial AI agent treasury guardrails (AevumGuard).
+- [ZeroCentPlus Global Financial & Risk Hub](https://zerocentplus-global-hub.vercel.app/): Unified client-side treasury security terminal, EIP-7702 session risk auditing, and post-quantum readiness verification.
+- [Solana Treasury & Rent Recovery Suite](https://solana-reclaimer.vercel.app/): 18 non-custodial on-chain security modules for SPL/Token-2022 authority auditing, pre-sign transaction firewalls, and locked SOL capital reclamation.
+- [12-Language Quantitative Exchange & Risk Simulator](https://smart-deal-arcade-hub.vercel.app/): Multi-currency digital asset execution and risk-management simulation terminal.
+- [Horizon Post-Quantum Cryptography Lab](https://zerocentplus-horizon.vercel.app/): Next-generation cryptographic settlement and institutional key-management research.
+
+## Specialized Risk & Compliance Modules
+- [EIP-7702 & Passkey Treasury Session Guard](https://zerocentplus-global-hub.vercel.app/eip7702-guard.html): Deterministic Smart Account delegation and session TTL risk scoring prior to execution.
+- [Aegis-2027 Post-Quantum & AI Governance Suite](https://zerocentplus-global-hub.vercel.app/aegis-2027.html): Asymmetric key quantum-exposure auditing, SHA-256 AI policy integrity verification, and offline threshold secret splitting.
+- [Bitcoin & DeFi Settlement Security Suite](https://zerocentplus-global-hub.vercel.app/store.html): Client-side Bitcoin Address Poisoning verification and PSBT payload inspection.
+- [Executive Focus & Market Telemetry Terminal](https://zerocentplus-global-hub.vercel.app/studio.html): Distraction-free 4K macro focus workspace with integrated time-block management.

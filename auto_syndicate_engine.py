@@ -17,7 +17,7 @@ now = datetime.datetime.now(datetime.timezone.utc)
 # 1. Regenerate Fresh RSS Feed (feed.xml)
 entries = [
     ("Free 4K Focus Studio & 432Hz Sound Synthesizer", f"{hub}/studio.html", "Live 4K ambient scenes, synthesized ocean & rain audio, 432Hz harmonic chords, and 25m Pomodoro timer."),
-    ("Play Cyber Neon Snake & Instant Browser Arcade", f"{hub}/snake.html", "Zero-download HTML5 games with shared wallet: Neon Snake, Cyber Core Shooter, Island Bridge, and Antarctic Run."),
+    ("ZeroCentPlus Quantitative Risk & Executive Telemetry Suite", f"{hub}/snake.html", "Zero-download HTML5 games with shared wallet: Neon Snake, Cyber Core Shooter, Island Bridge, and Antarctic Run."),
     ("Solana Fountain: 18 Read-Only Security & Rent Modules", sol, "Inspect public Solana wallets, check token approvals, and reclaim locked SOL rent without connecting a wallet."),
     ("2027 Post-Quantum Scanner & AI Behavioral DNA", f"{hub}/aegis-2027.html", "Client-side quantum readiness audit, SHA-256 AI policy drift detector, and offline 3-shard secret splitter."),
     ("12-Language Crypto Exchange & Security Simulator", sim, "Practice trading workflows and security checks across 12 languages with zero financial risk."),
@@ -35,7 +35,7 @@ rss_xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0"><channel>
   <title>ZeroCentPlus Global Ecosystem</title>
   <link>{hub}/</link>
-  <description>Free zero-login tools, 4K focus studio, arcade games, and Web3/Quantum security utilities.</description>
+  <description>Institutional FinTech, non-custodial Web3 treasury security, post-quantum key verification, and quantitative risk infrastructure.</description>
   <lastBuildDate>{now.strftime("%a, %d %b %Y %H:%M:%S +0000")}</lastBuildDate>
 {items_xml}</channel></rss>"""
 
