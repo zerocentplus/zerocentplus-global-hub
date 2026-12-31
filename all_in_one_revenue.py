@@ -4,6 +4,9 @@ from datetime import datetime, timezone
 hub_dir = os.getcwd()
 now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+chat_link_file = os.path.join(hub_dir, "chat_link.txt")
+chat_link = open(chat_link_file, "r", encoding="utf-8").read().strip() if os.path.exists(chat_link_file) else ""
+chat_banner = f'<div style="margin-top:16px;padding:12px;background:#0f172a;border:1px solid #38bdf8;border-radius:8px;text-align:center;"><a href="{chat_link}" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;">Live AI Build & Architecture Discussion (Open Chat) →</a></div>' if chat_link.startswith("http") else ""
 binance_id = "1035190793"
 wallet = "0xba5d49a739acfba0c2375aa3214f869e1fa65cd4"
 # Replace 'YOUR_AADS_UNIT_ID' once registered on a-ads.com to earn BTC per impression
@@ -79,7 +82,7 @@ hub_html = f'''<!DOCTYPE html>
     <p style="margin:10px 0 0 0;font-size:12px;color:#94a3b8;">Include your email or Telegram handle in the payment note for instant automated delivery.</p>
   </div>
 
-</body>
+{chat_banner}</body>
 </html>'''
 
 os.makedirs(os.path.join(hub_dir, "hub"), exist_ok=True)
