@@ -31,9 +31,9 @@ cities_str = ", ".join(target_cities[:15])
 if len(target_cities) > 15:
     cities_str += f" (+{len(target_cities) - 15} more cities)"
 
-title = f"Happy New Year 2027 to {cities_str} — From the ZeroCentPlus Team!"
+title = f"Happy New Year 2027 to every city, village & community across {cities_str} — From the ZeroCentPlus Team!"
 desc = (
-    f"As 2027 arrives in {cities_str}, the ZeroCentPlus Team sends warm New Year greetings to builders, researchers, and partners across every city worldwide. "
+    f"As 2027 arrives in {cities_str}, the ZeroCentPlus Team sends warm New Year greetings to builders, researchers, and partners across every city, village, island, and settlement worldwide. "
     f"Explore our non-custodial Web3 security & FinTech portals: "
     f"Main Portal: {MAIN_URL} | Global Hub: {HUB_URL}/ | Solana Suite: {SOL_URL}"
 )
@@ -43,7 +43,7 @@ rss = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <channel>
   <title>ZeroCentPlus — Worldwide City-by-City 2027 New Year Wave</title>
   <link>{MAIN_URL}</link>
-  <description>Real-time New Year 2027 greetings across every city worldwide from the ZeroCentPlus Team.</description>
+  <description>Real-time New Year 2027 greetings across every city, village, island, and settlement worldwide from the ZeroCentPlus Team.</description>
   <lastBuildDate>{NOW_UTC.strftime("%a, %d %b %Y %H:%M:%S +0000")}</lastBuildDate>
   <item>
     <title>{title}</title>
