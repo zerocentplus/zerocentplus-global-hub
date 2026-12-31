@@ -1,0 +1,21 @@
+[2026-12-31T21:20:41.756877Z] Global Non-Spam Broadcast for https://zerocentplus.gumroad.com
+  SKIP: https://google.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  SKIP: https://bing.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  OK (200): https://appspot.com
+  SKIP: https://superfeedr.com -> HTTPError
+  OK (200): https://pingomatic.com
+  OK (200): https://feedburner.com
+[2026-12-31T21:35:11.431391Z] Global Non-Spam Broadcast for https://zerocentplus.gumroad.com
+  SKIP: https://google.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  SKIP: https://bing.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  OK (200): https://appspot.com
+  SKIP: https://superfeedr.com -> HTTPError
+  OK (200): https://pingomatic.com
+  OK (200): https://feedburner.com
+[2026-12-31T21:39:05.446245Z] Global Non-Spam Broadcast for https://zerocentplus.gumroad.com
+  SKIP: https://google.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  SKIP: https://bing.comhttps%3A//zerocentplus.gumroad.com/sitemap.xml -> URLError
+  OK (200): https://appspot.com
+  SKIP: https://superfeedr.com -> HTTPError
+  OK (200): https://pingomatic.com
+  OK (200): https://feedburner.com

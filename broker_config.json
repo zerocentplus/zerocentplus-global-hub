@@ -1,0 +1,34 @@
+{
+  "goal_usd": 12.00,
+  "goal_label": "Upgrade to .COM Domain",
+  "margin_percent": 35,
+  "payments": {
+    "binance_pay_id": "1035190793",
+    "network": "BNB Smart Chain (BEP20) - BTCB / USDT",
+    "wallet_address": "0xba5d49a739acfba0c2375aa3214f869e1fa65cd4",
+    "paypal_me_link": "https://paypal.me"
+  },
+  "services": [
+    {
+      "id": "ai-seo-audit",
+      "name": "Automated Global SEO & IndexNow Boost Package",
+      "supplier_cost_usd": 7.00,
+      "sell_price_usd": 12.00,
+      "delivery": "Instant Automated API Delivery"
+    },
+    {
+      "id": "cloud-vps-setup",
+      "name": "24/7 Automated Python Cloud Bot Deployment",
+      "supplier_cost_usd": 10.00,
+      "sell_price_usd": 16.00,
+      "delivery": "Automated Setup within 15 mins"
+    },
+    {
+      "id": "digital-bundle",
+      "name": "Global Web Automation & Syndication Script Pack",
+      "supplier_cost_usd": 4.00,
+      "sell_price_usd": 9.00,
+      "delivery": "Instant Download Link"
+    }
+  ]
+}
