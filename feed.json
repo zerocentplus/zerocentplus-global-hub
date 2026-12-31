@@ -1,32 +1,86 @@
 {
-    "title":  "ZeroCentPlus Global Hub",
-    "home_page_url":  "https://zerocentplus-global-hub.vercel.app/",
-    "items":  [
-                  {
-                      "content_text":  "Real-time ocean waves, fireplace crackle, rain, thunder \u0026 432Hz soundscapes + 25m Focus Buddy timer: https://zerocentplus-global-hub.vercel.app/studio.html",
-                      "title":  "Living 4K Focus Studio",
-                      "url":  "https://zerocentplus-global-hub.vercel.app/studio.html",
-                      "id":  "https://zerocentplus-global-hub.vercel.app/studio.html"
-                  },
-                  {
-                      "content_text":  "Bitcoin Address Poisoning detector, PSBT inspector \u0026 DeFi pre-audit checklists: https://zerocentplus-global-hub.vercel.app/store.html",
-                      "title":  "Client-Side Web3 \u0026 Bitcoin Security Suite",
-                      "url":  "https://zerocentplus-global-hub.vercel.app/store.html",
-                      "id":  "https://zerocentplus-global-hub.vercel.app/store.html"
-                  },
-                  {
-                      "content_text":  "Instant keyboard/mouse laser shooter with shared reward wallet: https://zerocentplus-global-hub.vercel.app/cyber-shooter.html",
-                      "title":  "Cyber Core Shooter HTML5 Arcade",
-                      "url":  "https://zerocentplus-global-hub.vercel.app/cyber-shooter.html",
-                      "id":  "https://zerocentplus-global-hub.vercel.app/cyber-shooter.html"
-                  },
-                  {
-                      "content_text":  "Fast browser utilities with zero registration: https://zerocentplus-global-hub.vercel.app/tools.html",
-                      "title":  "Zero-Login Daily Tools \u0026 QR Generator",
-                      "url":  "https://zerocentplus-global-hub.vercel.app/tools.html",
-                      "id":  "https://zerocentplus-global-hub.vercel.app/tools.html"
-                  }
-              ],
-    "version":  "https://jsonfeed.org",
-    "feed_url":  "https://zerocentplus-global-hub.vercel.app/feed.json"
+  "version": "https://jsonfeed.org",
+  "title": "ZeroCentPlus \u2014 Institutional Web3 Security & FinTech Research",
+  "home_page_url": "https://zerocentplus.framer.website/",
+  "feed_url": "https://zerocentplus-global-hub.vercel.app/feed.json",
+  "items": [
+    {
+      "id": "https://solana-reclaimer.vercel.app/#2026123110-0",
+      "url": "https://solana-reclaimer.vercel.app/",
+      "title": "Eliminating Wallet-Connect Risk: Read-Only On-Chain Hygiene & Rent Recovery",
+      "content_text": "Most DeFi losses stem from blind transaction signing and forgotten token approvals. ZeroCentPlus Solana Fountain provides 18 deterministic, read-only modules to audit public SPL/Token-2022 authorities and calculate reclaimable SOL rent locally in browser RAM.",
+      "tags": [
+        "Web3 & Solana Security",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T10:32:04.911852+00:00"
+    },
+    {
+      "id": "https://zerocentplus-global-hub.vercel.app/aegis-2027.html#2026123110-1",
+      "url": "https://zerocentplus-global-hub.vercel.app/aegis-2027.html",
+      "title": "Preparing Treasury Keys for 2027: Client-Side Quantum Readiness & AI Policy Auditing",
+      "content_text": "As autonomous AI agents begin executing on-chain settlements, verifying system prompt integrity via SHA-256 drift checks and auditing asymmetric key exposure becomes critical. Explore Aegis-2027 with zero server telemetry.",
+      "tags": [
+        "Post-Quantum & AI Governance",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T08:32:04.911852+00:00"
+    },
+    {
+      "id": "https://zerocentplus-global-hub.vercel.app/eip7702-guard.html#2026123110-2",
+      "url": "https://zerocentplus-global-hub.vercel.app/eip7702-guard.html",
+      "title": "Auditing EIP-7702 Delegations & Session TTL Risks Before Execution",
+      "content_text": "Account abstraction brings seamless UX alongside new delegation vectors. Simulate Smart Account session key scopes, spend caps, and revocation boundaries deterministically prior to signing.",
+      "tags": [
+        "Smart Account Security (EIP-7702)",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T06:32:04.911852+00:00"
+    },
+    {
+      "id": "https://zerocentplus.framer.website/#2026123110-3",
+      "url": "https://zerocentplus.framer.website/",
+      "title": "ZeroCentPlus Architecture: Non-Custodial Guardrails for Digital Asset Treasuries",
+      "content_text": "An independent suite of deterministic security protocols, 0G-verified AI agent guardrails (AevumGuard), and quantitative risk terminals designed for global digital asset operators.",
+      "tags": [
+        "Institutional FinTech & Infrastructure",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T04:32:04.911852+00:00"
+    },
+    {
+      "id": "https://zerocentplus-global-hub.vercel.app/store.html#2026123110-4",
+      "url": "https://zerocentplus-global-hub.vercel.app/store.html",
+      "title": "Defending Against Address Poisoning & Inspecting Raw PSBTs Locally",
+      "content_text": "Verify look-alike vanity addresses and decode Partially Signed Bitcoin Transactions (PSBT) offline without exposing transaction metadata to third-party RPC nodes.",
+      "tags": [
+        "Bitcoin & DeFi Settlement Defense",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T02:32:04.911852+00:00"
+    },
+    {
+      "id": "https://smart-deal-arcade-hub.vercel.app/#2026123110-5",
+      "url": "https://smart-deal-arcade-hub.vercel.app/",
+      "title": "Multi-Currency Execution & Risk Modeling Across 12 Languages",
+      "content_text": "Test order-book mechanics, volatility scenarios, and liquidity routing across 12 supported languages with zero capital exposure.",
+      "tags": [
+        "Quantitative Market Simulation",
+        "Web3Security",
+        "FinTech",
+        "ZeroCentPlus"
+      ],
+      "date_published": "2026-12-31T00:32:04.911852+00:00"
+    }
+  ]
 }

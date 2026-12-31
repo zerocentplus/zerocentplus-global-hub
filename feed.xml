@@ -1,16 +1,57 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
 <channel>
-  <title>ZeroCentPlus</title>
+  <title>ZeroCentPlus — Institutional Web3 Security &amp; FinTech Research</title>
   <link>https://zerocentplus.framer.website/</link>
-  <description>ZeroCentPlus delivers institutional-grade, non-custodial financial security protocols, automated smart-contract treasury auditing, and post-quantum cryptographic verification.</description>
-  <lastBuildDate>Wed, 30 Dec 2026 22:14:51 +0000</lastBuildDate>
+  <description>Technical insights on non-custodial treasury protection, post-quantum readiness, and decentralized AI guardrails.</description>
+  <lastBuildDate>Thu, 31 Dec 2026 10:32:04 +0000</lastBuildDate>
   <item>
-    <title>ZeroCentPlus — Institutional Web3 Security & Non-Custodial Treasury Infrastructure</title>
+    <title>Eliminating Wallet-Connect Risk: Read-Only On-Chain Hygiene & Rent Recovery</title>
+    <link>https://solana-reclaimer.vercel.app/</link>
+    <category>Web3 & Solana Security</category>
+    <guid isPermaLink="false">https://solana-reclaimer.vercel.app/?topic=2026123110-0</guid>
+    <pubDate>Thu, 31 Dec 2026 10:32:04 +0000</pubDate>
+    <description>Most DeFi losses stem from blind transaction signing and forgotten token approvals. ZeroCentPlus Solana Fountain provides 18 deterministic, read-only modules to audit public SPL/Token-2022 authorities and calculate reclaimable SOL rent locally in browser RAM.</description>
+  </item>
+  <item>
+    <title>Preparing Treasury Keys for 2027: Client-Side Quantum Readiness & AI Policy Auditing</title>
+    <link>https://zerocentplus-global-hub.vercel.app/aegis-2027.html</link>
+    <category>Post-Quantum & AI Governance</category>
+    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/aegis-2027.html?topic=2026123110-1</guid>
+    <pubDate>Thu, 31 Dec 2026 08:32:04 +0000</pubDate>
+    <description>As autonomous AI agents begin executing on-chain settlements, verifying system prompt integrity via SHA-256 drift checks and auditing asymmetric key exposure becomes critical. Explore Aegis-2027 with zero server telemetry.</description>
+  </item>
+  <item>
+    <title>Auditing EIP-7702 Delegations & Session TTL Risks Before Execution</title>
+    <link>https://zerocentplus-global-hub.vercel.app/eip7702-guard.html</link>
+    <category>Smart Account Security (EIP-7702)</category>
+    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/eip7702-guard.html?topic=2026123110-2</guid>
+    <pubDate>Thu, 31 Dec 2026 06:32:04 +0000</pubDate>
+    <description>Account abstraction brings seamless UX alongside new delegation vectors. Simulate Smart Account session key scopes, spend caps, and revocation boundaries deterministically prior to signing.</description>
+  </item>
+  <item>
+    <title>ZeroCentPlus Architecture: Non-Custodial Guardrails for Digital Asset Treasuries</title>
     <link>https://zerocentplus.framer.website/</link>
-    <guid isPermaLink="false">https://zerocentplus.framer.website/?wave=202612302214</guid>
-    <pubDate>Wed, 30 Dec 2026 22:14:51 +0000</pubDate>
-    <description>ZeroCentPlus delivers institutional-grade, non-custodial financial security protocols, automated smart-contract treasury auditing, and post-quantum cryptographic verification.</description>
+    <category>Institutional FinTech & Infrastructure</category>
+    <guid isPermaLink="false">https://zerocentplus.framer.website/?topic=2026123110-3</guid>
+    <pubDate>Thu, 31 Dec 2026 04:32:04 +0000</pubDate>
+    <description>An independent suite of deterministic security protocols, 0G-verified AI agent guardrails (AevumGuard), and quantitative risk terminals designed for global digital asset operators.</description>
+  </item>
+  <item>
+    <title>Defending Against Address Poisoning & Inspecting Raw PSBTs Locally</title>
+    <link>https://zerocentplus-global-hub.vercel.app/store.html</link>
+    <category>Bitcoin & DeFi Settlement Defense</category>
+    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/store.html?topic=2026123110-4</guid>
+    <pubDate>Thu, 31 Dec 2026 02:32:04 +0000</pubDate>
+    <description>Verify look-alike vanity addresses and decode Partially Signed Bitcoin Transactions (PSBT) offline without exposing transaction metadata to third-party RPC nodes.</description>
+  </item>
+  <item>
+    <title>Multi-Currency Execution & Risk Modeling Across 12 Languages</title>
+    <link>https://smart-deal-arcade-hub.vercel.app/</link>
+    <category>Quantitative Market Simulation</category>
+    <guid isPermaLink="false">https://smart-deal-arcade-hub.vercel.app/?topic=2026123110-5</guid>
+    <pubDate>Thu, 31 Dec 2026 00:32:04 +0000</pubDate>
+    <description>Test order-book mechanics, volatility scenarios, and liquidity routing across 12 supported languages with zero capital exposure.</description>
   </item>
 </channel>
 </rss>
