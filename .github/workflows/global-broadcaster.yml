@@ -1,18 +1,26 @@
-name: ZeroCentPlus Main Site 24-7 Global Broadcast
+name: ZeroCentPlus 24-Timezone New Year 2027 Wave
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
   push:
     branches: [ main ]
 
 jobs:
-  global_broadcast:
+  ny2027_wave:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Broadcast Main Site Worldwide
+      - name: Broadcast 2027 Greeting to Current Midnight Timezone
         run: python auto_syndicate_engine.py
+      - name: Commit & Push Live Timezone Greeting
+        run: |
+          git config user.name "ZeroCentPlus-2027-Wave"
+          git config user.email "wave2027@zerocentplus.local"
+          git add feed.xml
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 2027 midnight wave update" && git push)
