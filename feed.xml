@@ -1,57 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
 <channel>
-  <title>ZeroCentPlus — Institutional Web3 Security &amp; FinTech Research</title>
+  <title>ZeroCentPlus — Worldwide City-by-City 2027 New Year Wave</title>
   <link>https://zerocentplus.framer.website/</link>
-  <description>Technical insights on non-custodial treasury protection, post-quantum readiness, and decentralized AI guardrails.</description>
-  <lastBuildDate>Thu, 31 Dec 2026 10:32:04 +0000</lastBuildDate>
+  <description>Real-time New Year 2027 greetings across every city worldwide from the ZeroCentPlus Team.</description>
+  <lastBuildDate>Thu, 31 Dec 2026 10:38:45 +0000</lastBuildDate>
   <item>
-    <title>Eliminating Wallet-Connect Risk: Read-Only On-Chain Hygiene & Rent Recovery</title>
-    <link>https://solana-reclaimer.vercel.app/</link>
-    <category>Web3 & Solana Security</category>
-    <guid isPermaLink="false">https://solana-reclaimer.vercel.app/?topic=2026123110-0</guid>
-    <pubDate>Thu, 31 Dec 2026 10:32:04 +0000</pubDate>
-    <description>Most DeFi losses stem from blind transaction signing and forgotten token approvals. ZeroCentPlus Solana Fountain provides 18 deterministic, read-only modules to audit public SPL/Token-2022 authorities and calculate reclaimable SOL rent locally in browser RAM.</description>
-  </item>
-  <item>
-    <title>Preparing Treasury Keys for 2027: Client-Side Quantum Readiness & AI Policy Auditing</title>
-    <link>https://zerocentplus-global-hub.vercel.app/aegis-2027.html</link>
-    <category>Post-Quantum & AI Governance</category>
-    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/aegis-2027.html?topic=2026123110-1</guid>
-    <pubDate>Thu, 31 Dec 2026 08:32:04 +0000</pubDate>
-    <description>As autonomous AI agents begin executing on-chain settlements, verifying system prompt integrity via SHA-256 drift checks and auditing asymmetric key exposure becomes critical. Explore Aegis-2027 with zero server telemetry.</description>
-  </item>
-  <item>
-    <title>Auditing EIP-7702 Delegations & Session TTL Risks Before Execution</title>
-    <link>https://zerocentplus-global-hub.vercel.app/eip7702-guard.html</link>
-    <category>Smart Account Security (EIP-7702)</category>
-    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/eip7702-guard.html?topic=2026123110-2</guid>
-    <pubDate>Thu, 31 Dec 2026 06:32:04 +0000</pubDate>
-    <description>Account abstraction brings seamless UX alongside new delegation vectors. Simulate Smart Account session key scopes, spend caps, and revocation boundaries deterministically prior to signing.</description>
-  </item>
-  <item>
-    <title>ZeroCentPlus Architecture: Non-Custodial Guardrails for Digital Asset Treasuries</title>
+    <title>Happy New Year 2027 to Auckland, Kiritimati — From the ZeroCentPlus Team!</title>
     <link>https://zerocentplus.framer.website/</link>
-    <category>Institutional FinTech & Infrastructure</category>
-    <guid isPermaLink="false">https://zerocentplus.framer.website/?topic=2026123110-3</guid>
-    <pubDate>Thu, 31 Dec 2026 04:32:04 +0000</pubDate>
-    <description>An independent suite of deterministic security protocols, 0G-verified AI agent guardrails (AevumGuard), and quantitative risk terminals designed for global digital asset operators.</description>
-  </item>
-  <item>
-    <title>Defending Against Address Poisoning & Inspecting Raw PSBTs Locally</title>
-    <link>https://zerocentplus-global-hub.vercel.app/store.html</link>
-    <category>Bitcoin & DeFi Settlement Defense</category>
-    <guid isPermaLink="false">https://zerocentplus-global-hub.vercel.app/store.html?topic=2026123110-4</guid>
-    <pubDate>Thu, 31 Dec 2026 02:32:04 +0000</pubDate>
-    <description>Verify look-alike vanity addresses and decode Partially Signed Bitcoin Transactions (PSBT) offline without exposing transaction metadata to third-party RPC nodes.</description>
-  </item>
-  <item>
-    <title>Multi-Currency Execution & Risk Modeling Across 12 Languages</title>
-    <link>https://smart-deal-arcade-hub.vercel.app/</link>
-    <category>Quantitative Market Simulation</category>
-    <guid isPermaLink="false">https://smart-deal-arcade-hub.vercel.app/?topic=2026123110-5</guid>
-    <pubDate>Thu, 31 Dec 2026 00:32:04 +0000</pubDate>
-    <description>Test order-book mechanics, volatility scenarios, and liquidity routing across 12 supported languages with zero capital exposure.</description>
+    <guid isPermaLink="false">https://zerocentplus.framer.website/?ny2027-city-202612311038</guid>
+    <pubDate>Thu, 31 Dec 2026 10:38:45 +0000</pubDate>
+    <description>As 2027 arrives in Auckland, Kiritimati, the ZeroCentPlus Team sends warm New Year greetings to builders, researchers, and partners across every city worldwide. Explore our non-custodial Web3 security & FinTech portals: Main Portal: https://zerocentplus.framer.website/ | Global Hub: https://zerocentplus-global-hub.vercel.app/ | Solana Suite: https://solana-reclaimer.vercel.app/</description>
   </item>
 </channel>
 </rss>
