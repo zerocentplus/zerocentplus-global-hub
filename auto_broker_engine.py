@@ -59,7 +59,7 @@ with open(os.path.join(hub_dir, "broker", "index.html"), "w", encoding="utf-8") 
     bf.write(html)
 
 try:
-    subprocess.run(["git", "add", "."], cwd=hub_dir, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["git", "pull", "origin", "main", "--rebase", "-X", "ours"], cwd=hub_dir, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); subprocess.run(["git", "add", "."], cwd=hub_dir, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["git", "commit", "-m", f"feat: bind Binance ID {pay['binance_pay_id']} & BEP20 wallet"], cwd=hub_dir, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["git", "push", "origin", "main"], cwd=hub_dir, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 except Exception:
