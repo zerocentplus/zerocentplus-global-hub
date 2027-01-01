@@ -17,24 +17,21 @@ offers = [
         "badge": "PRO TRADING INDICATOR • PINE SCRIPT V5",
         "title": "Spot Hidden Liquidity Sweeps With Volatility & Liquidation Zone Shield",
         "desc": "Full TradingView Pine Script v5 source code to detect stop-hunts and extreme volatility spikes before entry.",
-        "cta": "Get Liquidation Shield ($25) →",
-        "url": "https://payhip.com",
+        "cta": "Get Liquidation Shield ($25) →", "url": "https://payhip.com",
         "accent": "#10b981"
     },
     {
         "badge": "ALGO RISK PROTECTION • PYTHON BOT",
         "title": "Protect Your Exchange Balance Automatically With Python Risk Guard Bot",
         "desc": "Automated drawdown & liquidation circuit-breaker for Binance and Bybit APIs with zero cloud custody.",
-        "cta": "Download Risk Guard Bot ($35) →",
-        "url": "https://payhip.com",
+        "cta": "Download Risk Guard Bot ($35) →", "url": "https://payhip.com",
         "accent": "#38bdf8"
     },
     {
         "badge": "WEB3 SECURITY • INSTANT PRE-AUDIT",
         "title": "Audit Solidity & Solana Contracts Before Investing ($6.99 Suite)",
         "desc": "Detect hidden mints, rug-pull traps, and honeypot functions in seconds with our AI & Python security kits.",
-        "cta": "Get Security Audit Suite ($6.99) →",
-        "url": "https://payhip.com",
+        "cta": "Get Security Audit Suite ($6.99) →", "url": "https://payhip.com",
         "accent": "#a78bfa"
     }
 ]
