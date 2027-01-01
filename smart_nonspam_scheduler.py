@@ -77,8 +77,7 @@ Focus: {edition['topic']}
 Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
 - Open Academy & Research Portal: {site_url}/academy/
-- Main Portal: {site_url}/
-- Amazon Best Sellers & Trending Deals: {site_url}/amazon/
+- Main Portal: {site_url}/
 - Partner & 6-Stream Hub (Sponsored Slots / Custom Bots): {site_url}/earn/{chat_line}
 
 #{' #'.join(edition['tags'])} #ZeroCentPlus"""
