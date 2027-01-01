@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Underground Gold &amp; Gem Miner — Free Classic Browser Game | ZeroCentPlus</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #e2e8f0; margin: 0; padding: 20px; text-align: center; }
+    nav { max-width: 860px; margin: 0 auto 18px auto; display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 10px; }
+    nav a { color: #94a3b8; text-decoration: none; font-size: 14px; }
+    .hud { display: inline-flex; gap: 20px; background: #0f172a; border: 1px solid #f3ba2f; padding: 10px 20px; border-radius: 10px; margin-bottom: 12px; font-weight: 700; }
+    #mine { display: inline-grid; grid-template-columns: repeat(16, 30px); gap: 2px; background: #1e293b; padding: 6px; border-radius: 8px; }
+    .tile { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 3px; font-size: 17px; cursor: pointer; user-select: none; }
+    .dirt { background: #451a03; }
+    .empty { background: #0f172a; }
+    .rock { background: #334155; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong style="color:#fff;font-size:18px;">ZeroCentPlus <span style="color:#f3ba2f;">Gold Miner</span></strong>
+    <div style="display:flex;gap:14px;">
+      <a href="../">Home</a>
+      <a href="../game/">Minesweeper</a>
+      <a href="../crypto-bonus/">Exchange Bonuses</a>
+      <a href="../store/">Store</a>
+      <a href="./" style="color:#f3ba2f;font-weight:700;">Gold Miner</a>
+    </div>
+  </nav>
+
+  <h1 style="color:#fff;margin:0 0 6px 0;font-size:25px;">Underground Gold &amp; Diamond Miner</h1>
+  <p style="color:#94a3b8;font-size:13px;margin:0 0 12px 0;">Use Arrow Keys (↑ ↓ ← →) or Click adjacent blocks to dig gold 🪙 &amp; diamonds 💎!</p>
+
+  <div class="hud">
+    <div style="color:#f3ba2f;">💰 Score: $<span id="score">0</span></div>
+    <div style="color:#38bdf8;">⚡ Energy: <span id="energy">60</span></div>
+    <div style="color:#10b981;">🏆 Best: $<span id="best">0</span></div>
+    <button onclick="initMine()" style="background:#f3ba2f;color:#0b0e11;border:none;padding:4px 12px;border-radius:5px;font-weight:700;cursor:pointer;">New Shaft 🔄</button>
+  </div>
+
+  <div><div id="mine"></div></div>
+  <div id="msg" style="margin-top:10px;font-weight:700;min-height:22px;"></div>
+
+  <div style="max-width:720px;margin:22px auto;padding:14px;background:#0f172a;border:1px solid #334155;border-radius:10px;font-size:13px;">
+    <a href="../crypto-bonus/" style="display:inline-block;margin:4px 8px;padding:8px 14px;background:#f3ba2f;color:#0b0e11;font-weight:700;border-radius:6px;text-decoration:none;">Claim $600+ Crypto Exchange Bonuses →</a>
+    <a href="../go/offer/" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;margin:4px 8px;padding:8px 14px;background:#10b981;color:#022c22;font-weight:700;border-radius:6px;text-decoration:none;">Partner Offer →</a>
+  </div>
+
+  <script>
+    const W = 16, H = 12;
+    let map = [], px = 0, py = 0, score = 0, energy = 60, over = false;
+
+    function initMine() {
+      score = 0; energy = 60; over = false; px = 0; py = 0;
+      document.getElementById('score').innerText = '0';
+      document.getElementById('energy').innerText = '60';
+      document.getElementById('msg').innerText = '';
+      document.getElementById('best').innerText = localStorage.getItem('miner_best') || '0';
+      map = [];
+      for (let y = 0; y < H; y++) {
+        let row = [];
+        for (let x = 0; x < W; x++) {
+          if (x === 0 && y === 0) { row.push('player'); continue; }
+          const r = Math.random();
+          if (r < 0.14) row.push('rock');
+          else if (r < 0.28) row.push('gold');
+          else if (r < 0.35) row.push('gem');
+          else if (r < 0.40) row.push('battery');
+          else row.push('dirt');
+        }
+        map.push(row);
+      }
+      render();
+    }
+
+    function move(dx, dy) {
+      if (over) return;
+      const nx = px + dx, ny = py + dy;
+      if (nx < 0 || nx >= W || ny < 0 || ny >= H) return;
+      const target = map[ny][nx];
+      if (target === 'rock') return;
+
+      energy--;
+      if (target === 'gold') score += 50;
+      if (target === 'gem') score += 150;
+      if (target === 'battery') energy += 15;
+
+      map[py][px] = 'empty';
+      px = nx; py = ny;
+      map[py][px] = 'player';
+
+      document.getElementById('score').innerText = score;
+      document.getElementById('energy').innerText = energy;
+
+      if (energy <= 0) {
+        over = true;
+        const best = parseInt(localStorage.getItem('miner_best') || '0');
+        if (score > best) { localStorage.setItem('miner_best', score); document.getElementById('best').innerText = score; }
+        document.getElementById('msg').innerHTML = `<span style="color:#f3ba2f;">Shift Complete! Total Mined: $${score} — Click 'New Shaft' to dig again!</span>`;
+      }
+      render();
+    }
+
+    function render() {
+      const el = document.getElementById('mine');
+      el.innerHTML = '';
+      const icons = { player: '👷', gold: '🪙', gem: '💎', battery: '🔋', rock: '🪨', dirt: '', empty: '' };
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const t = map[y][x];
+          const d = document.createElement('div');
+          d.className = 'tile ' + (t === 'rock' ? 'rock' : (t === 'empty' || t === 'player' ? 'empty' : 'dirt'));
+          d.innerText = icons[t] || '';
+          d.onclick = () => {
+            if (Math.abs(x - px) + Math.abs(y - py) === 1) move(x - px, y - py);
+          };
+          el.appendChild(d);
+        }
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
+      if (e.key === 'ArrowUp') move(0, -1);
+      if (e.key === 'ArrowDown') move(0, 1);
+      if (e.key === 'ArrowLeft') move(-1, 0);
+      if (e.key === 'ArrowRight') move(1, 0);
+    });
+    initMine();
+  </script>
+
+  <script>
+  (function(chabgbx){
+  var d = document, s = d.createElement('script'), l = d.currentScript || d.scripts[d.scripts.length - 1];
+  s.settings = chabgbx || {};
+  s.src = "\/\/unfoldedtrade.com\/bcXWVzs.doG\/lo0hY\/Wucu\/ee\/mp9hueZPUSlZkIPtT\/c\/4RMTDeM\/2SN\/DPEctkNrzJgGwSMhzpYJ0wN\/QB";
+  s.async = true; s.referrerPolicy = 'no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s, l);
+  })({})
+  </script>
+</body>
+</html>
