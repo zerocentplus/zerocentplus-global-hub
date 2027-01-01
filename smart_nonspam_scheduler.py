@@ -49,7 +49,7 @@ editions = [
     {
         "topic": "Decentralized Web Publishing & Censorship-Resistant Mirrors",
         "tip": "TIP: Pairing static web hubs with cryptographic relays and public archives ensures permanent global availability.",
-        "focus_url": f"{site_url}/lab/",
+        "focus_url": f"{site_url}/academy/",
         "tags": ["bitcoin", "nostr", "decentralized", "web3"]
     },
     {
@@ -76,7 +76,7 @@ Focus: {edition['topic']}
 
 Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
-- Full Info Booklet: {site_url}/lab/
+- Open Academy & Research Portal: {site_url}/academy/
 - Main Portal: {site_url}/{chat_line}
 
 #{' #'.join(edition['tags'])} #ZeroCentPlus"""
@@ -139,7 +139,7 @@ if os.path.exists(indexnow_key_file):
         "host": host,
         "key": in_key,
         "keyLocation": f"{site_url}/{in_key}.txt",
-        "urlList": [f"{site_url}/", f"{site_url}/lab/", f"{site_url}/hub/", f"{site_url}/broker/"]
+        "urlList": [f"{site_url}/", f"{site_url}/academy/", f"{site_url}/hub/", f"{site_url}/broker/"]
     }
     for eng in ["https://indexnow.org", "https://bing.com", "https://seznam.cz"]:
         try:
@@ -182,7 +182,7 @@ for sname, surl in [
 # 7. COUNTRY-SPECIFIC NATIONAL PLATFORMS (US, CA, IN, CN, KR, FR, DE)
 # National Search Engines (China Baidu + South Korea Naver)
 try:
-    baidu_rpc = f'''<?xml version="1.0" encoding="UTF-8"?><methodCall><methodName>weblogUpdates.extendedPing</methodName><params><param><value>ZeroCentPlus Hub</value></param><param><value>{site_url}/</value></param><param><value>{site_url}/lab/</value></param><param><value>{site_url}/feed.xml</value></param></params></methodCall>'''
+    baidu_rpc = f'''<?xml version="1.0" encoding="UTF-8"?><methodCall><methodName>weblogUpdates.extendedPing</methodName><params><param><value>ZeroCentPlus Hub</value></param><param><value>{site_url}/</value></param><param><value>{site_url}/academy/</value></param><param><value>{site_url}/feed.xml</value></param></params></methodCall>'''
     requests.post("http://baidu.com", data=baidu_rpc.encode("utf-8"), headers={"Content-Type": "text/xml"}, timeout=5)
     log.append("[7] China National Search (Baidu Ping): Sent")
 except Exception:
