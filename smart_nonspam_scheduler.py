@@ -77,7 +77,9 @@ Focus: {edition['topic']}
 Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
 - Open Academy & Research Portal: {site_url}/academy/
-- Main Portal: {site_url}/
+- Main Portal: {site_url}/
+- Featured Partner Link: https://uplcm.com/4/12617030
+- Crypto Ad Network (AADS): https://aads.com/advertise/?partner=2467943
 - Partner & 6-Stream Hub (Sponsored Slots / Custom Bots): {site_url}/earn/{chat_line}
 
 #{' #'.join(edition['tags'])} #ZeroCentPlus"""
