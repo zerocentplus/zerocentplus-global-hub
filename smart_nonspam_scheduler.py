@@ -78,6 +78,7 @@ Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
 - Open Academy & Research Portal: {site_url}/academy/
 - Main Portal: {site_url}/
+- Play Classic Minesweeper Free: {site_url}/game/
 - Official Store ({site_url}/store/):
   * DeFi Security Pre-Audit Suite (.99): https://payhip.com/b/NAHFD
   * TradingView Liquidation Shield (): https://payhip.com/b/V3oyX

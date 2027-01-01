@@ -19,7 +19,7 @@ for root, _, files in os.walk(hub_dir):
 
 urls = [
     f"{site_url}/",
-    f"{site_url}/store/", f"{site_url}/academy/",
+    f"{site_url}/game/", f"{site_url}/store/", f"{site_url}/academy/",
     f"{site_url}/blog/",
     f"{site_url}/tools/",
     f"{site_url}/earn/",
