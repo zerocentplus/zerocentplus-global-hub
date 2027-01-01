@@ -84,7 +84,8 @@ Explore Our Open Tools & Official Info Booklet:
   * EVM Honeypot Scanner CLI (): https://payhip.com/b/lcAWO
   * Python Exchange Risk Guard Bot (): https://payhip.com/b/NlA5d
 - Featured Partner Link: {site_url}/go/offer/
-- Crypto Ad Network (AADS): {site_url}/go/ads/
+- Crypto Ad Network (AADS): {site_url}/go/ads/
+- Global Sponsored Partner Link: {site_url}/go/hilltop/
 - Partner & 6-Stream Hub (Sponsored Slots / Custom Bots): {site_url}/earn/{chat_line}
 
 #{' #'.join(edition['tags'])} #ZeroCentPlus"""
