@@ -23,7 +23,7 @@ for py_name in ["auto_blog_publisher.py", "sitemap_sync.py", "smart_nonspam_sche
 
 # STEP 2: Execute Core Modules Safely With Fault Isolation
 pipeline = [
-    ("Daily Research Auto-Blog", "auto_blog_publisher.py"),
+    ("Smart Conversion Optimizer", "revenue_optimizer.py"), ("Daily Research Auto-Blog", "auto_blog_publisher.py"),
     ("Master Sitemap & RSS Sync", "sitemap_sync.py"),
     ("105-Channel Global Broadcast", "smart_nonspam_scheduler.py"),
     ("On-Chain Balance & Telemetry", "live_stats_tracker.py")
