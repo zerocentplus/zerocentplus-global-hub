@@ -78,6 +78,10 @@ Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
 - Open Academy & Research Portal: {site_url}/academy/
 - Main Portal: {site_url}/
+- Exchange Welcome Bonuses ({site_url}/crypto-bonus/):
+  * Binance Official Invite (Ref 1035190793): https://www.binance.com/register?ref=1035190793
+  * Bybit Partner Bonus (+): https://partner.bybit.com/b/167656
+  * OKX Invite Rewards (Code HGME4SXC): https://okx.com/join/HGME4SXC
 - Play Classic Minesweeper Free: {site_url}/game/
 - Official Store ({site_url}/store/):
   * DeFi Security Pre-Audit Suite (.99): https://payhip.com/b/NAHFD
