@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroCentPlus Free Developer &amp; Crypto Tools — Live BTC Calculator &amp; Sitemap Generator</title>
+  <meta name="description" content="Free online BTC/USDT live converter powered by Binance public API and instant XML Sitemap generator for webmasters.">
+</head>
+<body style="font-family:system-ui,-apple-system,sans-serif;background:#020617;color:#e2e8f0;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.6;">
+  <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid #1e293b;flex-wrap:wrap;gap:10px;">
+    <strong style="color:#ffffff;font-size:18px;">ZeroCentPlus <span style="color:#38bdf8;">Free Tools</span></strong>
+    <div style="display:flex;gap:14px;font-size:14px;">
+      <a href="../" style="color:#94a3b8;text-decoration:none;">Home</a>
+      <a href="../academy/" style="color:#94a3b8;text-decoration:none;">Academy</a>
+      <a href="../blog/" style="color:#94a3b8;text-decoration:none;">Auto-Blog</a>
+      <a href="../earn/" style="color:#94a3b8;text-decoration:none;">Partner Hub</a>
+      <a href="./" style="color:#38bdf8;font-weight:700;text-decoration:none;">Tools</a>
+    </div>
+  </nav>
+
+  <h1 style="color:#ffffff;margin-bottom:8px;">Free Web &amp; Crypto Utilities</h1>
+  <p style="color:#94a3b8;margin-bottom:24px;">Zero registration • Runs directly in your browser</p>
+
+  <!-- Tool 1: Live BTC/USDT Converter -->
+  <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:22px;margin-bottom:24px;">
+    <h2 style="color:#f3ba2f;margin-top:0;font-size:19px;">1. Live USDT ↔ BTC Converter (Binance Market Feed)</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <input id="usdInput" type="number" value="12" min="0" step="any" oninput="calcBtc()"
+             style="padding:10px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;width:140px;font-size:15px;">
+      <span>USDT =</span>
+      <strong id="btcOut" style="color:#10b981;font-size:18px;">Loading live rate...</strong>
+    </div>
+    <div id="rateInfo" style="font-size:12px;color:#64748b;margin-top:8px;">Fetching BTC/USDT from Binance API...</div>
+  </div>
+
+  <!-- Tool 2: Instant XML Sitemap Generator -->
+  <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:22px;">
+    <h2 style="color:#38bdf8;margin-top:0;font-size:19px;">2. Instant XML Sitemap Generator</h2>
+    <input id="siteInput" type="text" placeholder="https://example.com" value="https://github.io"
+           style="padding:10px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;width:100%;max-width:440px;margin-bottom:10px;">
+    <button onclick="genXml()" style="background:#0284c7;color:#fff;border:none;padding:10px 16px;border-radius:6px;font-weight:700;cursor:pointer;">Generate XML</button>
+    <textarea id="xmlOut" rows="6" readonly style="width:100%;margin-top:12px;background:#020617;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:10px;font-family:monospace;font-size:12px;"></textarea>
+  </div>
+
+  <script>
+    let btcPrice = 0;
+    fetch('https://binance.com')
+      .then(r => r.json())
+      .then(d => {
+        btcPrice = parseFloat(d.price);
+        document.getElementById('rateInfo').innerText = 'Live BTC Price: $' + btcPrice.toLocaleString();
+        calcBtc();
+      }).catch(() => { document.getElementById('btcOut').innerText = 'Rate unavailable'; });
+
+    function calcBtc() {
+      const usd = parseFloat(document.getElementById('usdInput').value) || 0;
+      if (btcPrice > 0) {
+        document.getElementById('btcOut').innerText = (usd / btcPrice).toFixed(8) + ' BTC';
+      }
+    }
+    function genXml() {
+      const base = document.getElementById('siteInput').value.replace(/\/+$/, '');
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('xmlOut').value =
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n' +
+        '  <url><loc>' + base + '/</loc><lastmod>' + today + '</lastmod></url>\n' +
+        '  <url><loc>' + base + '/academy/</loc><lastmod>' + today + '</lastmod></url>\n' +
+        '  <url><loc>' + base + '/tools/</loc><lastmod>' + today + '</lastmod></url>\n</urlset>';
+    }
+    genXml();
+  </script>
+</body>
+</html>

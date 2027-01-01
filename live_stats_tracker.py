@@ -45,6 +45,17 @@ for log_name in ["nonspam_digest.log", "world_regional.log", "mega_global.log", 
             if u not in mirrors_created:
                 mirrors_created.append(u)
 
+last_bal_file = os.path.join(hub_dir, "last_known_balance.txt")
+prev_total = float(open(last_bal_file).read().strip()) if os.path.exists(last_bal_file) else 0.0
+curr_total = usdt_balance + (bnb_balance * 600.0)
+open(last_bal_file, "w").write(str(curr_total))
+if curr_total > prev_total and curr_total > 0:
+try:
+import winsound
+winsound.MessageBeep(winsound.MB_ICONASTERISK)
+os.system(f'mshta "javascript:alert('ZeroCentPlus Payment Received! New Balance:  USDT / {bnb_balance} BNB');close();"')
+except Exception:
+pass
 pct_goal = min(100.0, round((usdt_balance / goal_usd) * 100, 1))
 
 # 4. Generate Live Public Balance & Network Telemetry Page (/stats/index.html)
