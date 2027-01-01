@@ -1,0 +1,22 @@
+====================================================================
+   ZEROCENTPLUS GLOBAL DIGITAL HUB — OFFICIAL INFO BOOKLET (2027)
+====================================================================
+
+[WHAT WE OFFER]
+Automated Python & PowerShell web tools, global IndexNow SEO syndication, 
+and ready-to-deploy digital growth packages for developers & businesses.
+
+[DIRECT PLATFORM LINKS]
+1. Main Portal:        {SITE_URL}/
+2. Digital Store:      {SITE_URL}/hub/
+3. Automated Services: {SITE_URL}/broker/
+4. Partner Deals:      {SITE_URL}/deals/
+{CHAT_BLOCK}
+
+[INSTANT ZERO-FEE SETTLEMENT]
+- Binance Pay ID:      1035190793
+- BNB Chain (BEP20):   0xba5d49a739acfba0c2375aa3214f869e1fa65cd4
+
+[TAGS]
+#ZeroCentPlus #Automation #Python #WebDev #Bitcoin #Crypto #OpenSource
+====================================================================
