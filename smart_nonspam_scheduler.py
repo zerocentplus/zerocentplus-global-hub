@@ -102,7 +102,7 @@ if NOSTR_READY:
         "wss://relay.damus.io", "wss://relay.primal.net", "wss://nos.lol",
         "wss://relay.nostr.band", "wss://relay.snort.social", "wss://relay.nostrich.de",
         "wss://nostr.swiss-enigma.ch", "wss://relay.nostr.wirednet.jp", "wss://nostr.rikka.link",
-        "wss://nostr.com.au", "wss://relay.nostr.nz", "wss://nostr.inosta.cc", "wss://relay.nostr.africa", "wss://nostr.co.za", "wss://relay.nostr.ng", "wss://nostr.bitcoinkenya.org",, "wss://nostr.com.br", "wss://offchain.pub", "wss://nostr.bitcoiner.social", "wss://relay.nostr.ca", "wss://nostr.canadianbitcoin.ca", "wss://relay.nostr.in", "wss://nostr.indibit.in",
+        "wss://nostr.com.au", "wss://relay.nostr.nz", "wss://nostr.inosta.cc", "wss://relay.nostr.africa", "wss://nostr.co.za", "wss://relay.nostr.ng", "wss://nostr.bitcoinkenya.org", "wss://nostr.com.br", "wss://offchain.pub", "wss://nostr.bitcoiner.social", "wss://relay.nostr.ca", "wss://nostr.canadianbitcoin.ca", "wss://relay.nostr.in", "wss://nostr.indibit.in",
     ]
     ok_r = 0
     for r in relays:
