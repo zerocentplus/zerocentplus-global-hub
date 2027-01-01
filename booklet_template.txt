@@ -16,6 +16,7 @@ and ready-to-deploy digital growth packages for developers & businesses.
 [INSTANT ZERO-FEE SETTLEMENT]
 - Binance Pay ID:      1035190793
 - BNB Chain (BEP20):   0xba5d49a739acfba0c2375aa3214f869e1fa65cd4
+- Direct PayPal:       dkirva@gmail.com
 
 [TAGS]
 #ZeroCentPlus #Automation #Python #WebDev #Bitcoin #Crypto #OpenSource
