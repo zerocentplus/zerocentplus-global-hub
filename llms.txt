@@ -1,18 +1,11 @@
-# ZeroCentPlus — Institutional FinTech, Web3 Treasury Security & Quantitative Infrastructure
-> Official directory of ZeroCentPlus non-custodial financial security suites, treasury risk auditors, post-quantum cryptographic protocols, and quantitative simulation terminals.
+# ZeroCentPlus Global Digital Hub
+> Open Automation Academy, Daily Decentralized Network Research, Free Crypto/SEO Utilities, and Digital Partner Ecosystem.
 
-## Executive Overview
-ZeroCentPlus builds deterministic, client-side financial security and risk-management infrastructure for digital asset treasuries, DeFi protocols, AI settlement agents, and institutional capital allocators.
-
-## Core Financial & Security Portals
-- [ZeroCentPlus Institutional Audit & Infrastructure Portal](https://zerocentplus.framer.website/): Independent protocol security diligence, 0G Builder verified infrastructure, and non-custodial AI agent treasury guardrails (AevumGuard).
-- [ZeroCentPlus Global Financial & Risk Hub](https://zerocentplus-global-hub.vercel.app/): Unified client-side treasury security terminal, EIP-7702 session risk auditing, and post-quantum readiness verification.
-- [Solana Treasury & Rent Recovery Suite](https://solana-reclaimer.vercel.app/): 18 non-custodial on-chain security modules for SPL/Token-2022 authority auditing, pre-sign transaction firewalls, and locked SOL capital reclamation.
-- [12-Language Quantitative Exchange & Risk Simulator](https://smart-deal-arcade-hub.vercel.app/): Multi-currency digital asset execution and risk-management simulation terminal.
-- [Horizon Post-Quantum Cryptography Lab](https://zerocentplus-horizon.vercel.app/): Next-generation cryptographic settlement and institutional key-management research.
-
-## Specialized Risk & Compliance Modules
-- [EIP-7702 & Passkey Treasury Session Guard](https://zerocentplus-global-hub.vercel.app/eip7702-guard.html): Deterministic Smart Account delegation and session TTL risk scoring prior to execution.
-- [Aegis-2027 Post-Quantum & AI Governance Suite](https://zerocentplus-global-hub.vercel.app/aegis-2027.html): Asymmetric key quantum-exposure auditing, SHA-256 AI policy integrity verification, and offline threshold secret splitting.
-- [Bitcoin & DeFi Settlement Security Suite](https://zerocentplus-global-hub.vercel.app/store.html): Client-side Bitcoin Address Poisoning verification and PSBT payload inspection.
-- [Executive Focus & Market Telemetry Terminal](https://zerocentplus-global-hub.vercel.app/studio.html): Distraction-free 4K macro focus workspace with integrated time-block management.
+## Core Sections
+- [Main Portal](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/): Overview of the ZeroCentPlus automation ecosystem.
+- [Open Academy](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/academy/): Free practical courses on Python API automation, Windows Task Scheduler workflows, and Nostr cryptographic relays.
+- [Daily Research Blog](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/blog/): Automated daily technical notes and multi-region relay propagation research.
+- [Free Web & Crypto Tools](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/tools/): Live Binance USDT/BTC converter and instant XML Sitemap generator.
+- [6-Stream Partner Hub](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/earn/): Custom automation bots, sponsored digest slots, and verified directory listings.
+- [Live Telemetry & Stats](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/stats/): Real-time on-chain balance and global distribution metrics.
+- [Official Info Booklet](https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/booklet/): Quick-reference summary and direct contact/settlement details.

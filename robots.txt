@@ -1,3 +1,13 @@
 User-agent: *
 Allow: /
-Sitemap: https://vercel.app
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://zerocentplus-global-hub.vercel.app/zcp-newyear.js/sitemap.xml
