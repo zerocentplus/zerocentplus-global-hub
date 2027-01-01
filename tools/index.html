@@ -86,5 +86,71 @@ s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);
 })({})
 </script>
+  <!-- Tool 3: Free Live Smart Contract Snippet Risk Checker (Leads to Payhip $6.99 / $29) -->
+  <div style="background:#0f172a;border:1px solid #10b981;border-radius:12px;padding:22px;margin-top:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="color:#10b981;margin:0;font-size:19px;">3. Free Smart Contract Quick Risk Scanner (Live Demo)</h2>
+      <span style="background:#064e3b;color:#34d399;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">WEB3 SECURITY</span>
+    </div>
+    <p style="color:#94a3b8;font-size:13px;margin:8px 0 12px 0;">Paste a Solidity snippet below to scan for basic mint, selfdestruct, or delegatecall patterns:</p>
+    <textarea id="solCode" rows="5" placeholder="function mint(address to, uint256 amount) public onlyOwner { _mint(to, amount); }"
+              style="width:100%;background:#020617;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:10px;font-family:monospace;font-size:12px;"></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button onclick="scanSol()" style="background:#10b981;color:#022c22;border:none;padding:9px 16px;border-radius:6px;font-weight:700;cursor:pointer;">Run Quick Scan</button>
+      <a href="https://payhip.com" target="_blank" rel="noopener" style="color:#38bdf8;font-size:13px;font-weight:700;text-decoration:none;">Get Full AI Audit Suite ($6.99) →</a>
+      <a href="https://payhip.com" target="_blank" rel="noopener" style="color:#f3ba2f;font-size:13px;font-weight:700;text-decoration:none;">Get Full Python CLI Scanner ($29) →</a>
+    </div>
+    <div id="scanRes" style="margin-top:12px;font-size:13px;color:#cbd5e1;"></div>
+  </div>
+
+  <!-- Tool 4: Trading Leverage & Liquidation Risk Estimator (Leads to Payhip $25 / $35) -->
+  <div style="background:#0f172a;border:1px solid #f3ba2f;border-radius:12px;padding:22px;margin-top:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="color:#f3ba2f;margin:0;font-size:19px;">4. Crypto Leverage &amp; Liquidation Distance Calculator</h2>
+      <span style="background:#451a03;color:#fbbf24;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">TRADING RISK</span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+      <div>
+        <label style="display:block;font-size:11px;color:#94a3b8;">Entry Price ($)</label>
+        <input id="entryP" type="number" value="95000" oninput="calcLiq()" style="padding:8px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;width:120px;">
+      </div>
+      <div>
+        <label style="display:block;font-size:11px;color:#94a3b8;">Leverage (x)</label>
+        <input id="levX" type="number" value="10" min="1" max="125" oninput="calcLiq()" style="padding:8px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;width:90px;">
+      </div>
+      <div id="liqOut" style="font-size:14px;color:#f87171;font-weight:700;padding-top:14px;"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+      <a href="https://payhip.com" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;">Spot Stop-Hunts on TradingView ($25) →</a>
+      <a href="https://payhip.com" target="_blank" rel="noopener" style="color:#10b981;font-weight:700;text-decoration:none;">Auto-Protect Balance With Python Bot ($35) →</a>
+    </div>
+  </div>
+
+  <script>
+    function scanSol() {
+      const c = document.getElementById('solCode').value;
+      if (!c.trim()) { document.getElementById('scanRes').innerText = 'Paste Solidity code above first.'; return; }
+      let flags = [];
+      if (/mint\s*\(/i.test(c)) flags.push('Mint function detected (check supply cap)');
+      if (/selfdestruct/i.test(c)) flags.push('CRITICAL: selfdestruct opcode found');
+      if (/delegatecall/i.test(c)) flags.push('HIGH: delegatecall proxy risk found');
+      if (/blacklist|freeze/i.test(c)) flags.push('MEDIUM: Address freeze/blacklist logic found');
+      document.getElementById('scanRes').innerHTML = flags.length
+        ? '<strong style="color:#f87171;">Alerts Found:</strong> ' + flags.join(' | ')
+        : '<strong style="color:#10b981;">No basic patterns triggered.</strong> Use our full Python CLI Scanner for deep AST/static analysis.';
+    }
+    function calcLiq() {
+      const p = parseFloat(document.getElementById('entryP').value) || 0;
+      const l = parseFloat(document.getElementById('levX').value) || 1;
+      if (p > 0 && l > 0) {
+        const longLiq = (p * (1 - (0.95 / l))).toFixed(2);
+        const shortLiq = (p * (1 + (0.95 / l))).toFixed(2);
+        document.getElementById('liqOut').innerText = 'Est. Long Liq: 
+</html> + longLiq + ' | Short Liq: 
+</html> + shortLiq;
+      }
+    }
+    calcLiq();
+  </script>
 </body>
 </html>
