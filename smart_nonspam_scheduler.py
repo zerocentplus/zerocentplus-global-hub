@@ -78,6 +78,11 @@ Explore Our Open Tools & Official Info Booklet:
 - Featured Section: {edition['focus_url']}
 - Open Academy & Research Portal: {site_url}/academy/
 - Main Portal: {site_url}/
+- Official Store ({site_url}/store/):
+  * DeFi Security Pre-Audit Suite (.99): https://payhip.com/b/NAHFD
+  * TradingView Liquidation Shield (): https://payhip.com/b/V3oyX
+  * EVM Honeypot Scanner CLI (): https://payhip.com/b/lcAWO
+  * Python Exchange Risk Guard Bot (): https://payhip.com/b/NlA5d
 - Featured Partner Link: {site_url}/go/offer/
 - Crypto Ad Network (AADS): {site_url}/go/ads/
 - Partner & 6-Stream Hub (Sponsored Slots / Custom Bots): {site_url}/earn/{chat_line}
